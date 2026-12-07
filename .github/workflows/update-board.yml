@@ -51,7 +51,7 @@ jobs:
           if [ "${{ github.event_name }}" = "push" ] || [ "${{ inputs.sync_only }}" = "true" ]; then
             python3 scripts/screener.py --sync-only
           else
-            python3 scripts/screener.py --max-candidates 40 --top-k 5 --min-score 4
+            python3 scripts/screener.py --top-candidates 10 --max-recs 3 --min-score 4
           fi
 
       - name: Commit updated board data and HTML
