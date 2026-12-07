@@ -2,10 +2,10 @@
   "meta": {
     "title": "익일 상승 종목 보드",
     "version": "기준 v2",
-    "as_of_kst": "2026-12-07 22:58",
+    "as_of_kst": "2026-12-07 23:02",
     "trade_date": "2026-12-07",
     "is_intraday": false,
-    "session_label": "자동/수동 갱신 (22:58 KST)",
+    "session_label": "자동/수동 갱신 (23:02 KST)",
     "schedule_kst": [
       "13:45",
       "16:20",
@@ -143,7 +143,7 @@
           "date": "2026-12-02",
           "title": "내년 컨테이너 운임 30% 하락 전망…HMM, 벌크 키운다"
         },
-        "catalysts": [
+        "related_keywords": [
           "투자 확대",
           "터미널"
         ],
@@ -241,7 +241,7 @@
           "date": "2026-11-24",
           "title": "(주)포스코디엑스 주식선물ㆍ주식옵션 2단계 가격제한폭 확대요건 도달(상승)"
         },
-        "catalysts": [],
+        "related_keywords": [],
         "headlines": [
           {
             "type": "공시",
@@ -312,7 +312,7 @@
         "primary_risk": null,
         "caution_items": [],
         "primary_caution": null,
-        "catalysts": [
+        "related_keywords": [
           "수주",
           "공급계약",
           "실적 공시"
@@ -918,7 +918,7 @@
           "date": "2026-12-02",
           "title": "내년 컨테이너 운임 30% 하락 전망…HMM, 벌크 키운다"
         },
-        "catalysts": [
+        "related_keywords": [
           "투자 확대",
           "터미널"
         ],
@@ -1016,7 +1016,7 @@
           "date": "2026-11-24",
           "title": "(주)포스코디엑스 주식선물ㆍ주식옵션 2단계 가격제한폭 확대요건 도달(상승)"
         },
-        "catalysts": [],
+        "related_keywords": [],
         "headlines": [
           {
             "type": "공시",
@@ -1087,7 +1087,7 @@
         "primary_risk": null,
         "caution_items": [],
         "primary_caution": null,
-        "catalysts": [
+        "related_keywords": [
           "수주",
           "공급계약",
           "실적 공시"

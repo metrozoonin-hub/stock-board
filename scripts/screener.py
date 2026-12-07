@@ -564,7 +564,7 @@ def verify_news_and_disclosures_v2(
         "primary_risk": primary_risk,
         "caution_items": caution_items[:3],
         "primary_caution": primary_caution,
-        "catalysts": catalysts[:4],
+        "related_keywords": catalysts[:4],
         "headlines": clean_headlines,
     }
 
@@ -958,9 +958,9 @@ def build_reason_from_fields(cand: dict[str, Any], verif: dict[str, Any]) -> str
     primary_caution = verif.get("primary_caution")
     if primary_caution:
         parts.append(f"주의({primary_caution['keyword']}): {primary_caution['title']}")
-    catalysts = verif.get("catalysts") or []
-    if catalysts:
-        parts.append(f"관련 키워드: {', '.join(catalysts[:2])}")
+    related_keywords = verif.get("related_keywords") or []
+    if related_keywords:
+        parts.append(f"관련 키워드: {', '.join(related_keywords[:2])}")
     headlines = verif.get("headlines") or []
     if headlines and (not primary_caution or headlines[0]["title"] != primary_caution["title"]):
         parts.append(f"관련: {headlines[0]['title']}")
@@ -1138,12 +1138,12 @@ def run_screening(
                 cand_copy["verification"] = verif
                 verified_pool.append((idx, cand_copy))
 
-            # 점수 최우선 -> 동점 시 주의 없음(PASS) 우선 -> 지속성 재료 유무 -> 거래대금 큰 순
+            # 점수 최우선 -> 동점 시 주의 없음(PASS) 우선 -> 관련 키워드 유무 -> 거래대금 큰 순
             verified_pool.sort(
                 key=lambda item: (
                     item[1]["score"],
                     1 if item[1]["verification"]["status"] == "PASS" else 0,
-                    1 if item[1]["verification"]["catalysts"] else 0,
+                    1 if item[1]["verification"]["related_keywords"] else 0,
                     item[1]["trading_value_eok"],
                 ),
                 reverse=True,

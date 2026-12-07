@@ -541,6 +541,27 @@
       border: 1px solid var(--divider);
     }
 
+    .kw-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: 0.72rem;
+    }
+
+    .kw-label {
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .kw-chip {
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--pill-bg);
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
     .verify-line {
       display: flex;
       align-items: center;
@@ -913,10 +934,10 @@
   "meta": {
     "title": "익일 상승 종목 보드",
     "version": "기준 v2",
-    "as_of_kst": "2026-12-07 22:58",
+    "as_of_kst": "2026-12-07 23:02",
     "trade_date": "2026-12-07",
     "is_intraday": false,
-    "session_label": "자동/수동 갱신 (22:58 KST)",
+    "session_label": "자동/수동 갱신 (23:02 KST)",
     "schedule_kst": [
       "13:45",
       "16:20",
@@ -1054,7 +1075,7 @@
           "date": "2026-12-02",
           "title": "내년 컨테이너 운임 30% 하락 전망…HMM, 벌크 키운다"
         },
-        "catalysts": [
+        "related_keywords": [
           "투자 확대",
           "터미널"
         ],
@@ -1152,7 +1173,7 @@
           "date": "2026-11-24",
           "title": "(주)포스코디엑스 주식선물ㆍ주식옵션 2단계 가격제한폭 확대요건 도달(상승)"
         },
-        "catalysts": [],
+        "related_keywords": [],
         "headlines": [
           {
             "type": "공시",
@@ -1223,7 +1244,7 @@
         "primary_risk": null,
         "caution_items": [],
         "primary_caution": null,
-        "catalysts": [
+        "related_keywords": [
           "수주",
           "공급계약",
           "실적 공시"
@@ -1829,7 +1850,7 @@
           "date": "2026-12-02",
           "title": "내년 컨테이너 운임 30% 하락 전망…HMM, 벌크 키운다"
         },
-        "catalysts": [
+        "related_keywords": [
           "투자 확대",
           "터미널"
         ],
@@ -1927,7 +1948,7 @@
           "date": "2026-11-24",
           "title": "(주)포스코디엑스 주식선물ㆍ주식옵션 2단계 가격제한폭 확대요건 도달(상승)"
         },
-        "catalysts": [],
+        "related_keywords": [],
         "headlines": [
           {
             "type": "공시",
@@ -1998,7 +2019,7 @@
         "primary_risk": null,
         "caution_items": [],
         "primary_caution": null,
-        "catalysts": [
+        "related_keywords": [
           "수주",
           "공급계약",
           "실적 공시"
@@ -2253,6 +2274,10 @@
             const isCaution = verif.status === "CAUTION";
             const cautionObj = verif.primary_caution || (verif.caution_items && verif.caution_items[0]) || null;
             const hl = (verif.headlines && verif.headlines[0]) || null;
+            const relatedKws = verif.related_keywords || verif.catalysts || [];
+            const kwHtml = relatedKws.length
+              ? `<div class="kw-row"><span class="kw-label">관련 키워드</span>${relatedKws.map((k) => `<span class="kw-chip">${esc(k)}</span>`).join("")}</div>`
+              : "";
             const verifyBadge = isCaution ? "⚠ 주의" : "✓ 뉴스·공시 확인";
             const hlText = isCaution && cautionObj
               ? `[${cautionObj.type} ${cautionObj.date || ""}] ${cautionObj.title}`
@@ -2283,6 +2308,7 @@
                   <span>기관 ${fmtSupply(r.inst_net)}</span>
                 </div>
                 <div class="rec-reason">${esc(r.reason)}</div>
+                ${kwHtml}
                 <div class="verify-line ${isCaution ? "caution" : ""}">
                   <span>${verifyBadge}</span>
                   <span class="muted" style="font-weight:500;" title="${esc(hlText)}">${esc(hlText)}</span>

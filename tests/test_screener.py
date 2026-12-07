@@ -127,7 +127,7 @@ class TestStockBoardScreenerV2(unittest.TestCase):
             "close_pos": 96,
         }
         verif = {
-            "catalysts": ["인프라 투자"],
+            "related_keywords": ["터미널"],
             "headlines": [{"type": "뉴스", "title": "실제 수집 헤드라인"}],
         }
         reason = screener.build_reason_from_fields(cand, verif)
@@ -135,6 +135,7 @@ class TestStockBoardScreenerV2(unittest.TestCase):
         self.assertIn("거래량 1.92배", reason)
         self.assertIn("종가위치 96%", reason)
         self.assertIn("거래대금 557억", reason)
+        self.assertIn("관련 키워드: 터미널", reason)
         self.assertIn("실제 수집 헤드라인", reason)
 
     def test_risk_relief_and_caution_and_confidence(self):
@@ -168,7 +169,7 @@ class TestStockBoardScreenerV2(unittest.TestCase):
         ]
         v_posco = screener.verify_news_and_disclosures_v2(posco_items, "2026-12-07")
         self.assertEqual(v_posco["status"], "CAUTION")
-        self.assertEqual(v_posco["catalysts"], [])
+        self.assertEqual(v_posco["related_keywords"], [])
         self.assertEqual(v_posco["primary_caution"]["keyword"], "가격제한폭 확대요건")
 
         # 5) 제목에 부정 표현("하락" 등)이 있으면 호재 태그 금지 + 주의(CAUTION) 분류
@@ -177,7 +178,7 @@ class TestStockBoardScreenerV2(unittest.TestCase):
         ]
         v_neg = screener.verify_news_and_disclosures_v2(neg_items, "2026-12-07", stock_name="HMM")
         self.assertEqual(v_neg["status"], "CAUTION")
-        self.assertEqual(v_neg["catalysts"], [])
+        self.assertEqual(v_neg["related_keywords"], [])
 
         # 6) 방향을 알 수 없는 잠정 실적 공시는 중립("실적 공시") 표시
         neutral_items = [
@@ -185,7 +186,7 @@ class TestStockBoardScreenerV2(unittest.TestCase):
         ]
         v_neu = screener.verify_news_and_disclosures_v2(neutral_items, "2026-12-07", stock_name="HD한국조선해양")
         self.assertEqual(v_neu["status"], "PASS")
-        self.assertEqual(v_neu["catalysts"], ["실적 공시"])
+        self.assertEqual(v_neu["related_keywords"], ["실적 공시"])
 
         # 7) 확신도: 6점+PASS=상, 6점+CAUTION=중, 5점+PASS=중, 4점=하 (관련 키워드 미사용)
         self.assertEqual(screener.evaluate_confidence_v2(6, 8.0, "PASS"), "상")
@@ -213,7 +214,7 @@ class TestStockBoardScreenerV2(unittest.TestCase):
         verif = screener.verify_news_and_disclosures_v2(items, "2026-12-07", stock_name="HMM")
         self.assertEqual(len(verif["headlines"]), 1)
         self.assertIn("HMM", verif["headlines"][0]["title"])
-        self.assertIn("투자 확대", verif["catalysts"])
+        self.assertIn("투자 확대", verif["related_keywords"])
 
     def test_sync_embedded_html(self):
         with tempfile.TemporaryDirectory() as tmp:
