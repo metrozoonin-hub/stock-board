@@ -161,7 +161,7 @@
     .container {
       position: relative;
       z-index: 1;
-      max-width: 960px;
+      max-width: 1060px;
       margin: 0 auto;
       padding: 26px 20px 72px;
     }
@@ -545,10 +545,22 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
+      gap: 8px;
       font-size: 0.74rem;
       color: var(--ok);
       font-weight: 600;
+      min-width: 0;
+    }
+
+    .verify-line > span:first-child {
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .verify-line > span:last-child {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     /* 6-Capsule Score Bar (exact visual from Claude Artifact) */
@@ -608,7 +620,7 @@
 
     .board-table th {
       text-align: right;
-      padding: 12px 14px;
+      padding: 12px 11px;
       font-size: 0.74rem;
       font-weight: 600;
       color: var(--text-muted);
@@ -623,9 +635,19 @@
       text-align: left;
     }
 
+    .board-table th:first-child,
+    .board-table td:first-child {
+      padding-left: 18px;
+    }
+
+    .board-table th:last-child,
+    .board-table td:last-child {
+      padding-right: 18px;
+    }
+
     .board-table td {
       text-align: right;
-      padding: 13px 14px;
+      padding: 13px 11px;
       border-bottom: 1px solid var(--divider);
       vertical-align: middle;
       white-space: nowrap;
