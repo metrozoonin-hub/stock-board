@@ -91,18 +91,29 @@ class TestStockBoardScreenerV4(unittest.TestCase):
         self.assertIn("대형 수주", v_pass["catalysts"])
 
     def test_previous_pick_evaluation(self):
+        # 익일 종가 상승 -> SUCCESS
         ohlcv = [
-            {"date": "2026-12-01", "open": 90000, "high": 93500, "low": 89800, "close": 93200, "volume": 1000000},
-            {"date": "2026-12-02", "open": 94100, "high": 96600, "low": 93600, "close": 95380, "volume": 1200000},
+            {"date": "2026-12-01", "open": 265000, "high": 276000, "low": 264000, "close": 274500, "volume": 500000},
+            {"date": "2026-12-02", "open": 275000, "high": 282000, "low": 273000, "close": 280000, "volume": 600000},
         ]
-        ev = screener.evaluate_pick_against_ohlcv("2026-12-01", 93200, ohlcv)
+        ev = screener.evaluate_pick_against_ohlcv("2026-12-01", 274500, ohlcv)
         self.assertIsNotNone(ev)
         self.assertEqual(ev["status"], "SUCCESS")
         self.assertEqual(ev["eval_date"], "2026-12-02")
-        self.assertAlmostEqual(ev["high_return_pct"], 3.65, places=2)
+        self.assertAlmostEqual(ev["close_return_pct"], 2.00, places=2)
+
+        # 익일 종가 하락(장중 고가가 일시 상승했더라도) -> FAIL
+        ohlcv_down = [
+            {"date": "2026-12-01", "open": 146000, "high": 151000, "low": 145500, "close": 150100, "volume": 1000000},
+            {"date": "2026-12-02", "open": 150500, "high": 153000, "low": 147800, "close": 148300, "volume": 1100000},
+        ]
+        ev_fail = screener.evaluate_pick_against_ohlcv("2026-12-01", 150100, ohlcv_down)
+        self.assertIsNotNone(ev_fail)
+        self.assertEqual(ev_fail["status"], "FAIL")
+        self.assertLess(ev_fail["close_return_pct"], 0)
 
         # 익일 데이터 없는 경우 None 반환
-        ev_pending = screener.evaluate_pick_against_ohlcv("2026-12-02", 95380, ohlcv)
+        ev_pending = screener.evaluate_pick_against_ohlcv("2026-12-02", 280000, ohlcv)
         self.assertIsNone(ev_pending)
 
     def test_sync_embedded_html(self):

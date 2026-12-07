@@ -1329,12 +1329,12 @@
     "active_date": "2026-12-07",
     "benchmarks": {
       "KOSPI": {
-        "close": 2548.62,
-        "change_pct": 0.68
+        "close": 5223.94,
+        "change_pct": -0.34
       },
       "KOSDAQ": {
-        "close": 718.45,
-        "change_pct": 0.92
+        "close": 707.27,
+        "change_pct": -0.58
       }
     },
     "scan_summary": {
@@ -1383,23 +1383,23 @@
         "desc": "20일 이격도 100%~118% 적정 구간 & 최근 3일 누적 급등 25% 이하 & 흑자/턴어라운드"
       }
     ],
-    "evaluation_rule": "추천일(T) 종가 기준 익일(T+1) 장중 고가 +1.5% 이상 도달 또는 익일 종가 상승(>0%) 시 적중(SUCCESS) 자동 판정"
+    "evaluation_rule": "추천일(T) 종가 기준 익일(T+1) 종가 상승(>0%) 시 적중(SUCCESS), 하락·보합(≤0%) 시 미달(FAIL) 자동 판정 (장중 고가 수익률 참고 표기)"
   },
   "stats": {
     "total_picks": 5,
     "evaluated_picks": 2,
     "pending_picks": 3,
-    "win_count": 2,
-    "loss_count": 0,
-    "win_rate": 100.0,
-    "avg_high_return": 3.12,
-    "avg_close_return": 1.88,
+    "win_count": 1,
+    "loss_count": 1,
+    "win_rate": 50.0,
+    "avg_high_return": 1.84,
+    "avg_close_return": -0.51,
     "best_pick": {
       "date": "2026-12-01",
-      "name": "KB금융",
-      "code": "105560",
-      "high_return_pct": 3.65,
-      "close_return_pct": 2.34
+      "name": "삼성생명",
+      "code": "032830",
+      "high_return_pct": 3.62,
+      "close_return_pct": 0.18
     }
   },
   "history": [
@@ -1408,8 +1408,8 @@
       "session_label": "수급·공시 최종 확정 (18:20 KST)",
       "updated_at_kst": "2026-12-07 18:20 KST",
       "benchmarks": {
-        "KOSPI": 0.68,
-        "KOSDAQ": 0.92
+        "KOSPI": -0.34,
+        "KOSDAQ": -0.58
       },
       "scan_summary": {
         "universe_count": 374,
@@ -1420,76 +1420,81 @@
       "picks": [
         {
           "rank": 1,
-          "code": "009540",
-          "name": "HD한국조선해양",
+          "code": "011200",
+          "name": "HMM",
           "market": "KOSPI",
-          "sector": "조선·해양플랜트",
-          "market_cap_eok": 152800,
-          "price": 215500,
-          "change_pct": 4.61,
-          "trading_value_eok": 1482,
-          "volume_ratio": 2.18,
-          "foreign_net": 142500,
-          "inst_net": 98400,
-          "supply_summary": "외국인·기관 쌍끌이 순매수 (3일 연속)",
-          "close_strength": 0.89,
-          "disparity_20": 106.4,
+          "sector": "해운·물류",
+          "market_cap_eok": 232508,
+          "price": 24650,
+          "change_pct": 5.57,
+          "trading_value_eok": 957,
+          "volume_ratio": 3.29,
+          "foreign_net": 1278148,
+          "inst_net": 206608,
+          "supply_summary": "외국인·기관 쌍끌이 순매수",
+          "close_strength": 0.97,
+          "disparity_20": 111.4,
           "score": 6,
           "max_score": 6,
           "score_breakdown": {
             "supply": {
               "passed": true,
-              "detail": "외국인 +14.3만주 / 기관 +9.8만주 쌍끌이"
+              "detail": "외국인 +127.8만주 / 기관 +20.7만주 쌍끌이"
             },
             "volume": {
               "passed": true,
-              "detail": "거래대금 1,482억 · 20일 평균 대비 2.18배"
+              "detail": "거래대금 957억 · 20일 평균 대비 3.29배"
             },
             "trend": {
               "passed": true,
-              "detail": "5·20·60일선 정배열 · 20일 고가 돌파"
+              "detail": "5·20일선 정배열 · 20일 고가권 돌파"
             },
             "candle": {
               "passed": true,
-              "detail": "종가강도 89% · 윗꼬리 11% 고가권 마감"
+              "detail": "종가강도 97% · 윗꼬리 3%"
             },
             "relative_strength": {
               "passed": true,
-              "detail": "KOSPI 대비 +3.93%p 초과강세"
+              "detail": "KOSPI 대비 +5.91%p 초과강세"
             },
             "stability": {
               "passed": true,
-              "detail": "20일 이격도 106.4% · 안정적 추세 구간"
+              "detail": "20일 이격도 111.4% · 3일 누적 +6.5%"
             }
           },
           "verification": {
             "status": "PASS",
             "risk_flags": [],
             "catalysts": [
-              "대형 수주",
-              "실적 개선",
-              "목표가 상향"
+              "수출 확대",
+              "운임 반등"
             ],
-            "summary": "친환경 LNG·컨테이너선 추가 수주 모멘텀 및 악재 공시 없음",
+            "summary": "호재 모멘텀(수출 확대, 운임 반등) 확인 · 특이 악재 공시 없음",
             "headlines": [
               {
                 "type": "공시",
-                "title": "단일판매·공급계약체결(자회사 초대형 친환경 선박 수주)",
-                "date": "2026-12-07",
-                "url": "https://finance.naver.com/item/news_notice.naver?code=009540"
+                "title": "에이치엠엠(주) 임시주주총회 결과",
+                "date": "2026-11-25",
+                "url": "https://m.stock.naver.com/domestic/stock/011200/notice"
               },
               {
                 "type": "뉴스",
-                "title": "HD한국조선해양, 고부가 선종 수주 잔고 확대에 외국인·기관 동반 매수",
+                "title": "\"웃돈 주고 지분 100% 사야 한다니…누가 M&A 하겠나\"",
                 "date": "2026-12-07",
-                "url": "https://finance.naver.com/item/news.naver?code=009540"
+                "url": "https://n.news.naver.com/mnews/article/015/0005362938"
+              },
+              {
+                "type": "뉴스",
+                "title": "HMM, 美 터미널 투자 확대…하역 능력 50% 키운다",
+                "date": "2026-12-05",
+                "url": "https://n.news.naver.com/mnews/article/030/0003493509"
               }
             ]
           },
           "evaluation": {
             "status": "PENDING",
             "eval_date": null,
-            "entry_price": 215500,
+            "entry_price": 24650,
             "next_open": null,
             "next_high": null,
             "next_low": null,
@@ -1497,81 +1502,88 @@
             "open_return_pct": null,
             "high_return_pct": null,
             "close_return_pct": null,
-            "verdict_note": "익일(2026-12-08) 시세 반영 후 자동 판정 예정"
+            "verdict_note": "익일 시세 반영 후 자동 판정 예정"
           }
         },
         {
           "rank": 2,
-          "code": "011200",
-          "name": "HMM",
+          "code": "009540",
+          "name": "HD한국조선해양",
           "market": "KOSPI",
-          "sector": "해운·물류",
-          "market_cap_eok": 176400,
-          "price": 19850,
-          "change_pct": 3.93,
-          "trading_value_eok": 1245,
-          "volume_ratio": 1.94,
-          "foreign_net": 1185000,
-          "inst_net": 462000,
-          "supply_summary": "외국인 대량 순매수 + 기관 동반 유입",
-          "close_strength": 0.84,
-          "disparity_20": 105.1,
+          "sector": "조선·해양플랜트",
+          "market_cap_eok": 178702,
+          "price": 252500,
+          "change_pct": 4.12,
+          "trading_value_eok": 532,
+          "volume_ratio": 1.25,
+          "foreign_net": 24363,
+          "inst_net": 13148,
+          "supply_summary": "외국인·기관 쌍끌이 순매수",
+          "close_strength": 0.77,
+          "disparity_20": 107.6,
           "score": 5,
           "max_score": 6,
           "score_breakdown": {
             "supply": {
               "passed": true,
-              "detail": "외국인 +118.5만주 / 기관 +46.2만주 순매수"
+              "detail": "외국인 +2.4만주 / 기관 +1.3만주 쌍끌이"
             },
             "volume": {
-              "passed": true,
-              "detail": "거래대금 1,245억 · 20일 평균 대비 1.94배"
+              "passed": false,
+              "detail": "거래대금 532억 · 20일 평균 대비 1.25배"
             },
             "trend": {
               "passed": true,
-              "detail": "5·20일선 정배열 전환 및 저항선 돌파"
+              "detail": "5·20일선 정배열 · 20일 고가권 돌파"
             },
             "candle": {
               "passed": true,
-              "detail": "종가강도 84% · 윗꼬리 16% 양봉 마감"
+              "detail": "종가강도 77% · 윗꼬리 23%"
             },
             "relative_strength": {
               "passed": true,
-              "detail": "KOSPI 대비 +3.25%p 초과강세"
+              "detail": "KOSPI 대비 +4.46%p 초과강세"
             },
             "stability": {
-              "passed": false,
-              "detail": "단기 변동성 확대 구간 (주의 모니터링)"
+              "passed": true,
+              "detail": "20일 이격도 107.6% · 3일 누적 +4.3%"
             }
           },
           "verification": {
             "status": "PASS",
             "risk_flags": [],
             "catalysts": [
-              "운임 반등",
-              "주주환원",
-              "외국인 수급"
+              "공급계약",
+              "대형 수주",
+              "자사주 매입/소각",
+              "주주환원"
             ],
-            "summary": "글로벌 해상운임 지수 반등 및 주주환원 기대감, 특이 악재 공시 없음",
+            "summary": "호재 모멘텀(공급계약, 대형 수주, 자사주 매입/소각) 확인 · 특이 악재 공시 없음",
             "headlines": [
               {
-                "type": "뉴스",
-                "title": "HMM, 상하이컨테이너운임지수(SCFI) 반등 속 외국인 순매수 상위권",
-                "date": "2026-12-07",
-                "url": "https://finance.naver.com/item/news.naver?code=011200"
+                "type": "공시",
+                "title": "에이치디한국조선해양(주) 단일판매ㆍ공급계약체결(자회사의 주요경영사항)",
+                "date": "2026-12-03",
+                "url": "https://m.stock.naver.com/domestic/stock/009540/notice"
               },
               {
                 "type": "공시",
-                "title": "최근 7거래일 유상증자·CB 발행 등 희석성 악재 공시 없음 확인",
-                "date": "2026-12-07",
-                "url": "https://finance.naver.com/item/news_notice.naver?code=011200"
+                "title": "에이치디한국조선해양(주) 영업(잠정)실적(공정공시)",
+                "date": "2026-11-24",
+                "url": "https://m.stock.naver.com/domestic/stock/009540/notice"
+              },
+              {
+                "type": "공시",
+                "title": "에이치디한국조선해양(주) 영업(잠정)실적(공정공시)(자회사의 주요경영사항)",
+                "date": "2026-11-24",
+                "url": "https://m.stock.naver.com/domestic/stock/009540/notice"
               }
             ]
           },
           "evaluation": {
             "status": "PENDING",
             "eval_date": null,
-            "entry_price": 19850,
+            "entry_price": 252500,
             "next_open": null,
             "next_high": null,
             "next_low": null,
@@ -1579,7 +1591,7 @@
             "open_return_pct": null,
             "high_return_pct": null,
             "close_return_pct": null,
-            "verdict_note": "익일(2026-12-08) 시세 반영 후 자동 판정 예정"
+            "verdict_note": "익일 시세 반영 후 자동 판정 예정"
           }
         },
         {
@@ -1588,72 +1600,79 @@
           "name": "현대제철",
           "market": "KOSPI",
           "sector": "철강·금속",
-          "market_cap_eok": 36900,
-          "price": 27650,
-          "change_pct": 3.56,
-          "trading_value_eok": 568,
-          "volume_ratio": 2.32,
-          "foreign_net": 284000,
-          "inst_net": 156000,
-          "supply_summary": "외국인·기관 동시 순매수 전환",
-          "close_strength": 0.78,
-          "disparity_20": 104.2,
-          "score": 5,
+          "market_cap_eok": 37765,
+          "price": 28300,
+          "change_pct": 5.4,
+          "trading_value_eok": 179,
+          "volume_ratio": 2.04,
+          "foreign_net": 66717,
+          "inst_net": 83997,
+          "supply_summary": "외국인·기관 쌍끌이 순매수",
+          "close_strength": 0.9,
+          "disparity_20": 102.0,
+          "score": 4,
           "max_score": 6,
           "score_breakdown": {
             "supply": {
               "passed": true,
-              "detail": "외국인 +28.4만주 / 기관 +15.6만주 순매수"
+              "detail": "외국인 +6.7만주 / 기관 +8.4만주 쌍끌이"
             },
             "volume": {
-              "passed": true,
-              "detail": "거래대금 568억 · 20일 평균 대비 2.32배"
+              "passed": false,
+              "detail": "거래대금 179억 · 20일 평균 대비 2.04배"
             },
             "trend": {
               "passed": false,
-              "detail": "20일선 돌파 완료 · 60일선 안착 시도 중"
+              "detail": "이평선 정배열 및 20일 고가 돌파 미충족"
             },
             "candle": {
               "passed": true,
-              "detail": "종가강도 78% · 윗꼬리 22% 견조 마감"
+              "detail": "종가강도 90% · 윗꼬리 10%"
             },
             "relative_strength": {
               "passed": true,
-              "detail": "KOSPI 대비 +2.88%p 초과강세"
+              "detail": "KOSPI 대비 +5.74%p 초과강세"
             },
             "stability": {
               "passed": true,
-              "detail": "20일 이격도 104.2% · 저PBR 바닥권 반등"
+              "detail": "20일 이격도 102.0% · 3일 누적 +6.2%"
             }
           },
           "verification": {
             "status": "PASS",
             "risk_flags": [],
             "catalysts": [
-              "업황 반등",
-              "반덤핑 기대",
-              "저PBR"
+              "대형 수주",
+              "AI 수혜",
+              "반덤핑 모멘텀",
+              "수출 확대"
             ],
-            "summary": "철강 업황 바닥 통과 및 무역구제 기대감, 치명적 악재 공시 없음",
+            "summary": "호재 모멘텀(대형 수주, AI 수혜, 반덤핑 모멘텀) 확인 · 특이 악재 공시 없음",
             "headlines": [
               {
                 "type": "뉴스",
-                "title": "현대제철, 후판·열연 업황 개선 및 저평가 매력 부각에 기관 매수 유입",
+                "title": "[마켓인]고금리 장기화하는데…내년 회사채 만기 75조 도래",
                 "date": "2026-12-07",
-                "url": "https://finance.naver.com/item/news.naver?code=004020"
+                "url": "https://n.news.naver.com/mnews/article/018/0006421631"
               },
               {
-                "type": "공시",
-                "title": "최근 공시 점검 완료 — 특이 희석·규제 리스크 미검출",
+                "type": "뉴스",
+                "title": "한때 ‘세계 2위’ DB메탈, 6개월째 전기로 멈춰… 韓 합금철 산업 위...",
                 "date": "2026-12-07",
-                "url": "https://finance.naver.com/item/news_notice.naver?code=004020"
+                "url": "https://n.news.naver.com/mnews/article/366/0001209914"
+              },
+              {
+                "type": "뉴스",
+                "title": "해외수주 '1500억달러' 넘겼다…현대건설, 원전·AI 인프라로 승부수",
+                "date": "2026-12-07",
+                "url": "https://n.news.naver.com/mnews/article/123/0002395612"
               }
             ]
           },
           "evaluation": {
             "status": "PENDING",
             "eval_date": null,
-            "entry_price": 27650,
+            "entry_price": 28300,
             "next_open": null,
             "next_high": null,
             "next_low": null,
@@ -1661,25 +1680,19 @@
             "open_return_pct": null,
             "high_return_pct": null,
             "close_return_pct": null,
-            "verdict_note": "익일(2026-12-08) 시세 반영 후 자동 판정 예정"
+            "verdict_note": "익일 시세 반영 후 자동 판정 예정"
           }
         }
       ],
-      "excluded_by_risk": [
-        {
-          "code": "SAMPLE",
-          "name": "악재 필터 예시 (자동 갱신 시 실종목 기록)",
-          "reason": "전환사채(CB)·유상증자·단기과열 등 악재 공시 감지 종목은 본 보드에서 자동 제외됩니다."
-        }
-      ]
+      "excluded_by_risk": []
     },
     {
       "date": "2026-12-01",
       "session_label": "수급·공시 최종 확정 (18:20 KST)",
       "updated_at_kst": "2026-12-01 18:20 KST",
       "benchmarks": {
-        "KOSPI": 0.42,
-        "KOSDAQ": 0.35
+        "KOSPI": 1.21,
+        "KOSDAQ": -0.66
       },
       "scan_summary": {
         "universe_count": 371,
@@ -1690,166 +1703,170 @@
       "picks": [
         {
           "rank": 1,
-          "code": "105560",
-          "name": "KB금융",
-          "market": "KOSPI",
-          "sector": "은행·금융지주",
-          "market_cap_eok": 368500,
-          "price": 93200,
-          "change_pct": 3.44,
-          "trading_value_eok": 1820,
-          "volume_ratio": 1.88,
-          "foreign_net": 315000,
-          "inst_net": 194000,
-          "supply_summary": "외국인·기관 쌍끌이 순매수 (밸류업 주도)",
-          "close_strength": 0.91,
-          "disparity_20": 105.6,
-          "score": 6,
-          "max_score": 6,
-          "score_breakdown": {
-            "supply": {
-              "passed": true,
-              "detail": "외국인 +31.5만주 / 기관 +19.4만주 쌍끌이"
-            },
-            "volume": {
-              "passed": true,
-              "detail": "거래대금 1,820억 · 20일 평균 대비 1.88배"
-            },
-            "trend": {
-              "passed": true,
-              "detail": "5·20·60일선 완전 정배열 · 신고가 경신"
-            },
-            "candle": {
-              "passed": true,
-              "detail": "종가강도 91% · 장중 최고가 부근 마감"
-            },
-            "relative_strength": {
-              "passed": true,
-              "detail": "KOSPI 대비 +3.02%p 초과강세"
-            },
-            "stability": {
-              "passed": true,
-              "detail": "20일 이격도 105.6% · 안정적 밸류에이션"
-            }
-          },
-          "verification": {
-            "status": "PASS",
-            "risk_flags": [],
-            "catalysts": [
-              "밸류업",
-              "자사주 소각",
-              "배당 확대"
-            ],
-            "summary": "기업가치 제고 계획 및 주주환원율 상향 모멘텀, 악재 공시 없음",
-            "headlines": [
-              {
-                "type": "뉴스",
-                "title": "KB금융, 주주환원 확대 및 CET1 비율 우위 부각에 외국인 집중 매수",
-                "date": "2026-12-01",
-                "url": "https://finance.naver.com/item/news.naver?code=105560"
-              },
-              {
-                "type": "공시",
-                "title": "자기주식 취득·소각 이행 현황 공시 확인 (호재성)",
-                "date": "2026-12-01",
-                "url": "https://finance.naver.com/item/news_notice.naver?code=105560"
-              }
-            ]
-          },
-          "evaluation": {
-            "status": "SUCCESS",
-            "eval_date": "2026-12-02",
-            "entry_price": 93200,
-            "next_open": 94100,
-            "next_high": 96600,
-            "next_low": 93600,
-            "next_close": 95380,
-            "open_return_pct": 0.97,
-            "high_return_pct": 3.65,
-            "close_return_pct": 2.34,
-            "verdict_note": "익일 장중 +3.65% · 종가 +2.34% 상승 적중"
-          }
-        },
-        {
-          "rank": 2,
           "code": "032830",
           "name": "삼성생명",
           "market": "KOSPI",
           "sector": "생명보험",
-          "market_cap_eok": 209400,
-          "price": 104700,
-          "change_pct": 2.85,
-          "trading_value_eok": 742,
-          "volume_ratio": 1.72,
-          "foreign_net": 112000,
-          "inst_net": 86500,
-          "supply_summary": "외국인·기관 동반 순매수 (보험주 강세)",
-          "close_strength": 0.82,
-          "disparity_20": 104.8,
+          "market_cap_eok": 544000,
+          "price": 276500,
+          "change_pct": 5.74,
+          "trading_value_eok": 920,
+          "volume_ratio": 1.23,
+          "foreign_net": -24140,
+          "inst_net": 47479,
+          "supply_summary": "외국인·기관 합산 순매수 우위",
+          "close_strength": 0.9,
+          "disparity_20": 112.9,
           "score": 5,
           "max_score": 6,
           "score_breakdown": {
             "supply": {
               "passed": true,
-              "detail": "외국인 +11.2만주 / 기관 +8.7만주 순매수"
+              "detail": "외국인 -2.4만주 / 기관 +4.7만주 (3일 누적 순매수)"
             },
             "volume": {
-              "passed": true,
-              "detail": "거래대금 742억 · 20일 평균 대비 1.72배"
+              "passed": false,
+              "detail": "거래대금 920억 · 20일 평균 대비 1.23배"
             },
             "trend": {
               "passed": true,
-              "detail": "5·20일선 정배열 · 직전 박스권 상단 돌파"
+              "detail": "최근 20거래일 고가(97%↑) 돌파·근접"
             },
             "candle": {
               "passed": true,
-              "detail": "종가강도 82% · 윗꼬리 18% 양봉 마감"
+              "detail": "종가강도 90% · 윗꼬리 10%"
             },
             "relative_strength": {
               "passed": true,
-              "detail": "KOSPI 대비 +2.43%p 초과강세"
+              "detail": "KOSPI 대비 +4.53%p 초과강세"
             },
             "stability": {
-              "passed": false,
-              "detail": "배당락/금리 민감도 체크 필요 (참고 항목)"
+              "passed": true,
+              "detail": "20일 이격도 112.9% · 3일 누적 +24.3%"
             }
           },
           "verification": {
             "status": "PASS",
             "risk_flags": [],
-            "catalysts": [
-              "배당 매력",
-              "밸류업",
-              "기관 수급"
-            ],
-            "summary": "주주환원 정책 기대감 및 연말 고배당 수급 유입, 악재 공시 없음",
+            "catalysts": [],
+            "summary": "최근 14일 공시·뉴스 점검 완료 — 특이 희석·악재 리스크 미검출",
             "headlines": [
               {
-                "type": "뉴스",
-                "title": "삼성생명, 주주환원율 상향 기대와 보험업종 강세에 동반 상승",
-                "date": "2026-12-01",
-                "url": "https://finance.naver.com/item/news.naver?code=032830"
+                "type": "공시",
+                "title": "삼성생명보험(주) 주식선물ㆍ주식옵션 2단계 가격제한폭 확대요건 도달(상승)",
+                "date": "2026-11-30",
+                "url": "https://m.stock.naver.com/domestic/stock/032830/notice"
               },
               {
                 "type": "공시",
-                "title": "최근 공시 점검 완료 — 특이 악재 미검출",
-                "date": "2026-12-01",
-                "url": "https://finance.naver.com/item/news_notice.naver?code=032830"
+                "title": "삼성생명보험(주) 주식선물ㆍ주식옵션 2단계 가격제한폭 확대요건 도달(하락)",
+                "date": "2026-11-25",
+                "url": "https://m.stock.naver.com/domestic/stock/032830/notice"
+              },
+              {
+                "type": "공시",
+                "title": "삼성생명보험(주) 주식선물ㆍ주식옵션 2단계 가격제한폭 확대요건 도달(상승)",
+                "date": "2026-11-24",
+                "url": "https://m.stock.naver.com/domestic/stock/032830/notice"
               }
             ]
           },
           "evaluation": {
             "status": "SUCCESS",
             "eval_date": "2026-12-02",
-            "entry_price": 104700,
-            "next_open": 105400,
-            "next_high": 107400,
-            "next_low": 104500,
-            "next_close": 106200,
-            "open_return_pct": 0.67,
-            "high_return_pct": 2.58,
-            "close_return_pct": 1.43,
-            "verdict_note": "익일 장중 +2.58% · 종가 +1.43% 상승 적중"
+            "entry_price": 276500,
+            "next_open": 277500,
+            "next_high": 286500,
+            "next_low": 275000,
+            "next_close": 277000,
+            "open_return_pct": 0.36,
+            "high_return_pct": 3.62,
+            "close_return_pct": 0.18,
+            "verdict_note": "익일 종가 +0.18% 상승 적중 (장중 고가 +3.62%)"
+          }
+        },
+        {
+          "rank": 2,
+          "code": "105560",
+          "name": "KB금융",
+          "market": "KOSPI",
+          "sector": "은행·금융지주",
+          "market_cap_eok": 530968,
+          "price": 151000,
+          "change_pct": 3.85,
+          "trading_value_eok": 1409,
+          "volume_ratio": 0.96,
+          "foreign_net": 180139,
+          "inst_net": -117120,
+          "supply_summary": "수급 혼조 또는 매도 우위",
+          "close_strength": 0.58,
+          "disparity_20": 99.1,
+          "score": 1,
+          "max_score": 6,
+          "score_breakdown": {
+            "supply": {
+              "passed": false,
+              "detail": "외국인 +18.0만주 / 기관 -11.7만주 (수급 혼조)"
+            },
+            "volume": {
+              "passed": false,
+              "detail": "거래대금 1,409억 · 20일 평균 대비 0.96배"
+            },
+            "trend": {
+              "passed": false,
+              "detail": "이평선 정배열 및 20일 고가 돌파 미충족"
+            },
+            "candle": {
+              "passed": false,
+              "detail": "종가강도 57% · 윗꼬리 42%"
+            },
+            "relative_strength": {
+              "passed": true,
+              "detail": "KOSPI 대비 +2.64%p 초과강세"
+            },
+            "stability": {
+              "passed": false,
+              "detail": "20일 이격도 99.1% · 3일 누적 +3.8%"
+            }
+          },
+          "verification": {
+            "status": "PASS",
+            "risk_flags": [],
+            "catalysts": [],
+            "summary": "최근 14일 공시·뉴스 점검 완료 — 특이 희석·악재 리스크 미검출",
+            "headlines": [
+              {
+                "type": "공시",
+                "title": "(주)KB금융지주 (정정)상각형 조건부자본증권 발행결정(자회사의 주요경영사항)",
+                "date": "2026-11-23",
+                "url": "https://m.stock.naver.com/domestic/stock/105560/notice"
+              },
+              {
+                "type": "공시",
+                "title": "(주)KB금융지주 대표이사(대표집행임원) 변경(안내공시)",
+                "date": "2026-11-20",
+                "url": "https://m.stock.naver.com/domestic/stock/105560/notice"
+              },
+              {
+                "type": "공시",
+                "title": "(주)KB금융지주 임시주주총회 결과",
+                "date": "2026-11-20",
+                "url": "https://m.stock.naver.com/domestic/stock/105560/notice"
+              }
+            ]
+          },
+          "evaluation": {
+            "status": "FAIL",
+            "eval_date": "2026-12-02",
+            "entry_price": 151000,
+            "next_open": 149200,
+            "next_high": 151100,
+            "next_low": 147200,
+            "next_close": 149200,
+            "open_return_pct": -1.19,
+            "high_return_pct": 0.07,
+            "close_return_pct": -1.19,
+            "verdict_note": "익일 종가 -1.19% 하락·보합 미달 (장중 고가 +0.07%)"
           }
         }
       ],
@@ -1963,6 +1980,7 @@
         // KPIs
         $("kpi-winrate").textContent = stats.evaluated_picks > 0 ? `${Number(stats.win_rate).toFixed(1)}%` : "대기중";
         $("kpi-record-pill").textContent = `${stats.win_count}승 ${stats.loss_count}패`;
+        $("kpi-record-pill").className = `status-pill ${stats.evaluated_picks === 0 ? "pending" : (stats.win_rate >= 50 ? "success" : "fail")}`;
         $("kpi-winrate-foot").textContent = `판정 완료 ${stats.evaluated_picks}종목 · 익일 대기 ${stats.pending_picks}종목`;
 
         const avgH = Number(stats.avg_high_return || 0);
@@ -2028,7 +2046,7 @@
       function renderEvalBadge(ev) {
         const st = (ev && ev.status) || "PENDING";
         if (st === "SUCCESS") return `<span class="status-pill success">● 익일 상승 적중</span>`;
-        if (st === "FAIL") return `<span class="status-pill fail">● 익일 기준 미달</span>`;
+        if (st === "FAIL") return `<span class="status-pill fail">● 익일 하락·미달</span>`;
         return `<span class="status-pill pending">◌ 익일 판정 대기</span>`;
       }
 
