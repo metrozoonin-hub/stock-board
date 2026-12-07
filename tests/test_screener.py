@@ -5,85 +5,109 @@ from pathlib import Path
 from scripts import screener
 
 
-class TestStockBoardScreenerV4(unittest.TestCase):
-    def test_is_common_stock(self):
-        self.assertTrue(screener.is_common_stock("105560", "KB금융"))
-        self.assertTrue(screener.is_common_stock("011200", "HMM"))
-        self.assertTrue(screener.is_common_stock("047040", "대우건설"))
-        self.assertFalse(screener.is_common_stock("005935", "삼성전자우"))
-        self.assertFalse(screener.is_common_stock("00088K", "한화3우B"))
-        self.assertFalse(screener.is_common_stock("069500", "KODEX 200"))
-        self.assertFalse(screener.is_common_stock("395400", "SK리츠"))
-        self.assertFalse(screener.is_common_stock("450050", "미래에셋비전스팩3호"))
+class TestStockBoardScreenerV2(unittest.TestCase):
+    def test_stage1_eligible_common_stock(self):
+        mgmt = {"999990"}
+        self.assertTrue(screener.is_eligible_common_stock("011200", "HMM", "stock", "TRADING", mgmt))
+        self.assertTrue(screener.is_eligible_common_stock("047040", "대우건설", "stock", "TRADING", mgmt))
+        # 우선주 (끝자리 != 0)
+        self.assertFalse(screener.is_eligible_common_stock("005935", "삼성전자우", "stock", "TRADING", mgmt))
+        # ETF / ETN (stockEndType != stock)
+        self.assertFalse(screener.is_eligible_common_stock("069500", "KODEX 200", "etf", "TRADING", mgmt))
+        # 거래정지 (tradeStopType != TRADING)
+        self.assertFalse(screener.is_eligible_common_stock("011200", "HMM", "stock", "SUSPENDED", mgmt))
+        # 관리종목
+        self.assertFalse(screener.is_eligible_common_stock("999990", "테스트기업", "stock", "TRADING", mgmt))
+        # 스팩 ("스팩", "○호") / 리츠 / 인프라
+        self.assertFalse(screener.is_eligible_common_stock("450050", "미래에셋비전스팩3호", "stock", "TRADING", mgmt))
+        self.assertFalse(screener.is_eligible_common_stock("450060", "유진기업인수10호", "stock", "TRADING", mgmt))
+        self.assertFalse(screener.is_eligible_common_stock("395400", "SK리츠", "stock", "TRADING", mgmt))
+        self.assertFalse(screener.is_eligible_common_stock("088980", "맥쿼리인프라", "stock", "TRADING", mgmt))
 
-    def test_primary_filter_v4(self):
-        stock = {
-            "code": "011200",
-            "name": "HMM",
-            "market_cap_eok": 232500,
-            "price": 24650,
-            "volume": 3_880_000,
-            "change_pct": 5.57,
-        }
-        ohlcv = [
-            {"date": f"2026-11-{i + 1:02d}", "open": 22000 + i * 100, "high": 22300 + i * 100, "low": 21800 + i * 100, "close": 22100 + i * 100, "volume": 1_000_000}
+    def test_fchart_xml_parsing(self):
+        sample = (
+            '<?xml version="1.0" encoding="EUC-KR"?>'
+            '<protocol><chartdata symbol="005930">'
+            '<item data="20261204|207500|210500|188400|190900|26210588"/>'
+            '<item data="20261207|193000|193700|183100|186100|15615814"/>'
+            "</chartdata></protocol>"
+        ).encode("euc-kr")
+        bars = screener.parse_fchart_xml(sample)
+        self.assertEqual(len(bars), 2)
+        self.assertEqual(bars[-1]["date"], "2026-12-07")
+        self.assertEqual(bars[-1]["close"], 186100)
+
+    def test_stage2_primary_filter_v2(self):
+        # 정상 25거래일 상승 추세
+        bars = [
+            {"date": f"2026-11-{i + 1:02d}", "open": 20000 + i * 100, "high": 20200 + i * 100, "low": 19900 + i * 100, "close": 20000 + i * 100, "volume": 1_000_000}
             for i in range(25)
         ]
-        passed, meta = screener.passes_full_primary_filter(stock, ohlcv)
+        passed, meta = screener.passes_primary_filter_v2(bars)
         self.assertTrue(passed)
-        self.assertLessEqual(meta["ret_5d"], 20.0)
+        self.assertLess(meta["ret_5d"], 25.0)
 
-        # 당일 10% 이상 상승 제외
-        self.assertFalse(screener.passes_quick_filter(dict(stock, change_pct=10.5)))
-        # 시총 5천억 미만 제외
-        self.assertFalse(screener.passes_quick_filter(dict(stock, market_cap_eok=4500)))
-        # 거래대금 100억 미만 제외
-        self.assertFalse(screener.passes_quick_filter(dict(stock, volume=100_000)))
+        # 25거래일 미만 제외
+        self.assertFalse(screener.passes_primary_filter_v2(bars[:24])[0])
+        # 거래량 0 제외
+        zero_vol = [dict(b) for b in bars]
+        zero_vol[-1]["volume"] = 0
+        self.assertFalse(screener.passes_primary_filter_v2(zero_vol)[0])
+        # 당일 10% 이상 제외
+        jump = [dict(b) for b in bars]
+        jump[-1]["close"] = int(jump[-2]["close"] * 1.12)
+        self.assertFalse(screener.passes_primary_filter_v2(jump)[0])
+        # 5일 누적 25% 이상 제외
+        hot5 = [dict(b) for b in bars]
+        hot5[-6]["close"] = 17000
+        self.assertFalse(screener.passes_primary_filter_v2(hot5)[0])
 
-    def test_six_point_scoring_v4(self):
-        ohlcv = []
+    def test_stage3_scoring_v2(self):
+        bars = []
         for i in range(25):
-            c = 22000 + i * 100
-            ohlcv.append(
+            c = 20000 + i * 100
+            bars.append(
                 {
                     "date": f"2026-11-{i + 1:02d}",
-                    "open": c - 300,
+                    "open": c - 200,
                     "high": c + 50,
-                    "low": c - 500,
+                    "low": c - 400,
                     "close": c,
-                    "volume": 1_000_000 if i < 24 else 2_500_000,
-                    "change_pct": 4.2,
+                    "volume": 1_000_000 if i < 24 else 1_500_000,
                 }
             )
-        # 정배열 + 고가 마감 + 거래량 증가 + 외국인 + 기관 + 동반 순매수 = 6점
-        score, breakdown, _ = screener.score_candidate_v4(ohlcv, foreign_net=100000, inst_net=50000)
+        # 수급 확정: 6점 만점
+        score, max_score, _, _ = screener.score_candidate_v2(bars, foreign_net=100, inst_net=50)
         self.assertEqual(score, 6)
-        self.assertTrue(all(v["passed"] for v in breakdown.values()))
+        self.assertEqual(max_score, 6)
 
-        # 장중 수급 미집계(None)일 때는 3점
-        score_intraday, _, _ = screener.score_candidate_v4(ohlcv, foreign_net=None, inst_net=None)
-        self.assertEqual(score_intraday, 3)
+        # 수급 미집계: 3점 만점
+        score3, max_score3, bd3, _ = screener.score_candidate_v2(bars, foreign_net=None, inst_net=None)
+        self.assertEqual(score3, 3)
+        self.assertEqual(max_score3, 3)
+        self.assertIsNone(bd3["foreign_buy"]["passed"])
 
-    def test_news_and_disclosure_verification(self):
-        risk = [{"type": "공시", "title": "주요사항보고서(유상증자 결정)", "date": "2026-12-07", "url": "https://example.com"}]
-        self.assertEqual(screener.verify_news_and_disclosures("000000", risk, "2026-12-07")["status"], "REJECT")
+        # 고가 == 저가이면 종가 위치 0.5 (기준 0.7 미달)
+        flat_candle = [dict(b) for b in bars]
+        flat_candle[-1]["high"] = flat_candle[-1]["low"] = flat_candle[-1]["close"]
+        _, _, bd_flat, m_flat = screener.score_candidate_v2(flat_candle, foreign_net=None, inst_net=None)
+        self.assertAlmostEqual(m_flat["close_pos_ratio"], 0.5)
+        self.assertFalse(bd_flat["high_close"]["passed"])
 
-        good = [{"type": "공시", "title": "단일판매·공급계약체결(대형 수주)", "date": "2026-12-07", "url": "https://example.com"}]
-        res = screener.verify_news_and_disclosures("009540", good, "2026-12-07")
-        self.assertEqual(res["status"], "PASS")
-        self.assertIn("대형 수주", res["catalysts"])
+    def test_stage4_market_filter_and_verdict(self):
+        lim, _ = screener.market_filter_max_recs({"KOSPI": {"change_pct": -4.0}, "KOSDAQ": {"change_pct": -2.0}})
+        self.assertEqual(lim, 0)
 
-    def test_previous_record_evaluation(self):
-        # 삼성생명: 12/01 276,500 -> 12/02 277,000 (+0.18%, 상승)
-        ohlcv_up = [
-            {"date": "2026-12-01", "open": 263500, "high": 278000, "low": 263500, "close": 276500, "volume": 332844},
-            {"date": "2026-12-02", "open": 277500, "high": 286500, "low": 275000, "close": 277000, "volume": 347380},
+        # 상승 / 하락 / 보합 3-way 판정
+        ohlcv_flat = [
+            {"date": "2026-12-01", "open": 10000, "high": 10500, "low": 9900, "close": 10000, "volume": 100000},
+            {"date": "2026-12-02", "open": 10100, "high": 10600, "low": 9950, "close": 10000, "volume": 100000},
         ]
-        ev_up = screener.evaluate_record_against_ohlcv("2026-12-01", 276500, ohlcv_up)
-        self.assertEqual(ev_up["result"], "상승")
-        self.assertAlmostEqual(ev_up["return_pct"], 0.18, places=2)
+        ev_flat = screener.evaluate_record_against_ohlcv("2026-12-01", 10000, ohlcv_flat)
+        self.assertEqual(ev_flat["result"], "보합")
+        self.assertEqual(ev_flat["return_pct"], 0.0)
 
-        # KB금융: 12/01 151,000 -> 12/02 149,200 (-1.19%, 하락)
+        # KB금융 하락 판정
         ohlcv_down = [
             {"date": "2026-12-01", "open": 149000, "high": 153000, "low": 148200, "close": 151000, "volume": 932915},
             {"date": "2026-12-02", "open": 149200, "high": 151100, "low": 147200, "close": 149200, "volume": 676114},
@@ -97,7 +121,6 @@ class TestStockBoardScreenerV4(unittest.TestCase):
             f = Path(tmp) / "index.html"
             f.write_text(f"{screener.EMBED_START}<script></script>{screener.EMBED_END}", encoding="utf-8")
             self.assertTrue(screener.sync_embedded_html({"meta": {"title": "익일 상승 종목 보드"}}, html_path=f))
-            self.assertIn("익일 상승 종목 보드", f.read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

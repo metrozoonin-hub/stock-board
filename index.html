@@ -770,12 +770,12 @@
     <header class="top-pill glass">
       <div class="top-left">
         <h1 id="board-title">익일 상승 종목 보드</h1>
-        <span class="pill-tag">지침 v4</span>
+        <span class="pill-tag" id="version-tag">기준 v2</span>
       </div>
       <div class="top-right">
         <span class="tabular" id="as-of-text">—</span>
         <span class="tabular" id="benchmark-inline"></span>
-        <button class="link-btn" id="open-guideline-btn" type="button">지침 v4 기준</button>
+        <button class="link-btn" id="open-guideline-btn" type="button">선정 기준</button>
         <button class="theme-btn" id="theme-toggle-btn" type="button" aria-label="테마 전환" title="라이트/다크 전환">☾</button>
       </div>
     </header>
@@ -870,32 +870,32 @@
     </section>
 
     <footer class="board-footer">
-      <div>후보 조건: 시가총액 5천억 원 이상, 거래대금 100억 원 이상, 20일선 위, 당일 상승이면서 10% 미만, 5일 과열 제외. 점수는 정배열, 고가 부근 마감, 거래량 증가, 외국인 순매수, 기관 순매수, 동반 순매수 각 1점입니다.</div>
+      <div>후보 조건: 시가총액 5천억 원 이상 보통주(관리·거래정지·우선주·ETF·ETN·스팩·리츠 제외), 일봉 25거래일 이상, 거래대금 100억 원 이상, 당일 0% 초과 10% 미만, 5일 누적 25% 미만, 20일선 위. 점수는 정배열(5일선&gt;20일선), 고가 부근 마감(0.7↑), 거래량 증가(직전 20일 평균 1.2배↑), 외국인 순매수, 기관 순매수, 동반 순매수 각 1점(수급 미집계 시 3점 만점)입니다.</div>
       <div>평일 KST 13:45 · 16:20 · 18:20 GitHub Actions 자동 갱신 · 모의투자용 스크리닝 결과이며 투자 권유가 아닙니다. 데이터 출처는 네이버 증권입니다.</div>
     </footer>
   </main>
 
-  <!-- Guideline v4 Modal -->
+  <!-- Guideline v2 Modal -->
   <div class="modal-backdrop" id="guideline-modal" role="dialog" aria-modal="true" aria-labelledby="guideline-title">
     <div class="modal-sheet glass">
       <div style="display:flex; justify-content:space-between; align-items:center;">
-        <h2 id="guideline-title" style="font-size:1.08rem; font-weight:800;">익일 상승 종목 보드 · 지침 v4 기준</h2>
+        <h2 id="guideline-title" style="font-size:1.08rem; font-weight:800;">익일 상승 종목 선정 기준 v2</h2>
         <button class="link-btn" id="close-guideline-btn" type="button">닫기</button>
       </div>
       <div>
-        <h3 style="font-size:0.86rem; margin-bottom:6px;">1. 1차 필터 (네이버 증권 시총 5천억+ 보통주)</h3>
+        <h3 style="font-size:0.86rem; margin-bottom:6px;">1~2단계. 대상 종목 및 1차 필터</h3>
         <ul class="modal-list" id="modal-primary-list"></ul>
       </div>
       <div>
-        <h3 style="font-size:0.86rem; margin-bottom:6px;">2. 6점 정량 채점 (각 1점)</h3>
+        <h3 style="font-size:0.86rem; margin-bottom:6px;">3단계. 점수 매기기 (6점 만점 · 수급 미집계 시 3점 만점)</h3>
         <ul class="modal-list" id="modal-scoring-list"></ul>
       </div>
       <div>
-        <h3 style="font-size:0.86rem; margin-bottom:6px;">3. 공시·뉴스 검증 및 자동 판정</h3>
+        <h3 style="font-size:0.86rem; margin-bottom:6px;">4단계. 최종 선별 · 시장 필터 · 결과 판정</h3>
         <ul class="modal-list">
-          <li><strong>악재 자동 차단:</strong> 최근 14일 유상증자·전환사채(CB)·BW·횡령/배임·거래정지·불성실공시 감지 종목은 추천에서 자동 제외합니다.</li>
-          <li><strong>이전 추천 자동 판정:</strong> <span id="modal-eval-rule"></span></li>
-          <li><strong>평일 자동 갱신 (KST):</strong> <strong>13:45</strong>(장중 1차 스냅샷) · <strong>16:20</strong>(장마감 잠정) · <strong>18:20</strong>(외국인/기관 수급·공시 최종 확정)</li>
+          <li><strong>제외 조건:</strong> 투자경고·투자위험·관리종목, 다음 거래일 이벤트(실적발표·보호예수 해제·유상증자·블록딜), 악재성 뉴스·공시 감지 시 제외합니다.</li>
+          <li><strong>시장 필터 &amp; 추천 수:</strong> 코스피·코스닥 급락·변동성 확대 시 추천 수를 축소하거나 추천 없음으로 남기며, 최대 3종목만 선별합니다.</li>
+          <li><strong>결과 판정:</strong> <span id="modal-eval-rule"></span></li>
         </ul>
       </div>
     </div>
@@ -906,11 +906,11 @@
 {
   "meta": {
     "title": "익일 상승 종목 보드",
-    "version": "지침 v4",
-    "as_of_kst": "2026-12-07 22:06",
+    "version": "기준 v2",
+    "as_of_kst": "2026-12-07 22:25",
     "trade_date": "2026-12-07",
     "is_intraday": false,
-    "session_label": "자동/수동 갱신 (22:06 KST)",
+    "session_label": "자동/수동 갱신 (22:25 KST)",
     "schedule_kst": [
       "13:45",
       "16:20",
@@ -919,63 +919,70 @@
     "benchmarks": {
       "KOSPI": {
         "close": 5223.94,
-        "change_pct": -0.34
+        "change_pct": -0.34,
+        "market_status": "CLOSE",
+        "traded_at": "2026-12-07T20:15:00+09:00"
       },
       "KOSDAQ": {
         "close": 707.27,
-        "change_pct": -0.58
+        "change_pct": -0.58,
+        "market_status": "CLOSE",
+        "traded_at": "2026-12-07T20:15:00+09:00"
       }
     },
     "universe_count": 432,
-    "primary_passed_count": 59,
-    "risk_excluded_count": 0
+    "primary_passed_count": 64,
+    "risk_excluded_count": 0,
+    "supply_collected": true,
+    "market_filter_note": "시장 정상(KOSPI -0.34%, KOSDAQ -0.58%)"
   },
   "guideline_v4": {
     "primary_filters": [
-      "네이버 증권 코스피·코스닥 시가총액 5,000억 원 이상 보통주 (우선주·스팩·ETF·ETN·리츠 제외)",
-      "당일 거래대금 100억 원 이상",
-      "현재가 20일 이동평균선 위 (종가 > MA20)",
-      "당일 상승이면서 10% 미만 (0% < 등락률 < +10%)",
-      "5일 단기 과열 제외 (5거래일 누적 등락률 +20% 이하)"
+      "1단계: 코스피·코스닥 시가총액 5,000억 원 이상 보통주 (우선주·ETF·ETN·스팩/○호·리츠·인프라·거래정지·관리종목 제외)",
+      "2단계 거래대금: 당일 종가 × 당일 거래량 ≥ 100억 원 (일봉 25거래일 미만·거래량 0 제외)",
+      "2단계 당일 등락: 0% 초과, 10% 미만",
+      "2단계 단기 과열: 5거래일 누적 상승률 25% 미만",
+      "2단계 추세: 당일 종가 > 최근 20거래일 종가 평균"
     ],
     "scoring_criteria": [
       {
         "key": "aligned",
         "label": "정배열",
-        "desc": "현재가 > 5일선 > 20일선 단기·중기 정배열"
+        "desc": "최근 5거래일 종가 평균 > 최근 20거래일 종가 평균"
       },
       {
         "key": "high_close",
         "label": "고가 부근 마감",
-        "desc": "당일 종가 위치 70% 이상 (고가권 마감)"
+        "desc": "(종가 − 저가) ÷ (고가 − 저가) ≥ 0.7 (고가=저가 시 0.5)"
       },
       {
         "key": "volume_up",
         "label": "거래량 증가",
-        "desc": "20일 평균 거래량 대비 1.2배 이상 유입"
+        "desc": "당일 거래량 ÷ 직전 20거래일 평균 거래량(당일 제외) ≥ 1.2배"
       },
       {
         "key": "foreign_buy",
         "label": "외국인 순매수",
-        "desc": "당일 외국인 투자자 순매수(+)"
+        "desc": "당일 외국인 순매수량 > 0 (일봉 기준일 일치 시만 인정)"
       },
       {
         "key": "inst_buy",
         "label": "기관 순매수",
-        "desc": "당일 기관 투자자 순매수(+)"
+        "desc": "당일 기관 순매수량 > 0 (일봉 기준일 일치 시만 인정)"
       },
       {
         "key": "twin_buy",
         "label": "동반 순매수",
-        "desc": "외국인·기관 동시 순매수(쌍끌이)"
+        "desc": "외국인·기관 모두 순매수 (미집계 시 수급 항목 제외, 3점 만점)"
       }
     ],
-    "evaluation_rule": "매수 여부와 상관없이 추천한 종목은 모두 기록하며, 추천일(T) 종가와 다음 거래일(T+1) 종가를 비교해 상승(>0%) / 하락(≤0%)을 자동 판정합니다."
+    "evaluation_rule": "추천일 종가와 다음 거래일 종가를 비교해 상승(>0%) / 하락(<0%) / 보합(=0%)을 판정합니다. 장중 고가는 참고 값으로만 기록하며, 적중률 = 상승 건수 ÷ 판정 완료 건수입니다."
   },
   "stats": {
     "evaluated_count": 2,
     "win_count": 1,
     "loss_count": 1,
+    "flat_count": 0,
     "pending_count": 3,
     "win_rate": 50.0,
     "avg_return_pct": -0.51,
@@ -1026,29 +1033,29 @@
       "sector": "해운·물류",
       "rec_date": "2026-12-07",
       "rec_close": 24650,
-      "change_pct": 5.57,
+      "change_pct": 6.02,
       "score": 6,
       "max_score": 6,
-      "trading_value_eok": 957,
-      "volume_ratio": 3.29,
-      "close_pos": 97,
+      "trading_value_eok": 557,
+      "volume_ratio": 1.92,
+      "close_pos": 96,
       "foreign_net": 1278148,
       "inst_net": 206608,
       "score_breakdown": {
         "aligned": {
           "label": "정배열",
           "passed": true,
-          "detail": "5·20일선 정배열 유지"
+          "detail": "5일선 23,420 > 20일선 22,125"
         },
         "high_close": {
           "label": "고가 부근 마감",
           "passed": true,
-          "detail": "종가 위치 97%"
+          "detail": "종가 위치 0.96 (기준 0.70↑)"
         },
         "volume_up": {
           "label": "거래량 증가",
           "passed": true,
-          "detail": "20일 평균 대비 3.29배"
+          "detail": "직전 20일 평균 대비 1.92배 (기준 1.2배↑)"
         },
         "foreign_buy": {
           "label": "외국인 순매수",
@@ -1063,18 +1070,31 @@
         "twin_buy": {
           "label": "동반 순매수",
           "passed": true,
-          "detail": "외국인·기관 쌍끌이"
+          "detail": "동반 순매수"
         }
       },
       "verification": {
         "status": "PASS",
         "risk_flags": [],
         "catalysts": [
-          "운임 반등",
-          "인프라 투자"
+          "투자 확대",
+          "인프라 투자",
+          "수출 확대",
+          "업황 회복"
         ],
-        "summary": "美 터미널 투자 확대 및 운임 반등 모멘텀 · 악재 공시 없음",
         "headlines": [
+          {
+            "type": "공시",
+            "title": "에이치엠엠(주) 임시주주총회 결과",
+            "date": "2026-11-25",
+            "url": "https://m.stock.naver.com/domestic/stock/011200/notice"
+          },
+          {
+            "type": "뉴스",
+            "title": "\"웃돈 주고 지분 100% 사야 한다니…누가 M&A 하겠나\"",
+            "date": "2026-12-07",
+            "url": "https://n.news.naver.com/mnews/article/015/0005362938"
+          },
           {
             "type": "뉴스",
             "title": "HMM, 美 터미널 투자 확대…하역 능력 50% 키운다",
@@ -1099,29 +1119,29 @@
       "sector": "조선·해양플랜트",
       "rec_date": "2026-12-07",
       "rec_close": 252500,
-      "change_pct": 4.12,
-      "score": 6,
+      "change_pct": 3.7,
+      "score": 5,
       "max_score": 6,
-      "trading_value_eok": 532,
-      "volume_ratio": 1.25,
-      "close_pos": 77,
+      "trading_value_eok": 469,
+      "volume_ratio": 1.1,
+      "close_pos": 76,
       "foreign_net": 24363,
       "inst_net": 13148,
       "score_breakdown": {
         "aligned": {
           "label": "정배열",
           "passed": true,
-          "detail": "5·20일선 정배열 유지"
+          "detail": "5일선 246,900 > 20일선 234,625"
         },
         "high_close": {
           "label": "고가 부근 마감",
           "passed": true,
-          "detail": "종가 위치 77%"
+          "detail": "종가 위치 0.76 (기준 0.70↑)"
         },
         "volume_up": {
           "label": "거래량 증가",
-          "passed": true,
-          "detail": "20일 평균 대비 1.25배"
+          "passed": false,
+          "detail": "직전 20일 평균 대비 1.10배 (기준 1.2배↑)"
         },
         "foreign_buy": {
           "label": "외국인 순매수",
@@ -1136,7 +1156,7 @@
         "twin_buy": {
           "label": "동반 순매수",
           "passed": true,
-          "detail": "외국인·기관 쌍끌이"
+          "detail": "동반 순매수"
         }
       },
       "verification": {
@@ -1144,14 +1164,27 @@
         "risk_flags": [],
         "catalysts": [
           "공급계약",
-          "대형 수주"
+          "실적 개선",
+          "수주",
+          "주주환원"
         ],
-        "summary": "단일판매·공급계약체결 수주 모멘텀 · 악재 공시 없음",
         "headlines": [
           {
             "type": "공시",
             "title": "에이치디한국조선해양(주) 단일판매ㆍ공급계약체결(자회사의 주요경영사항)",
             "date": "2026-12-03",
+            "url": "https://m.stock.naver.com/domestic/stock/009540/notice"
+          },
+          {
+            "type": "공시",
+            "title": "에이치디한국조선해양(주) 영업(잠정)실적(공정공시)",
+            "date": "2026-11-24",
+            "url": "https://m.stock.naver.com/domestic/stock/009540/notice"
+          },
+          {
+            "type": "공시",
+            "title": "에이치디한국조선해양(주) 영업(잠정)실적(공정공시)(자회사의 주요경영사항)",
+            "date": "2026-11-24",
             "url": "https://m.stock.naver.com/domestic/stock/009540/notice"
           }
         ]
@@ -1172,29 +1205,29 @@
       "sector": "철강·금속",
       "rec_date": "2026-12-07",
       "rec_close": 28300,
-      "change_pct": 5.4,
+      "change_pct": 5.2,
       "score": 5,
       "max_score": 6,
-      "trading_value_eok": 179,
-      "volume_ratio": 2.04,
-      "close_pos": 90,
+      "trading_value_eok": 124,
+      "volume_ratio": 1.42,
+      "close_pos": 89,
       "foreign_net": 66717,
       "inst_net": 83997,
       "score_breakdown": {
         "aligned": {
           "label": "정배열",
           "passed": false,
-          "detail": "20일선 돌파 완료 · 5일선 교차 시도"
+          "detail": "5일선 27,390 ≤ 20일선 27,740"
         },
         "high_close": {
           "label": "고가 부근 마감",
           "passed": true,
-          "detail": "종가 위치 90%"
+          "detail": "종가 위치 0.89 (기준 0.70↑)"
         },
         "volume_up": {
           "label": "거래량 증가",
           "passed": true,
-          "detail": "20일 평균 대비 2.04배"
+          "detail": "직전 20일 평균 대비 1.42배 (기준 1.2배↑)"
         },
         "foreign_buy": {
           "label": "외국인 순매수",
@@ -1209,23 +1242,35 @@
         "twin_buy": {
           "label": "동반 순매수",
           "passed": true,
-          "detail": "외국인·기관 쌍끌이"
+          "detail": "동반 순매수"
         }
       },
       "verification": {
         "status": "PASS",
         "risk_flags": [],
         "catalysts": [
-          "수급 전환",
-          "반덤핑 모멘텀"
+          "수주",
+          "정책 수혜",
+          "수출 확대"
         ],
-        "summary": "외국인·기관 쌍끌이 전환 및 거래량 2배 급증 · 악재 공시 없음",
         "headlines": [
           {
-            "type": "공시",
-            "title": "최근 14일 특이 희석·악재 공시 없음 확인",
+            "type": "뉴스",
+            "title": "[마켓인]고금리 장기화하는데…내년 회사채 만기 75조 도래",
             "date": "2026-12-07",
-            "url": "https://m.stock.naver.com/domestic/stock/004020/notice"
+            "url": "https://n.news.naver.com/mnews/article/018/0006421631"
+          },
+          {
+            "type": "뉴스",
+            "title": "한때 ‘세계 2위’ DB메탈, 6개월째 전기로 멈춰… 韓 합금철 산업 위...",
+            "date": "2026-12-07",
+            "url": "https://n.news.naver.com/mnews/article/366/0001209914"
+          },
+          {
+            "type": "뉴스",
+            "title": "해외수주 '1500억달러' 넘겼다…현대건설, 원전·AI 인프라로 승부수",
+            "date": "2026-12-07",
+            "url": "https://n.news.naver.com/mnews/article/123/0002395612"
           }
         ]
       },
@@ -1259,17 +1304,17 @@
         "aligned": {
           "label": "정배열",
           "passed": true,
-          "detail": "종가 15,240 / 5일 14,372 / 20일 13,716"
+          "detail": "5일선 14,372 > 20일선 13,716"
         },
         "high_close": {
           "label": "고가 부근 마감",
           "passed": true,
-          "detail": "종가 위치 90% (기준 70%↑)"
+          "detail": "종가 위치 0.90 (기준 0.70↑)"
         },
         "volume_up": {
           "label": "거래량 증가",
           "passed": true,
-          "detail": "20일 평균 대비 1.37배 (기준 1.2배↑)"
+          "detail": "직전 20일 평균 대비 1.37배 (기준 1.2배↑)"
         },
         "foreign_buy": {
           "label": "외국인 순매수",
@@ -1284,7 +1329,7 @@
         "twin_buy": {
           "label": "동반 순매수",
           "passed": true,
-          "detail": "외국인·기관 쌍끌이"
+          "detail": "동반 순매수"
         }
       }
     },
@@ -1297,28 +1342,28 @@
       "score": 6,
       "max_score": 6,
       "price": 24650,
-      "change_pct": 5.57,
+      "change_pct": 6.02,
       "ret_5d": 8.4,
-      "trading_value_eok": 957,
-      "volume_ratio": 3.29,
-      "close_pos": 97,
+      "trading_value_eok": 557,
+      "volume_ratio": 1.92,
+      "close_pos": 96,
       "foreign_net": 1278148,
       "inst_net": 206608,
       "score_breakdown": {
         "aligned": {
           "label": "정배열",
           "passed": true,
-          "detail": "종가 24,650 / 5일 23,420 / 20일 22,125"
+          "detail": "5일선 23,420 > 20일선 22,125"
         },
         "high_close": {
           "label": "고가 부근 마감",
           "passed": true,
-          "detail": "종가 위치 97% (기준 70%↑)"
+          "detail": "종가 위치 0.96 (기준 0.70↑)"
         },
         "volume_up": {
           "label": "거래량 증가",
           "passed": true,
-          "detail": "20일 평균 대비 3.29배 (기준 1.2배↑)"
+          "detail": "직전 20일 평균 대비 1.92배 (기준 1.2배↑)"
         },
         "foreign_buy": {
           "label": "외국인 순매수",
@@ -1333,56 +1378,7 @@
         "twin_buy": {
           "label": "동반 순매수",
           "passed": true,
-          "detail": "외국인·기관 쌍끌이"
-        }
-      }
-    },
-    {
-      "code": "009540",
-      "name": "HD한국조선해양",
-      "market": "KOSPI",
-      "market_kr": "코스피",
-      "market_cap_eok": 178702,
-      "score": 6,
-      "max_score": 6,
-      "price": 252500,
-      "change_pct": 4.12,
-      "ret_5d": 5.9,
-      "trading_value_eok": 533,
-      "volume_ratio": 1.25,
-      "close_pos": 77,
-      "foreign_net": 24363,
-      "inst_net": 13148,
-      "score_breakdown": {
-        "aligned": {
-          "label": "정배열",
-          "passed": true,
-          "detail": "종가 252,500 / 5일 246,900 / 20일 234,625"
-        },
-        "high_close": {
-          "label": "고가 부근 마감",
-          "passed": true,
-          "detail": "종가 위치 77% (기준 70%↑)"
-        },
-        "volume_up": {
-          "label": "거래량 증가",
-          "passed": true,
-          "detail": "20일 평균 대비 1.25배 (기준 1.2배↑)"
-        },
-        "foreign_buy": {
-          "label": "외국인 순매수",
-          "passed": true,
-          "detail": "+2.4만주"
-        },
-        "inst_buy": {
-          "label": "기관 순매수",
-          "passed": true,
-          "detail": "+1.3만주"
-        },
-        "twin_buy": {
-          "label": "동반 순매수",
-          "passed": true,
-          "detail": "외국인·기관 쌍끌이"
+          "detail": "동반 순매수"
         }
       }
     },
@@ -1395,28 +1391,28 @@
       "score": 6,
       "max_score": 6,
       "price": 24550,
-      "change_pct": 7.68,
+      "change_pct": 6.74,
       "ret_5d": 9.8,
-      "trading_value_eok": 267,
-      "volume_ratio": 4.0,
-      "close_pos": 98,
+      "trading_value_eok": 162,
+      "volume_ratio": 2.43,
+      "close_pos": 96,
       "foreign_net": 35860,
       "inst_net": 149584,
       "score_breakdown": {
         "aligned": {
           "label": "정배열",
           "passed": true,
-          "detail": "종가 24,550 / 5일 23,070 / 20일 21,657"
+          "detail": "5일선 23,070 > 20일선 21,657"
         },
         "high_close": {
           "label": "고가 부근 마감",
           "passed": true,
-          "detail": "종가 위치 98% (기준 70%↑)"
+          "detail": "종가 위치 0.96 (기준 0.70↑)"
         },
         "volume_up": {
           "label": "거래량 증가",
           "passed": true,
-          "detail": "20일 평균 대비 4.00배 (기준 1.2배↑)"
+          "detail": "직전 20일 평균 대비 2.43배 (기준 1.2배↑)"
         },
         "foreign_buy": {
           "label": "외국인 순매수",
@@ -1431,105 +1427,56 @@
         "twin_buy": {
           "label": "동반 순매수",
           "passed": true,
-          "detail": "외국인·기관 쌍끌이"
+          "detail": "동반 순매수"
         }
       }
     },
     {
-      "code": "047050",
-      "name": "포스코인터내셔널",
+      "code": "009540",
+      "name": "HD한국조선해양",
       "market": "KOSPI",
       "market_kr": "코스피",
-      "market_cap_eok": 94295,
-      "score": 6,
+      "market_cap_eok": 178702,
+      "score": 5,
       "max_score": 6,
-      "price": 53600,
-      "change_pct": 4.89,
-      "ret_5d": 11.4,
-      "trading_value_eok": 264,
-      "volume_ratio": 1.49,
-      "close_pos": 79,
-      "foreign_net": 152892,
-      "inst_net": 28514,
+      "price": 252500,
+      "change_pct": 3.7,
+      "ret_5d": 5.9,
+      "trading_value_eok": 469,
+      "volume_ratio": 1.1,
+      "close_pos": 76,
+      "foreign_net": 24363,
+      "inst_net": 13148,
       "score_breakdown": {
         "aligned": {
           "label": "정배열",
           "passed": true,
-          "detail": "종가 53,600 / 5일 50,620 / 20일 48,785"
+          "detail": "5일선 246,900 > 20일선 234,625"
         },
         "high_close": {
           "label": "고가 부근 마감",
           "passed": true,
-          "detail": "종가 위치 79% (기준 70%↑)"
+          "detail": "종가 위치 0.76 (기준 0.70↑)"
         },
         "volume_up": {
           "label": "거래량 증가",
-          "passed": true,
-          "detail": "20일 평균 대비 1.49배 (기준 1.2배↑)"
+          "passed": false,
+          "detail": "직전 20일 평균 대비 1.10배 (기준 1.2배↑)"
         },
         "foreign_buy": {
           "label": "외국인 순매수",
           "passed": true,
-          "detail": "+15.3만주"
+          "detail": "+2.4만주"
         },
         "inst_buy": {
           "label": "기관 순매수",
           "passed": true,
-          "detail": "+2.9만주"
+          "detail": "+1.3만주"
         },
         "twin_buy": {
           "label": "동반 순매수",
           "passed": true,
-          "detail": "외국인·기관 쌍끌이"
-        }
-      }
-    },
-    {
-      "code": "139480",
-      "name": "이마트",
-      "market": "KOSPI",
-      "market_kr": "코스피",
-      "market_cap_eok": 18535,
-      "score": 6,
-      "max_score": 6,
-      "price": 68600,
-      "change_pct": 5.05,
-      "ret_5d": 5.7,
-      "trading_value_eok": 167,
-      "volume_ratio": 1.54,
-      "close_pos": 83,
-      "foreign_net": 44574,
-      "inst_net": 35706,
-      "score_breakdown": {
-        "aligned": {
-          "label": "정배열",
-          "passed": true,
-          "detail": "종가 68,600 / 5일 65,700 / 20일 64,700"
-        },
-        "high_close": {
-          "label": "고가 부근 마감",
-          "passed": true,
-          "detail": "종가 위치 83% (기준 70%↑)"
-        },
-        "volume_up": {
-          "label": "거래량 증가",
-          "passed": true,
-          "detail": "20일 평균 대비 1.54배 (기준 1.2배↑)"
-        },
-        "foreign_buy": {
-          "label": "외국인 순매수",
-          "passed": true,
-          "detail": "+4.5만주"
-        },
-        "inst_buy": {
-          "label": "기관 순매수",
-          "passed": true,
-          "detail": "+3.6만주"
-        },
-        "twin_buy": {
-          "label": "동반 순매수",
-          "passed": true,
-          "detail": "외국인·기관 쌍끌이"
+          "detail": "동반 순매수"
         }
       }
     },
@@ -1542,28 +1489,28 @@
       "score": 5,
       "max_score": 6,
       "price": 15760,
-      "change_pct": 6.92,
+      "change_pct": 6.99,
       "ret_5d": 8.8,
-      "trading_value_eok": 288,
-      "volume_ratio": 1.66,
-      "close_pos": 97,
+      "trading_value_eok": 221,
+      "volume_ratio": 1.27,
+      "close_pos": 96,
       "foreign_net": 201551,
       "inst_net": 295533,
       "score_breakdown": {
         "aligned": {
           "label": "정배열",
           "passed": false,
-          "detail": "종가 15,760 / 5일 14,774 / 20일 15,114"
+          "detail": "5일선 14,774 ≤ 20일선 15,114"
         },
         "high_close": {
           "label": "고가 부근 마감",
           "passed": true,
-          "detail": "종가 위치 97% (기준 70%↑)"
+          "detail": "종가 위치 0.96 (기준 0.70↑)"
         },
         "volume_up": {
           "label": "거래량 증가",
           "passed": true,
-          "detail": "20일 평균 대비 1.66배 (기준 1.2배↑)"
+          "detail": "직전 20일 평균 대비 1.27배 (기준 1.2배↑)"
         },
         "foreign_buy": {
           "label": "외국인 순매수",
@@ -1578,7 +1525,56 @@
         "twin_buy": {
           "label": "동반 순매수",
           "passed": true,
-          "detail": "외국인·기관 쌍끌이"
+          "detail": "동반 순매수"
+        }
+      }
+    },
+    {
+      "code": "047050",
+      "name": "포스코인터내셔널",
+      "market": "KOSPI",
+      "market_kr": "코스피",
+      "market_cap_eok": 94295,
+      "score": 5,
+      "max_score": 6,
+      "price": 53600,
+      "change_pct": 4.69,
+      "ret_5d": 11.4,
+      "trading_value_eok": 191,
+      "volume_ratio": 1.08,
+      "close_pos": 73,
+      "foreign_net": 152892,
+      "inst_net": 28514,
+      "score_breakdown": {
+        "aligned": {
+          "label": "정배열",
+          "passed": true,
+          "detail": "5일선 50,620 > 20일선 48,785"
+        },
+        "high_close": {
+          "label": "고가 부근 마감",
+          "passed": true,
+          "detail": "종가 위치 0.73 (기준 0.70↑)"
+        },
+        "volume_up": {
+          "label": "거래량 증가",
+          "passed": false,
+          "detail": "직전 20일 평균 대비 1.08배 (기준 1.2배↑)"
+        },
+        "foreign_buy": {
+          "label": "외국인 순매수",
+          "passed": true,
+          "detail": "+15.3만주"
+        },
+        "inst_buy": {
+          "label": "기관 순매수",
+          "passed": true,
+          "detail": "+2.9만주"
+        },
+        "twin_buy": {
+          "label": "동반 순매수",
+          "passed": true,
+          "detail": "동반 순매수"
         }
       }
     },
@@ -1591,28 +1587,28 @@
       "score": 5,
       "max_score": 6,
       "price": 28300,
-      "change_pct": 5.4,
+      "change_pct": 5.2,
       "ret_5d": 3.1,
-      "trading_value_eok": 179,
-      "volume_ratio": 2.04,
-      "close_pos": 90,
+      "trading_value_eok": 124,
+      "volume_ratio": 1.42,
+      "close_pos": 89,
       "foreign_net": 66717,
       "inst_net": 83997,
       "score_breakdown": {
         "aligned": {
           "label": "정배열",
           "passed": false,
-          "detail": "종가 28,300 / 5일 27,390 / 20일 27,740"
+          "detail": "5일선 27,390 ≤ 20일선 27,740"
         },
         "high_close": {
           "label": "고가 부근 마감",
           "passed": true,
-          "detail": "종가 위치 90% (기준 70%↑)"
+          "detail": "종가 위치 0.89 (기준 0.70↑)"
         },
         "volume_up": {
           "label": "거래량 증가",
           "passed": true,
-          "detail": "20일 평균 대비 2.04배 (기준 1.2배↑)"
+          "detail": "직전 20일 평균 대비 1.42배 (기준 1.2배↑)"
         },
         "foreign_buy": {
           "label": "외국인 순매수",
@@ -1627,7 +1623,7 @@
         "twin_buy": {
           "label": "동반 순매수",
           "passed": true,
-          "detail": "외국인·기관 쌍끌이"
+          "detail": "동반 순매수"
         }
       }
     },
@@ -1640,7 +1636,7 @@
       "score": 5,
       "max_score": 6,
       "price": 5580,
-      "change_pct": 6.08,
+      "change_pct": 5.68,
       "ret_5d": 10.1,
       "trading_value_eok": 113,
       "volume_ratio": 0.96,
@@ -1651,17 +1647,17 @@
         "aligned": {
           "label": "정배열",
           "passed": true,
-          "detail": "종가 5,580 / 5일 5,338 / 20일 5,044"
+          "detail": "5일선 5,338 > 20일선 5,044"
         },
         "high_close": {
           "label": "고가 부근 마감",
           "passed": true,
-          "detail": "종가 위치 94% (기준 70%↑)"
+          "detail": "종가 위치 0.94 (기준 0.70↑)"
         },
         "volume_up": {
           "label": "거래량 증가",
           "passed": false,
-          "detail": "20일 평균 대비 0.96배 (기준 1.2배↑)"
+          "detail": "직전 20일 평균 대비 0.96배 (기준 1.2배↑)"
         },
         "foreign_buy": {
           "label": "외국인 순매수",
@@ -1676,46 +1672,46 @@
         "twin_buy": {
           "label": "동반 순매수",
           "passed": true,
-          "detail": "외국인·기관 쌍끌이"
+          "detail": "동반 순매수"
         }
       }
     },
     {
-      "code": "000270",
-      "name": "기아",
+      "code": "139480",
+      "name": "이마트",
       "market": "KOSPI",
       "market_kr": "코스피",
-      "market_cap_eok": 391194,
-      "score": 4,
+      "market_cap_eok": 18535,
+      "score": 5,
       "max_score": 6,
-      "price": 100200,
-      "change_pct": 2.35,
-      "ret_5d": 2.3,
-      "trading_value_eok": 838,
-      "volume_ratio": 0.82,
-      "close_pos": 67,
-      "foreign_net": 62940,
-      "inst_net": 35798,
+      "price": 68600,
+      "change_pct": 5.05,
+      "ret_5d": 5.7,
+      "trading_value_eok": 113,
+      "volume_ratio": 1.04,
+      "close_pos": 83,
+      "foreign_net": 44574,
+      "inst_net": 35706,
       "score_breakdown": {
         "aligned": {
           "label": "정배열",
           "passed": true,
-          "detail": "종가 100,200 / 5일 98,840 / 20일 94,630"
+          "detail": "5일선 65,700 > 20일선 64,700"
         },
         "high_close": {
           "label": "고가 부근 마감",
-          "passed": false,
-          "detail": "종가 위치 67% (기준 70%↑)"
+          "passed": true,
+          "detail": "종가 위치 0.83 (기준 0.70↑)"
         },
         "volume_up": {
           "label": "거래량 증가",
           "passed": false,
-          "detail": "20일 평균 대비 0.82배 (기준 1.2배↑)"
+          "detail": "직전 20일 평균 대비 1.04배 (기준 1.2배↑)"
         },
         "foreign_buy": {
           "label": "외국인 순매수",
           "passed": true,
-          "detail": "+6.3만주"
+          "detail": "+4.5만주"
         },
         "inst_buy": {
           "label": "기관 순매수",
@@ -1725,7 +1721,56 @@
         "twin_buy": {
           "label": "동반 순매수",
           "passed": true,
-          "detail": "외국인·기관 쌍끌이"
+          "detail": "동반 순매수"
+        }
+      }
+    },
+    {
+      "code": "003490",
+      "name": "대한항공",
+      "market": "KOSPI",
+      "market_kr": "코스피",
+      "market_cap_eok": 118567,
+      "score": 4,
+      "max_score": 6,
+      "price": 32200,
+      "change_pct": 4.04,
+      "ret_5d": 3.5,
+      "trading_value_eok": 801,
+      "volume_ratio": 1.0,
+      "close_pos": 86,
+      "foreign_net": 636711,
+      "inst_net": 280692,
+      "score_breakdown": {
+        "aligned": {
+          "label": "정배열",
+          "passed": false,
+          "detail": "5일선 31,240 ≤ 20일선 31,292"
+        },
+        "high_close": {
+          "label": "고가 부근 마감",
+          "passed": true,
+          "detail": "종가 위치 0.86 (기준 0.70↑)"
+        },
+        "volume_up": {
+          "label": "거래량 증가",
+          "passed": false,
+          "detail": "직전 20일 평균 대비 1.00배 (기준 1.2배↑)"
+        },
+        "foreign_buy": {
+          "label": "외국인 순매수",
+          "passed": true,
+          "detail": "+63.7만주"
+        },
+        "inst_buy": {
+          "label": "기관 순매수",
+          "passed": true,
+          "detail": "+28.1만주"
+        },
+        "twin_buy": {
+          "label": "동반 순매수",
+          "passed": true,
+          "detail": "동반 순매수"
         }
       }
     }
@@ -1740,29 +1785,29 @@
       "sector": "해운·물류",
       "rec_date": "2026-12-07",
       "rec_close": 24650,
-      "change_pct": 5.57,
+      "change_pct": 6.02,
       "score": 6,
       "max_score": 6,
-      "trading_value_eok": 957,
-      "volume_ratio": 3.29,
-      "close_pos": 97,
+      "trading_value_eok": 557,
+      "volume_ratio": 1.92,
+      "close_pos": 96,
       "foreign_net": 1278148,
       "inst_net": 206608,
       "score_breakdown": {
         "aligned": {
           "label": "정배열",
           "passed": true,
-          "detail": "5·20일선 정배열 유지"
+          "detail": "5일선 23,420 > 20일선 22,125"
         },
         "high_close": {
           "label": "고가 부근 마감",
           "passed": true,
-          "detail": "종가 위치 97%"
+          "detail": "종가 위치 0.96 (기준 0.70↑)"
         },
         "volume_up": {
           "label": "거래량 증가",
           "passed": true,
-          "detail": "20일 평균 대비 3.29배"
+          "detail": "직전 20일 평균 대비 1.92배 (기준 1.2배↑)"
         },
         "foreign_buy": {
           "label": "외국인 순매수",
@@ -1777,18 +1822,31 @@
         "twin_buy": {
           "label": "동반 순매수",
           "passed": true,
-          "detail": "외국인·기관 쌍끌이"
+          "detail": "동반 순매수"
         }
       },
       "verification": {
         "status": "PASS",
         "risk_flags": [],
         "catalysts": [
-          "운임 반등",
-          "인프라 투자"
+          "투자 확대",
+          "인프라 투자",
+          "수출 확대",
+          "업황 회복"
         ],
-        "summary": "美 터미널 투자 확대 및 운임 반등 모멘텀 · 악재 공시 없음",
         "headlines": [
+          {
+            "type": "공시",
+            "title": "에이치엠엠(주) 임시주주총회 결과",
+            "date": "2026-11-25",
+            "url": "https://m.stock.naver.com/domestic/stock/011200/notice"
+          },
+          {
+            "type": "뉴스",
+            "title": "\"웃돈 주고 지분 100% 사야 한다니…누가 M&A 하겠나\"",
+            "date": "2026-12-07",
+            "url": "https://n.news.naver.com/mnews/article/015/0005362938"
+          },
           {
             "type": "뉴스",
             "title": "HMM, 美 터미널 투자 확대…하역 능력 50% 키운다",
@@ -1813,29 +1871,29 @@
       "sector": "조선·해양플랜트",
       "rec_date": "2026-12-07",
       "rec_close": 252500,
-      "change_pct": 4.12,
-      "score": 6,
+      "change_pct": 3.7,
+      "score": 5,
       "max_score": 6,
-      "trading_value_eok": 532,
-      "volume_ratio": 1.25,
-      "close_pos": 77,
+      "trading_value_eok": 469,
+      "volume_ratio": 1.1,
+      "close_pos": 76,
       "foreign_net": 24363,
       "inst_net": 13148,
       "score_breakdown": {
         "aligned": {
           "label": "정배열",
           "passed": true,
-          "detail": "5·20일선 정배열 유지"
+          "detail": "5일선 246,900 > 20일선 234,625"
         },
         "high_close": {
           "label": "고가 부근 마감",
           "passed": true,
-          "detail": "종가 위치 77%"
+          "detail": "종가 위치 0.76 (기준 0.70↑)"
         },
         "volume_up": {
           "label": "거래량 증가",
-          "passed": true,
-          "detail": "20일 평균 대비 1.25배"
+          "passed": false,
+          "detail": "직전 20일 평균 대비 1.10배 (기준 1.2배↑)"
         },
         "foreign_buy": {
           "label": "외국인 순매수",
@@ -1850,7 +1908,7 @@
         "twin_buy": {
           "label": "동반 순매수",
           "passed": true,
-          "detail": "외국인·기관 쌍끌이"
+          "detail": "동반 순매수"
         }
       },
       "verification": {
@@ -1858,14 +1916,27 @@
         "risk_flags": [],
         "catalysts": [
           "공급계약",
-          "대형 수주"
+          "실적 개선",
+          "수주",
+          "주주환원"
         ],
-        "summary": "단일판매·공급계약체결 수주 모멘텀 · 악재 공시 없음",
         "headlines": [
           {
             "type": "공시",
             "title": "에이치디한국조선해양(주) 단일판매ㆍ공급계약체결(자회사의 주요경영사항)",
             "date": "2026-12-03",
+            "url": "https://m.stock.naver.com/domestic/stock/009540/notice"
+          },
+          {
+            "type": "공시",
+            "title": "에이치디한국조선해양(주) 영업(잠정)실적(공정공시)",
+            "date": "2026-11-24",
+            "url": "https://m.stock.naver.com/domestic/stock/009540/notice"
+          },
+          {
+            "type": "공시",
+            "title": "에이치디한국조선해양(주) 영업(잠정)실적(공정공시)(자회사의 주요경영사항)",
+            "date": "2026-11-24",
             "url": "https://m.stock.naver.com/domestic/stock/009540/notice"
           }
         ]
@@ -1886,29 +1957,29 @@
       "sector": "철강·금속",
       "rec_date": "2026-12-07",
       "rec_close": 28300,
-      "change_pct": 5.4,
+      "change_pct": 5.2,
       "score": 5,
       "max_score": 6,
-      "trading_value_eok": 179,
-      "volume_ratio": 2.04,
-      "close_pos": 90,
+      "trading_value_eok": 124,
+      "volume_ratio": 1.42,
+      "close_pos": 89,
       "foreign_net": 66717,
       "inst_net": 83997,
       "score_breakdown": {
         "aligned": {
           "label": "정배열",
           "passed": false,
-          "detail": "20일선 돌파 완료 · 5일선 교차 시도"
+          "detail": "5일선 27,390 ≤ 20일선 27,740"
         },
         "high_close": {
           "label": "고가 부근 마감",
           "passed": true,
-          "detail": "종가 위치 90%"
+          "detail": "종가 위치 0.89 (기준 0.70↑)"
         },
         "volume_up": {
           "label": "거래량 증가",
           "passed": true,
-          "detail": "20일 평균 대비 2.04배"
+          "detail": "직전 20일 평균 대비 1.42배 (기준 1.2배↑)"
         },
         "foreign_buy": {
           "label": "외국인 순매수",
@@ -1923,23 +1994,35 @@
         "twin_buy": {
           "label": "동반 순매수",
           "passed": true,
-          "detail": "외국인·기관 쌍끌이"
+          "detail": "동반 순매수"
         }
       },
       "verification": {
         "status": "PASS",
         "risk_flags": [],
         "catalysts": [
-          "수급 전환",
-          "반덤핑 모멘텀"
+          "수주",
+          "정책 수혜",
+          "수출 확대"
         ],
-        "summary": "외국인·기관 쌍끌이 전환 및 거래량 2배 급증 · 악재 공시 없음",
         "headlines": [
           {
-            "type": "공시",
-            "title": "최근 14일 특이 희석·악재 공시 없음 확인",
+            "type": "뉴스",
+            "title": "[마켓인]고금리 장기화하는데…내년 회사채 만기 75조 도래",
             "date": "2026-12-07",
-            "url": "https://m.stock.naver.com/domestic/stock/004020/notice"
+            "url": "https://n.news.naver.com/mnews/article/018/0006421631"
+          },
+          {
+            "type": "뉴스",
+            "title": "한때 ‘세계 2위’ DB메탈, 6개월째 전기로 멈춰… 韓 합금철 산업 위...",
+            "date": "2026-12-07",
+            "url": "https://n.news.naver.com/mnews/article/366/0001209914"
+          },
+          {
+            "type": "뉴스",
+            "title": "해외수주 '1500억달러' 넘겼다…현대건설, 원전·AI 인프라로 승부수",
+            "date": "2026-12-07",
+            "url": "https://n.news.naver.com/mnews/article/123/0002395612"
           }
         ]
       },
@@ -2067,6 +2150,7 @@
         const { meta, stats, today_recommendations = [], screener_candidates = [], records = [], guideline_v4 = {} } = data;
 
         $("board-title").textContent = meta.title || "익일 상승 종목 보드";
+        $("version-tag").textContent = meta.version || "기준 v2";
         $("as-of-text").textContent = `${meta.as_of_kst || meta.trade_date} 기준`;
 
         const bm = meta.benchmarks || {};
@@ -2125,7 +2209,8 @@
           todayContainer.innerHTML = `<div class="recs-grid">${today_recommendations.map((r) => {
             const url = `https://finance.naver.com/item/main.naver?code=${encodeURIComponent(r.code)}`;
             const confCls = r.confidence === "상" ? "high" : (r.confidence === "중" ? "mid" : "");
-            const vSummary = (r.verification && r.verification.summary) || "최근 14일 악재 공시 없음";
+            const hl = (r.verification && r.verification.headlines && r.verification.headlines[0]) || null;
+            const hlText = hl ? `[${hl.type}] ${hl.title}` : "최근 14일 악재 공시·뉴스 미검출";
             return `
               <article class="rec-card glass">
                 <div class="rec-top">
@@ -2153,8 +2238,8 @@
                 </div>
                 <div class="rec-reason">${esc(r.reason)}</div>
                 <div class="verify-line">
-                  <span>✓ 공시·뉴스 검증 통과</span>
-                  <span class="muted" style="font-weight:500;">${esc(vSummary.slice(0, 26))}${vSummary.length > 26 ? "…" : ""}</span>
+                  <span>✓ 뉴스·공시 확인</span>
+                  <span class="muted" style="font-weight:500;" title="${esc(hlText)}">${esc(hlText)}</span>
                 </div>
               </article>
             `;
