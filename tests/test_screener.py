@@ -171,11 +171,27 @@ class TestStockBoardScreenerV2(unittest.TestCase):
         self.assertEqual(v_posco["catalysts"], [])
         self.assertEqual(v_posco["primary_caution"]["keyword"], "가격제한폭 확대요건")
 
-        # 5) 확신도: 6점+PASS=상, 6점+CAUTION=중, 5점+PASS=중, 4점=하
-        self.assertEqual(screener.evaluate_confidence_v2(6, ["수주"], 8.0, "PASS"), "상")
-        self.assertEqual(screener.evaluate_confidence_v2(6, ["수주"], 8.0, "CAUTION"), "중")
-        self.assertEqual(screener.evaluate_confidence_v2(5, ["수주"], 5.0, "PASS"), "중")
-        self.assertEqual(screener.evaluate_confidence_v2(4, ["수주"], 5.0, "PASS"), "하")
+        # 5) 제목에 부정 표현("하락" 등)이 있으면 호재 태그 금지 + 주의(CAUTION) 분류
+        neg_items = [
+            {"type": "뉴스", "title": "내년 컨테이너 운임 30% 하락 전망…HMM, 벌크 키운다", "body": "HMM", "date": "2026-12-07"},
+        ]
+        v_neg = screener.verify_news_and_disclosures_v2(neg_items, "2026-12-07", stock_name="HMM")
+        self.assertEqual(v_neg["status"], "CAUTION")
+        self.assertEqual(v_neg["catalysts"], [])
+
+        # 6) 방향을 알 수 없는 잠정 실적 공시는 중립("실적 공시") 표시
+        neutral_items = [
+            {"type": "공시", "title": "에이치디한국조선해양(주) 영업(잠정)실적(공정공시)", "date": "2026-12-01"},
+        ]
+        v_neu = screener.verify_news_and_disclosures_v2(neutral_items, "2026-12-07", stock_name="HD한국조선해양")
+        self.assertEqual(v_neu["status"], "PASS")
+        self.assertEqual(v_neu["catalysts"], ["실적 공시"])
+
+        # 7) 확신도: 6점+PASS=상, 6점+CAUTION=중, 5점+PASS=중, 4점=하 (관련 키워드 미사용)
+        self.assertEqual(screener.evaluate_confidence_v2(6, 8.0, "PASS"), "상")
+        self.assertEqual(screener.evaluate_confidence_v2(6, 8.0, "CAUTION"), "중")
+        self.assertEqual(screener.evaluate_confidence_v2(5, 5.0, "PASS"), "중")
+        self.assertEqual(screener.evaluate_confidence_v2(4, 5.0, "PASS"), "하")
 
     def test_unrelated_news_filtered_by_stock_name(self):
         items = [

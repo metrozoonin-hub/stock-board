@@ -106,26 +106,46 @@ MARKET_MEASURE_CAUTION_KEYWORDS = (
     "공매도 과열",
 )
 
-# 4단계 우선 조건 (지속성 재료)
-PERSISTENT_CATALYST_MAP: dict[str, str] = {
-    "실적": "실적 개선",
-    "호실적": "실적 개선",
-    "어닝 서프라이즈": "실적 개선",
+# 제목 부정 표현 (호재 태그 금지, 주의로 분류)
+NEGATIVE_TITLE_KEYWORDS = (
+    "하락",
+    "급락",
+    "감소",
+    "부진",
+    "악화",
+    "둔화",
+    "적자",
+    "우려",
+)
+
+# 방향을 알 수 없는 중립 공시 키워드 (호재/악재 단정 금지, 중립 표시)
+NEUTRAL_DISCLOSURE_MAP: dict[str, str] = {
+    "영업(잠정)실적": "실적 공시",
+    "잠정실적": "실적 공시",
+    "매출액또는손익구조": "실적 공시",
+    "분기보고서": "정기 공시",
+    "반기보고서": "정기 공시",
+    "사업보고서": "정기 공시",
+}
+
+# 관련 키워드 추출 (참고 표시용, 확신도 계산 미사용)
+RELATED_KEYWORD_MAP: dict[str, str] = {
+    "호실적": "호실적",
+    "어닝 서프라이즈": "어닝 서프라이즈",
     "흑자전환": "흑자전환",
     "수주": "수주",
     "공급계약": "공급계약",
-    "정책": "정책 수혜",
-    "밸류업": "정책 수혜",
-    "자사주": "주주환원",
-    "자기주식": "주주환원",
-    "소각": "주주환원",
+    "정책": "정책",
+    "밸류업": "밸류업",
+    "자사주": "자사주",
+    "자기주식": "자사주",
+    "소각": "소각",
     "배당": "배당",
-    "업황": "업황 회복",
-    "운임": "업황 회복",
-    "수출": "수출 확대",
+    "운임": "운임",
+    "수출": "수출",
     "투자 확대": "투자 확대",
-    "터미널": "인프라 투자",
-    "반덤핑": "정책 수혜",
+    "터미널": "터미널",
+    "반덤핑": "반덤핑",
     "목표가 상향": "목표가 상향",
 }
 
@@ -493,8 +513,28 @@ def verify_news_and_disclosures_v2(
             )
             continue
 
-        # 3) 일반 공시/뉴스에서만 지속성 재료 태그 추출
-        for kw, tag in PERSISTENT_CATALYST_MAP.items():
+        # 3) 제목에 부정 표현이 있으면 호재 태그 금지, 주의로 분류
+        neg_kw = next((nk for nk in NEGATIVE_TITLE_KEYWORDS if nk in title), None)
+        if neg_kw:
+            caution_items.append(
+                {
+                    "keyword": f"부정 표현({neg_kw})",
+                    "type": item.get("type", "뉴스"),
+                    "date": item.get("date", ""),
+                    "title": title,
+                }
+            )
+            continue
+
+        # 4) 방향을 알 수 없는 중립 공시 표시
+        neutral_tag = next((label for kw, label in NEUTRAL_DISCLOSURE_MAP.items() if kw in title), None)
+        if neutral_tag:
+            if neutral_tag not in catalysts:
+                catalysts.append(neutral_tag)
+            continue
+
+        # 5) 일반 공시/뉴스에서 관련 키워드 추출 (참고 표시용)
+        for kw, tag in RELATED_KEYWORD_MAP.items():
             if kw in title and tag not in catalysts:
                 catalysts.append(tag)
 
@@ -531,12 +571,11 @@ def verify_news_and_disclosures_v2(
 
 def evaluate_confidence_v2(
     score: int,
-    catalysts: list[str],
     ret_5d: float,
     verification_status: str = "PASS",
 ) -> str:
     """
-    4단계 확신도 (상/중/하):
+    4단계 확신도 (상/중/하) — 관련 키워드(재료 태그)는 확신도 계산에 쓰지 않음:
       - 상: 6점이면서 리스크·주의(CAUTION/REJECT) 없고 단기 과열 아님
       - 중: 5점(리스크 없음), 또는 6점이지만 주의 공시·과열 조짐 존재
       - 하: 4점 이하, 또는 5점이면서 주의 공시·단기 과열(5일 >= 15%) 존재
@@ -921,7 +960,7 @@ def build_reason_from_fields(cand: dict[str, Any], verif: dict[str, Any]) -> str
         parts.append(f"주의({primary_caution['keyword']}): {primary_caution['title']}")
     catalysts = verif.get("catalysts") or []
     if catalysts:
-        parts.append(f"재료: {', '.join(catalysts[:2])}")
+        parts.append(f"관련 키워드: {', '.join(catalysts[:2])}")
     headlines = verif.get("headlines") or []
     if headlines and (not primary_caution or headlines[0]["title"] != primary_caution["title"]):
         parts.append(f"관련: {headlines[0]['title']}")
@@ -1116,7 +1155,6 @@ def run_screening(
                 verif = cand["verification"]
                 conf = evaluate_confidence_v2(
                     cand["score"],
-                    verif["catalysts"],
                     cand["ret_5d"],
                     verif["status"],
                 )
