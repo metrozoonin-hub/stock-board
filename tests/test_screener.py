@@ -137,6 +137,46 @@ class TestStockBoardScreenerV2(unittest.TestCase):
         self.assertIn("거래대금 557억", reason)
         self.assertIn("실제 수집 헤드라인", reason)
 
+    def test_risk_relief_and_caution_and_confidence(self):
+        # 1) 투자경고 해제 / 거래정지 해제는 악재로 잡지 않음
+        relief_items = [
+            {"type": "공시", "title": "대한광통신(주) 투자경고종목 지정해제", "date": "2026-12-07"},
+            {"type": "공시", "title": "테스트(주) 매매거래정지 해제 안내", "date": "2026-12-07"},
+        ]
+        v_relief = screener.verify_news_and_disclosures_v2(relief_items, "2026-12-07")
+        self.assertEqual(v_relief["status"], "PASS")
+
+        # 2) 보호예수 해제는 오버행 리스크이므로 여전히 REJECT
+        overhang = [{"type": "공시", "title": "최대주주 보호예수 해제 예정", "date": "2026-12-07"}]
+        v_over = screener.verify_news_and_disclosures_v2(overhang, "2026-12-07")
+        self.assertEqual(v_over["status"], "REJECT")
+        self.assertEqual(v_over["primary_risk"]["keyword"], "보호예수 해제")
+
+        # 3) 실제 매매거래정지 예고는 단일 키워드 + 제목으로 REJECT
+        stop_items = [
+            {"type": "공시", "title": "대한광통신(주) 매매거래정지 예고", "date": "2026-12-07"},
+            {"type": "공시", "title": "대한광통신(주) 투자경고종목지정", "date": "2026-11-24"},
+        ]
+        v_stop = screener.verify_news_and_disclosures_v2(stop_items, "2026-12-07")
+        self.assertEqual(v_stop["status"], "REJECT")
+        self.assertEqual(v_stop["risk_flags"], ["매매거래정지"])
+        self.assertEqual(v_stop["primary_risk"]["title"], "대한광통신(주) 매매거래정지 예고")
+
+        # 4) 가격제한폭 확대요건은 호재가 아니라 시장 조치 주의(CAUTION)
+        posco_items = [
+            {"type": "공시", "title": "(주)포스코디엑스 주식선물ㆍ주식옵션 2단계 가격제한폭 확대요건 도달(상승)", "date": "2026-11-24"},
+        ]
+        v_posco = screener.verify_news_and_disclosures_v2(posco_items, "2026-12-07")
+        self.assertEqual(v_posco["status"], "CAUTION")
+        self.assertEqual(v_posco["catalysts"], [])
+        self.assertEqual(v_posco["primary_caution"]["keyword"], "가격제한폭 확대요건")
+
+        # 5) 확신도: 6점+PASS=상, 6점+CAUTION=중, 5점+PASS=중, 4점=하
+        self.assertEqual(screener.evaluate_confidence_v2(6, ["수주"], 8.0, "PASS"), "상")
+        self.assertEqual(screener.evaluate_confidence_v2(6, ["수주"], 8.0, "CAUTION"), "중")
+        self.assertEqual(screener.evaluate_confidence_v2(5, ["수주"], 5.0, "PASS"), "중")
+        self.assertEqual(screener.evaluate_confidence_v2(4, ["수주"], 5.0, "PASS"), "하")
+
     def test_sync_embedded_html(self):
         with tempfile.TemporaryDirectory() as tmp:
             f = Path(tmp) / "index.html"

@@ -2,10 +2,10 @@
   "meta": {
     "title": "익일 상승 종목 보드",
     "version": "기준 v2",
-    "as_of_kst": "2026-12-07 22:36",
+    "as_of_kst": "2026-12-07 22:44",
     "trade_date": "2026-12-07",
     "is_intraday": false,
-    "session_label": "자동/수동 갱신 (22:36 KST)",
+    "session_label": "자동/수동 갱신 (22:44 KST)",
     "schedule_kst": [
       "13:45",
       "16:20",
@@ -128,6 +128,9 @@
       "verification": {
         "status": "PASS",
         "risk_flags": [],
+        "primary_risk": null,
+        "caution_items": [],
+        "primary_caution": null,
         "catalysts": [
           "투자 확대",
           "인프라 투자",
@@ -135,12 +138,6 @@
           "업황 회복"
         ],
         "headlines": [
-          {
-            "type": "공시",
-            "title": "에이치엠엠(주) 임시주주총회 결과",
-            "date": "2026-11-25",
-            "url": "https://m.stock.naver.com/domestic/stock/011200/notice"
-          },
           {
             "type": "뉴스",
             "title": "\"웃돈 주고 지분 100% 사야 한다니…누가 M&A 하겠나\"",
@@ -152,11 +149,17 @@
             "title": "HMM, 美 터미널 투자 확대…하역 능력 50% 키운다",
             "date": "2026-12-05",
             "url": "https://n.news.naver.com/mnews/article/030/0003493509"
+          },
+          {
+            "type": "뉴스",
+            "title": "세계 4번째 수출 1조 달러 달성 뒷받침한 한국해운[기고/전준수]",
+            "date": "2026-12-04",
+            "url": "https://n.news.naver.com/mnews/article/020/0003767305"
           }
         ]
       },
       "confidence": "상",
-      "reason": "6/6점 · 외국인(+127.8만주)·기관(+20.7만주) 동반 순매수 · 거래대금 557억 · 거래량 1.92배 · 종가위치 96% · 재료: 투자 확대, 인프라 투자 · 관련: 에이치엠엠(주) 임시주주총회 결과",
+      "reason": "6/6점 · 외국인(+127.8만주)·기관(+20.7만주) 동반 순매수 · 거래대금 557억 · 거래량 1.92배 · 종가위치 96% · 재료: 투자 확대, 인프라 투자 · 관련: \"웃돈 주고 지분 100% 사야 한다니…누가 M&A 하겠나\"",
       "next_date": null,
       "next_close": null,
       "return_pct": null,
@@ -211,20 +214,29 @@
         }
       },
       "verification": {
-        "status": "PASS",
+        "status": "CAUTION",
         "risk_flags": [],
+        "primary_risk": null,
+        "caution_items": [
+          {
+            "keyword": "가격제한폭 확대요건",
+            "type": "공시",
+            "date": "2026-11-24",
+            "title": "(주)포스코디엑스 주식선물ㆍ주식옵션 2단계 가격제한폭 확대요건 도달(상승)"
+          }
+        ],
+        "primary_caution": {
+          "keyword": "가격제한폭 확대요건",
+          "type": "공시",
+          "date": "2026-11-24",
+          "title": "(주)포스코디엑스 주식선물ㆍ주식옵션 2단계 가격제한폭 확대요건 도달(상승)"
+        },
         "catalysts": [
           "정책 수혜",
           "실적 개선",
           "주주환원"
         ],
         "headlines": [
-          {
-            "type": "공시",
-            "title": "(주)포스코디엑스 주식선물ㆍ주식옵션 2단계 가격제한폭 확대요건 도달(상승)",
-            "date": "2026-11-24",
-            "url": "https://m.stock.naver.com/domestic/stock/022100/notice"
-          },
           {
             "type": "뉴스",
             "title": "엔비디아 악재 속 코스피 하락...반도체 대신 보안주·지주사 순환매",
@@ -236,11 +248,17 @@
             "title": "코스피 0.34% 하락 마감…외국인 8522억원 순매도",
             "date": "2026-12-07",
             "url": "https://n.news.naver.com/mnews/article/030/0003494158"
+          },
+          {
+            "type": "뉴스",
+            "title": "[마켓뷰] AI 악재에 투자 심리 회복 못 해…코스피, 소폭 하락",
+            "date": "2026-12-07",
+            "url": "https://n.news.naver.com/mnews/article/366/0001209957"
           }
         ]
       },
-      "confidence": "상",
-      "reason": "6/6점 · 외국인(+3.6만주)·기관(+15.0만주) 동반 순매수 · 거래대금 162억 · 거래량 2.43배 · 종가위치 96% · 재료: 정책 수혜, 실적 개선 · 관련: (주)포스코디엑스 주식선물ㆍ주식옵션 2단계 가격제한폭 확대요건 도달(상승)",
+      "confidence": "중",
+      "reason": "6/6점 · 외국인(+3.6만주)·기관(+15.0만주) 동반 순매수 · 거래대금 162억 · 거래량 2.43배 · 종가위치 96% · 주의(가격제한폭 확대요건): (주)포스코디엑스 주식선물ㆍ주식옵션 2단계 가격제한폭 확대요건 도달(상승) · 재료: 정책 수혜, 실적 개선 · 관련: 엔비디아 악재 속 코스피 하락...반도체 대신 보안주·지주사 순환매",
       "next_date": null,
       "next_close": null,
       "return_pct": null,
@@ -297,35 +315,38 @@
       "verification": {
         "status": "PASS",
         "risk_flags": [],
+        "primary_risk": null,
+        "caution_items": [],
+        "primary_caution": null,
         "catalysts": [
-          "공급계약",
-          "실적 개선",
           "수주",
-          "주주환원"
+          "주주환원",
+          "배당",
+          "공급계약"
         ],
         "headlines": [
           {
-            "type": "공시",
-            "title": "에이치디한국조선해양(주) 단일판매ㆍ공급계약체결(자회사의 주요경영사항)",
-            "date": "2026-12-03",
-            "url": "https://m.stock.naver.com/domestic/stock/009540/notice"
+            "type": "뉴스",
+            "title": "인도, 韓 조선사에 잇단 ‘러브콜’… HD현대 조선소 프로젝트도 ‘순...",
+            "date": "2026-12-07",
+            "url": "https://n.news.naver.com/mnews/article/366/0001209951"
           },
           {
-            "type": "공시",
-            "title": "에이치디한국조선해양(주) 영업(잠정)실적(공정공시)",
-            "date": "2026-11-24",
-            "url": "https://m.stock.naver.com/domestic/stock/009540/notice"
+            "type": "뉴스",
+            "title": "트럭으로 선박에 암모니아 연료 공급… 울산서 세계 최초 실증",
+            "date": "2026-12-07",
+            "url": "https://n.news.naver.com/mnews/article/469/0000969920"
           },
           {
-            "type": "공시",
-            "title": "에이치디한국조선해양(주) 영업(잠정)실적(공정공시)(자회사의 주요경영사항)",
-            "date": "2026-11-24",
-            "url": "https://m.stock.naver.com/domestic/stock/009540/notice"
+            "type": "뉴스",
+            "title": "국민성장펀드 수혈에도 투자처 고심 깊은 PEF",
+            "date": "2026-12-06",
+            "url": "https://n.news.naver.com/mnews/article/009/0005773999"
           }
         ]
       },
-      "confidence": "상",
-      "reason": "5/6점 · 외국인(+2.4만주)·기관(+1.3만주) 동반 순매수 · 거래대금 469억 · 거래량 1.10배 · 종가위치 76% · 재료: 공급계약, 실적 개선 · 관련: 에이치디한국조선해양(주) 단일판매ㆍ공급계약체결(자회사의 주요경영사항)",
+      "confidence": "중",
+      "reason": "5/6점 · 외국인(+2.4만주)·기관(+1.3만주) 동반 순매수 · 거래대금 469억 · 거래량 1.10배 · 종가위치 76% · 재료: 수주, 주주환원 · 관련: 인도, 韓 조선사에 잇단 ‘러브콜’… HD현대 조선소 프로젝트도 ‘순...",
       "next_date": null,
       "next_close": null,
       "return_pct": null,
@@ -832,7 +853,10 @@
       "name": "대한광통신",
       "score": 6,
       "max_score": 6,
-      "reason": "4단계 리스크 제외 키워드 감지 (거래정지, 매매거래정지, 투자경고)"
+      "keyword": "매매거래정지",
+      "title": "대한광통신(주) 매매거래정지 예고",
+      "date": "2026-12-07",
+      "reason": "매매거래정지 — [공시 2026-12-07] 대한광통신(주) 매매거래정지 예고"
     }
   ],
   "records": [
@@ -886,6 +910,9 @@
       "verification": {
         "status": "PASS",
         "risk_flags": [],
+        "primary_risk": null,
+        "caution_items": [],
+        "primary_caution": null,
         "catalysts": [
           "투자 확대",
           "인프라 투자",
@@ -893,12 +920,6 @@
           "업황 회복"
         ],
         "headlines": [
-          {
-            "type": "공시",
-            "title": "에이치엠엠(주) 임시주주총회 결과",
-            "date": "2026-11-25",
-            "url": "https://m.stock.naver.com/domestic/stock/011200/notice"
-          },
           {
             "type": "뉴스",
             "title": "\"웃돈 주고 지분 100% 사야 한다니…누가 M&A 하겠나\"",
@@ -910,11 +931,17 @@
             "title": "HMM, 美 터미널 투자 확대…하역 능력 50% 키운다",
             "date": "2026-12-05",
             "url": "https://n.news.naver.com/mnews/article/030/0003493509"
+          },
+          {
+            "type": "뉴스",
+            "title": "세계 4번째 수출 1조 달러 달성 뒷받침한 한국해운[기고/전준수]",
+            "date": "2026-12-04",
+            "url": "https://n.news.naver.com/mnews/article/020/0003767305"
           }
         ]
       },
       "confidence": "상",
-      "reason": "6/6점 · 외국인(+127.8만주)·기관(+20.7만주) 동반 순매수 · 거래대금 557억 · 거래량 1.92배 · 종가위치 96% · 재료: 투자 확대, 인프라 투자 · 관련: 에이치엠엠(주) 임시주주총회 결과",
+      "reason": "6/6점 · 외국인(+127.8만주)·기관(+20.7만주) 동반 순매수 · 거래대금 557억 · 거래량 1.92배 · 종가위치 96% · 재료: 투자 확대, 인프라 투자 · 관련: \"웃돈 주고 지분 100% 사야 한다니…누가 M&A 하겠나\"",
       "next_date": null,
       "next_close": null,
       "return_pct": null,
@@ -969,20 +996,29 @@
         }
       },
       "verification": {
-        "status": "PASS",
+        "status": "CAUTION",
         "risk_flags": [],
+        "primary_risk": null,
+        "caution_items": [
+          {
+            "keyword": "가격제한폭 확대요건",
+            "type": "공시",
+            "date": "2026-11-24",
+            "title": "(주)포스코디엑스 주식선물ㆍ주식옵션 2단계 가격제한폭 확대요건 도달(상승)"
+          }
+        ],
+        "primary_caution": {
+          "keyword": "가격제한폭 확대요건",
+          "type": "공시",
+          "date": "2026-11-24",
+          "title": "(주)포스코디엑스 주식선물ㆍ주식옵션 2단계 가격제한폭 확대요건 도달(상승)"
+        },
         "catalysts": [
           "정책 수혜",
           "실적 개선",
           "주주환원"
         ],
         "headlines": [
-          {
-            "type": "공시",
-            "title": "(주)포스코디엑스 주식선물ㆍ주식옵션 2단계 가격제한폭 확대요건 도달(상승)",
-            "date": "2026-11-24",
-            "url": "https://m.stock.naver.com/domestic/stock/022100/notice"
-          },
           {
             "type": "뉴스",
             "title": "엔비디아 악재 속 코스피 하락...반도체 대신 보안주·지주사 순환매",
@@ -994,11 +1030,17 @@
             "title": "코스피 0.34% 하락 마감…외국인 8522억원 순매도",
             "date": "2026-12-07",
             "url": "https://n.news.naver.com/mnews/article/030/0003494158"
+          },
+          {
+            "type": "뉴스",
+            "title": "[마켓뷰] AI 악재에 투자 심리 회복 못 해…코스피, 소폭 하락",
+            "date": "2026-12-07",
+            "url": "https://n.news.naver.com/mnews/article/366/0001209957"
           }
         ]
       },
-      "confidence": "상",
-      "reason": "6/6점 · 외국인(+3.6만주)·기관(+15.0만주) 동반 순매수 · 거래대금 162억 · 거래량 2.43배 · 종가위치 96% · 재료: 정책 수혜, 실적 개선 · 관련: (주)포스코디엑스 주식선물ㆍ주식옵션 2단계 가격제한폭 확대요건 도달(상승)",
+      "confidence": "중",
+      "reason": "6/6점 · 외국인(+3.6만주)·기관(+15.0만주) 동반 순매수 · 거래대금 162억 · 거래량 2.43배 · 종가위치 96% · 주의(가격제한폭 확대요건): (주)포스코디엑스 주식선물ㆍ주식옵션 2단계 가격제한폭 확대요건 도달(상승) · 재료: 정책 수혜, 실적 개선 · 관련: 엔비디아 악재 속 코스피 하락...반도체 대신 보안주·지주사 순환매",
       "next_date": null,
       "next_close": null,
       "return_pct": null,
@@ -1055,35 +1097,38 @@
       "verification": {
         "status": "PASS",
         "risk_flags": [],
+        "primary_risk": null,
+        "caution_items": [],
+        "primary_caution": null,
         "catalysts": [
-          "공급계약",
-          "실적 개선",
           "수주",
-          "주주환원"
+          "주주환원",
+          "배당",
+          "공급계약"
         ],
         "headlines": [
           {
-            "type": "공시",
-            "title": "에이치디한국조선해양(주) 단일판매ㆍ공급계약체결(자회사의 주요경영사항)",
-            "date": "2026-12-03",
-            "url": "https://m.stock.naver.com/domestic/stock/009540/notice"
+            "type": "뉴스",
+            "title": "인도, 韓 조선사에 잇단 ‘러브콜’… HD현대 조선소 프로젝트도 ‘순...",
+            "date": "2026-12-07",
+            "url": "https://n.news.naver.com/mnews/article/366/0001209951"
           },
           {
-            "type": "공시",
-            "title": "에이치디한국조선해양(주) 영업(잠정)실적(공정공시)",
-            "date": "2026-11-24",
-            "url": "https://m.stock.naver.com/domestic/stock/009540/notice"
+            "type": "뉴스",
+            "title": "트럭으로 선박에 암모니아 연료 공급… 울산서 세계 최초 실증",
+            "date": "2026-12-07",
+            "url": "https://n.news.naver.com/mnews/article/469/0000969920"
           },
           {
-            "type": "공시",
-            "title": "에이치디한국조선해양(주) 영업(잠정)실적(공정공시)(자회사의 주요경영사항)",
-            "date": "2026-11-24",
-            "url": "https://m.stock.naver.com/domestic/stock/009540/notice"
+            "type": "뉴스",
+            "title": "국민성장펀드 수혈에도 투자처 고심 깊은 PEF",
+            "date": "2026-12-06",
+            "url": "https://n.news.naver.com/mnews/article/009/0005773999"
           }
         ]
       },
-      "confidence": "상",
-      "reason": "5/6점 · 외국인(+2.4만주)·기관(+1.3만주) 동반 순매수 · 거래대금 469억 · 거래량 1.10배 · 종가위치 76% · 재료: 공급계약, 실적 개선 · 관련: 에이치디한국조선해양(주) 단일판매ㆍ공급계약체결(자회사의 주요경영사항)",
+      "confidence": "중",
+      "reason": "5/6점 · 외국인(+2.4만주)·기관(+1.3만주) 동반 순매수 · 거래대금 469억 · 거래량 1.10배 · 종가위치 76% · 재료: 수주, 주주환원 · 관련: 인도, 韓 조선사에 잇단 ‘러브콜’… HD현대 조선소 프로젝트도 ‘순...",
       "next_date": null,
       "next_close": null,
       "return_pct": null,

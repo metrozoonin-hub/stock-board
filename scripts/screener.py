@@ -52,27 +52,27 @@ SPAC_OR_FUND_KEYWORDS = (
 SPAC_NUM_RE = re.compile(r"\d+호$")
 PREFERRED_SUFFIX_RE = re.compile(r"(?:\d*우[A-Z]?)$")
 
-# 4단계 제외 조건 키워드 (시장조치·다음거래일 이벤트·악재)
+# 4단계 제외 조건 키워드 (긴 키워드를 앞에 두어 구체적 키워드 1개만 매칭)
 EXCLUDE_RISK_KEYWORDS = (
+    "매매거래정지",
+    "거래정지",
     "투자경고",
     "투자위험",
     "관리종목",
-    "거래정지",
-    "매매거래정지",
     "상장폐지",
     "유상증자",
     "보호예수 해제",
     "의무보유 해제",
-    "블록딜",
     "시간외 대량매매",
-    "전환사채",
+    "블록딜",
     "신주인수권부사채",
+    "전환사채",
     "교환사채",
-    "횡령",
-    "배임",
     "감사의견 거절",
     "감사의견 한정",
     "불성실공시",
+    "횡령",
+    "배임",
     "압수수색",
     "검찰 기소",
     "회생절차",
@@ -80,6 +80,30 @@ EXCLUDE_RISK_KEYWORDS = (
     "어닝 쇼크",
     "실적 부진",
     "적자전환",
+)
+
+# 악재 해소/해제 문구 (단, 보호예수 해제·의무보유 해제는 오버행 리스크이므로 제외)
+RISK_RELIEF_KEYWORDS = (
+    "해제",
+    "종료",
+    "철회",
+    "기각",
+    "무혐의",
+    "해소",
+    "취소",
+)
+OVERHANG_RELEASE_KEYWORDS = ("보호예수 해제", "의무보유 해제")
+
+# 시장 조치성 주의 공시/뉴스 키워드 (호재로 분류 금지, 주의로 표시)
+MARKET_MEASURE_CAUTION_KEYWORDS = (
+    "가격제한폭 확대요건",
+    "가격제한폭 확대",
+    "단기과열",
+    "투자주의",
+    "변동성완화장치",
+    "현저한 시황변동",
+    "조회공시",
+    "공매도 과열",
 )
 
 # 4단계 우선 조건 (지속성 재료)
@@ -375,12 +399,24 @@ def market_filter_max_recs(benchmarks: dict[str, dict[str, float]], default_max:
     return default_max, f"시장 정상(KOSPI {kospi_chg:+.2f}%, KOSDAQ {kosdaq_chg:+.2f}%)"
 
 
+def is_risk_relief_title(title: str, keyword: str) -> bool:
+    """투자경고 해제·거래정지 해제 등 악재 해소를 뜻하는 제목 여부 판별."""
+    if keyword in OVERHANG_RELEASE_KEYWORDS:
+        return False
+    return any(rel in title for rel in RISK_RELIEF_KEYWORDS)
+
+
 def verify_news_and_disclosures_v2(
     items: list[dict[str, str]],
     ref_date_iso: str,
     lookback_days: int = 14,
 ) -> dict[str, Any]:
-    """4단계 뉴스·공시 확인 (실제로 받은 제목만 사용, 문장 생성 금지)."""
+    """
+    4단계 뉴스·공시 확인 (실제로 받은 제목만 사용):
+      - 악재 해소("해제", "종료", "철회" 등) 제목은 악재로 잡지 않음 (보호예수/의무보유 해제 제외)
+      - 제외 사유는 실제 걸린 대표 키워드 1개 + 해당 공시·기사 제목을 함께 기록
+      - 시장 조치성 공시(가격제한폭 확대요건, 단기과열, 투자주의 등)는 호재로 분류하지 않고 주의(CAUTION)로 표시
+    """
     try:
         ref_dt = datetime.strptime(ref_date_iso, "%Y-%m-%d")
     except ValueError:
@@ -400,38 +436,88 @@ def verify_news_and_disclosures_v2(
         if keep:
             recent_items.append(item)
 
-    risk_hits: list[str] = []
+    # 최신 날짜 항목을 우선 점검하여 가장 최근·구체적 리스크를 대표로 기록
+    sorted_items = sorted(recent_items, key=lambda x: x.get("date", ""), reverse=True)
+
+    matched_risks: list[dict[str, str]] = []
+    caution_items: list[dict[str, str]] = []
     catalysts: list[str] = []
-    for item in recent_items:
+
+    for item in sorted_items:
         title = item.get("title", "")
+
+        # 1) 제외 리스크 검사 (해소 제목 제외, 한 제목당 가장 구체적인 키워드 1개)
         for kw in EXCLUDE_RISK_KEYWORDS:
-            if kw in title and kw not in risk_hits:
-                risk_hits.append(kw)
+            if kw in title and not is_risk_relief_title(title, kw):
+                matched_risks.append(
+                    {
+                        "keyword": kw,
+                        "type": item.get("type", "공시"),
+                        "date": item.get("date", ""),
+                        "title": title,
+                    }
+                )
+                break
+
+        # 2) 시장 조치성 주의 공시/뉴스 검사 (호재 분류 금지)
+        caution_kw = next((ck for ck in MARKET_MEASURE_CAUTION_KEYWORDS if ck in title), None)
+        if caution_kw and not is_risk_relief_title(title, caution_kw):
+            caution_items.append(
+                {
+                    "keyword": caution_kw,
+                    "type": item.get("type", "공시"),
+                    "date": item.get("date", ""),
+                    "title": title,
+                }
+            )
+            continue
+
+        # 3) 일반 공시/뉴스에서만 지속성 재료 태그 추출
         for kw, tag in PERSISTENT_CATALYST_MAP.items():
             if kw in title and tag not in catalysts:
                 catalysts.append(tag)
 
-    status = "REJECT" if risk_hits else "PASS"
+    primary_risk = matched_risks[0] if matched_risks else None
+    primary_caution = caution_items[0] if caution_items else None
+
+    if primary_risk:
+        status = "REJECT"
+    elif primary_caution:
+        status = "CAUTION"
+    else:
+        status = "PASS"
+
     return {
         "status": status,
-        "risk_flags": risk_hits,
+        "risk_flags": [primary_risk["keyword"]] if primary_risk else [],
+        "primary_risk": primary_risk,
+        "caution_items": caution_items[:3],
+        "primary_caution": primary_caution,
         "catalysts": catalysts[:4],
-        "headlines": recent_items[:3],
+        "headlines": sorted_items[:3],
     }
 
 
-def evaluate_confidence_v2(score: int, catalysts: list[str], ret_5d: float) -> str:
+def evaluate_confidence_v2(
+    score: int,
+    catalysts: list[str],
+    ret_5d: float,
+    verification_status: str = "PASS",
+) -> str:
     """
     4단계 확신도 (상/중/하):
-      - 상: 5~6점, 지속성 재료 뚜렷, 과열 아님
-      - 중: 4점 안팎이거나 점수는 높지만 재료가 약함
-      - 하: 조건 통과했으나 단기 과열 조짐(5일 >= 15%) 또는 불확실 요소 존재
+      - 상: 6점이면서 리스크·주의(CAUTION/REJECT) 없고 단기 과열 아님
+      - 중: 5점(리스크 없음), 또는 6점이지만 주의 공시·과열 조짐 존재
+      - 하: 4점 이하, 또는 5점이면서 주의 공시·단기 과열(5일 >= 15%) 존재
     """
-    if ret_5d >= 15.0:
-        return "하"
-    if score >= 5 and len(catalysts) > 0:
+    has_caution = verification_status != "PASS"
+    overheated = ret_5d >= 15.0
+
+    if score >= 6 and (not has_caution) and (not overheated):
         return "상"
-    if score >= 4:
+    if score >= 6:
+        return "중"
+    if score == 5 and (not has_caution) and (not overheated):
         return "중"
     return "하"
 
@@ -790,11 +876,14 @@ def build_reason_from_fields(cand: dict[str, Any], verif: dict[str, Any]) -> str
         f"거래량 {cand['volume_ratio']:.2f}배",
         f"종가위치 {cand['close_pos']}%",
     ]
+    primary_caution = verif.get("primary_caution")
+    if primary_caution:
+        parts.append(f"주의({primary_caution['keyword']}): {primary_caution['title']}")
     catalysts = verif.get("catalysts") or []
     if catalysts:
         parts.append(f"재료: {', '.join(catalysts[:2])}")
     headlines = verif.get("headlines") or []
-    if headlines:
+    if headlines and (not primary_caution or headlines[0]["title"] != primary_caution["title"]):
         parts.append(f"관련: {headlines[0]['title']}")
     return " · ".join(parts)
 
@@ -939,6 +1028,17 @@ def run_screening(
                 news_items = client.fetch_news_and_disclosures(cand["code"])
                 verif = verify_news_and_disclosures_v2(news_items, latest_trade_date)
                 if verif["status"] == "REJECT":
+                    pr = verif.get("primary_risk") or {}
+                    kw = pr.get("keyword") or (verif["risk_flags"][0] if verif["risk_flags"] else "리스크")
+                    doc_type = pr.get("type", "공시")
+                    doc_date = pr.get("date", "")
+                    doc_title = pr.get("title", "")
+                    date_part = f" {doc_date}" if doc_date else ""
+                    reason_txt = (
+                        f"{kw} — [{doc_type}{date_part}] {doc_title}"
+                        if doc_title
+                        else f"리스크 제외 ({kw})"
+                    )
                     excluded_by_risk.append(
                         {
                             "rank": idx,
@@ -946,7 +1046,10 @@ def run_screening(
                             "name": cand["name"],
                             "score": cand["score"],
                             "max_score": cand["max_score"],
-                            "reason": f"4단계 리스크 제외 키워드 감지 ({', '.join(verif['risk_flags'][:3])})",
+                            "keyword": kw,
+                            "title": doc_title,
+                            "date": doc_date,
+                            "reason": reason_txt,
                         }
                     )
                     continue
@@ -954,10 +1057,11 @@ def run_screening(
                 cand_copy["verification"] = verif
                 verified_pool.append((idx, cand_copy))
 
-            # 점수 최우선 -> 동점 시 지속성 재료 유무 -> 거래대금 큰 순
+            # 점수 최우선 -> 동점 시 주의 없음(PASS) 우선 -> 지속성 재료 유무 -> 거래대금 큰 순
             verified_pool.sort(
                 key=lambda item: (
                     item[1]["score"],
+                    1 if item[1]["verification"]["status"] == "PASS" else 0,
                     1 if item[1]["verification"]["catalysts"] else 0,
                     item[1]["trading_value_eok"],
                 ),
@@ -968,7 +1072,12 @@ def run_screening(
             for _, cand in verified_pool[:market_cap_limit]:
                 chosen_codes.add(cand["code"])
                 verif = cand["verification"]
-                conf = evaluate_confidence_v2(cand["score"], verif["catalysts"], cand["ret_5d"])
+                conf = evaluate_confidence_v2(
+                    cand["score"],
+                    verif["catalysts"],
+                    cand["ret_5d"],
+                    verif["status"],
+                )
                 rec_obj = {
                     "code": cand["code"],
                     "name": cand["name"],

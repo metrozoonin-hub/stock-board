@@ -552,6 +552,10 @@
       min-width: 0;
     }
 
+    .verify-line.caution {
+      color: var(--warn);
+    }
+
     .verify-line > span:first-child {
       white-space: nowrap;
       flex-shrink: 0;
@@ -894,9 +898,10 @@
       <div>
         <h3 style="font-size:0.86rem; margin-bottom:6px;">4단계. 최종 선별 · 시장 필터 · 결과 판정</h3>
         <ul class="modal-list">
-          <li><strong>제외 조건:</strong> 투자경고·투자위험·관리종목, 다음 거래일 이벤트(실적발표·보호예수 해제·유상증자·블록딜), 악재성 뉴스·공시 감지 시 제외합니다.</li>
-          <li><strong>시장 필터 &amp; 추천 수:</strong> 코스피·코스닥 급락·변동성 확대 시 추천 수를 축소하거나 추천 없음으로 남기며, 최대 3종목만 선별합니다.</li>
-          <li><strong>결과 판정:</strong> <span id="modal-eval-rule"></span></li>
+          <li><strong>제외 조건:</strong> 투자경고·투자위험·관리종목, 매매거래정지, 다음 거래일 이벤트(실적발표·보호예수 해제·유상증자·블록딜), 악재성 뉴스·공시 감지 시 제외합니다. (해제·종료 등 해소 공시는 악재에서 제외)</li>
+          <li><strong>시장 조치 주의:</strong> 가격제한폭 확대요건 도달·단기과열·투자주의 등 시장 조치성 공시는 호재로 분류하지 않고 주의로 표시합니다.</li>
+          <li><strong>시장 필터 &amp; 확신도:</strong> 지수 급락·고변동성 시 추천 수를 축소하거나 추천 없음으로 남깁니다. 확신도 <strong>상</strong>은 6점이면서 리스크·주의가 없을 때만 부여하며, 5점 또는 주의 공시가 있는 6점은 <strong>중</strong>으로 분류합니다.</li>
+          <li><strong>결과 판정:</strong> <span id="modal-eval-rule">추천일 종가와 다음 거래일 종가를 비교해 상승(&gt;0%) / 하락(&lt;0%) / 보합(=0%)을 판정합니다. 장중 고가는 참고 값으로만 기록하며, 적중률 = 상승 건수 ÷ 판정 완료 건수입니다.</span></li>
         </ul>
       </div>
     </div>
@@ -908,10 +913,10 @@
   "meta": {
     "title": "익일 상승 종목 보드",
     "version": "기준 v2",
-    "as_of_kst": "2026-12-07 22:36",
+    "as_of_kst": "2026-12-07 22:44",
     "trade_date": "2026-12-07",
     "is_intraday": false,
-    "session_label": "자동/수동 갱신 (22:36 KST)",
+    "session_label": "자동/수동 갱신 (22:44 KST)",
     "schedule_kst": [
       "13:45",
       "16:20",
@@ -1034,6 +1039,9 @@
       "verification": {
         "status": "PASS",
         "risk_flags": [],
+        "primary_risk": null,
+        "caution_items": [],
+        "primary_caution": null,
         "catalysts": [
           "투자 확대",
           "인프라 투자",
@@ -1041,12 +1049,6 @@
           "업황 회복"
         ],
         "headlines": [
-          {
-            "type": "공시",
-            "title": "에이치엠엠(주) 임시주주총회 결과",
-            "date": "2026-11-25",
-            "url": "https://m.stock.naver.com/domestic/stock/011200/notice"
-          },
           {
             "type": "뉴스",
             "title": "\"웃돈 주고 지분 100% 사야 한다니…누가 M&A 하겠나\"",
@@ -1058,11 +1060,17 @@
             "title": "HMM, 美 터미널 투자 확대…하역 능력 50% 키운다",
             "date": "2026-12-05",
             "url": "https://n.news.naver.com/mnews/article/030/0003493509"
+          },
+          {
+            "type": "뉴스",
+            "title": "세계 4번째 수출 1조 달러 달성 뒷받침한 한국해운[기고/전준수]",
+            "date": "2026-12-04",
+            "url": "https://n.news.naver.com/mnews/article/020/0003767305"
           }
         ]
       },
       "confidence": "상",
-      "reason": "6/6점 · 외국인(+127.8만주)·기관(+20.7만주) 동반 순매수 · 거래대금 557억 · 거래량 1.92배 · 종가위치 96% · 재료: 투자 확대, 인프라 투자 · 관련: 에이치엠엠(주) 임시주주총회 결과",
+      "reason": "6/6점 · 외국인(+127.8만주)·기관(+20.7만주) 동반 순매수 · 거래대금 557억 · 거래량 1.92배 · 종가위치 96% · 재료: 투자 확대, 인프라 투자 · 관련: \"웃돈 주고 지분 100% 사야 한다니…누가 M&A 하겠나\"",
       "next_date": null,
       "next_close": null,
       "return_pct": null,
@@ -1117,20 +1125,29 @@
         }
       },
       "verification": {
-        "status": "PASS",
+        "status": "CAUTION",
         "risk_flags": [],
+        "primary_risk": null,
+        "caution_items": [
+          {
+            "keyword": "가격제한폭 확대요건",
+            "type": "공시",
+            "date": "2026-11-24",
+            "title": "(주)포스코디엑스 주식선물ㆍ주식옵션 2단계 가격제한폭 확대요건 도달(상승)"
+          }
+        ],
+        "primary_caution": {
+          "keyword": "가격제한폭 확대요건",
+          "type": "공시",
+          "date": "2026-11-24",
+          "title": "(주)포스코디엑스 주식선물ㆍ주식옵션 2단계 가격제한폭 확대요건 도달(상승)"
+        },
         "catalysts": [
           "정책 수혜",
           "실적 개선",
           "주주환원"
         ],
         "headlines": [
-          {
-            "type": "공시",
-            "title": "(주)포스코디엑스 주식선물ㆍ주식옵션 2단계 가격제한폭 확대요건 도달(상승)",
-            "date": "2026-11-24",
-            "url": "https://m.stock.naver.com/domestic/stock/022100/notice"
-          },
           {
             "type": "뉴스",
             "title": "엔비디아 악재 속 코스피 하락...반도체 대신 보안주·지주사 순환매",
@@ -1142,11 +1159,17 @@
             "title": "코스피 0.34% 하락 마감…외국인 8522억원 순매도",
             "date": "2026-12-07",
             "url": "https://n.news.naver.com/mnews/article/030/0003494158"
+          },
+          {
+            "type": "뉴스",
+            "title": "[마켓뷰] AI 악재에 투자 심리 회복 못 해…코스피, 소폭 하락",
+            "date": "2026-12-07",
+            "url": "https://n.news.naver.com/mnews/article/366/0001209957"
           }
         ]
       },
-      "confidence": "상",
-      "reason": "6/6점 · 외국인(+3.6만주)·기관(+15.0만주) 동반 순매수 · 거래대금 162억 · 거래량 2.43배 · 종가위치 96% · 재료: 정책 수혜, 실적 개선 · 관련: (주)포스코디엑스 주식선물ㆍ주식옵션 2단계 가격제한폭 확대요건 도달(상승)",
+      "confidence": "중",
+      "reason": "6/6점 · 외국인(+3.6만주)·기관(+15.0만주) 동반 순매수 · 거래대금 162억 · 거래량 2.43배 · 종가위치 96% · 주의(가격제한폭 확대요건): (주)포스코디엑스 주식선물ㆍ주식옵션 2단계 가격제한폭 확대요건 도달(상승) · 재료: 정책 수혜, 실적 개선 · 관련: 엔비디아 악재 속 코스피 하락...반도체 대신 보안주·지주사 순환매",
       "next_date": null,
       "next_close": null,
       "return_pct": null,
@@ -1203,35 +1226,38 @@
       "verification": {
         "status": "PASS",
         "risk_flags": [],
+        "primary_risk": null,
+        "caution_items": [],
+        "primary_caution": null,
         "catalysts": [
-          "공급계약",
-          "실적 개선",
           "수주",
-          "주주환원"
+          "주주환원",
+          "배당",
+          "공급계약"
         ],
         "headlines": [
           {
-            "type": "공시",
-            "title": "에이치디한국조선해양(주) 단일판매ㆍ공급계약체결(자회사의 주요경영사항)",
-            "date": "2026-12-03",
-            "url": "https://m.stock.naver.com/domestic/stock/009540/notice"
+            "type": "뉴스",
+            "title": "인도, 韓 조선사에 잇단 ‘러브콜’… HD현대 조선소 프로젝트도 ‘순...",
+            "date": "2026-12-07",
+            "url": "https://n.news.naver.com/mnews/article/366/0001209951"
           },
           {
-            "type": "공시",
-            "title": "에이치디한국조선해양(주) 영업(잠정)실적(공정공시)",
-            "date": "2026-11-24",
-            "url": "https://m.stock.naver.com/domestic/stock/009540/notice"
+            "type": "뉴스",
+            "title": "트럭으로 선박에 암모니아 연료 공급… 울산서 세계 최초 실증",
+            "date": "2026-12-07",
+            "url": "https://n.news.naver.com/mnews/article/469/0000969920"
           },
           {
-            "type": "공시",
-            "title": "에이치디한국조선해양(주) 영업(잠정)실적(공정공시)(자회사의 주요경영사항)",
-            "date": "2026-11-24",
-            "url": "https://m.stock.naver.com/domestic/stock/009540/notice"
+            "type": "뉴스",
+            "title": "국민성장펀드 수혈에도 투자처 고심 깊은 PEF",
+            "date": "2026-12-06",
+            "url": "https://n.news.naver.com/mnews/article/009/0005773999"
           }
         ]
       },
-      "confidence": "상",
-      "reason": "5/6점 · 외국인(+2.4만주)·기관(+1.3만주) 동반 순매수 · 거래대금 469억 · 거래량 1.10배 · 종가위치 76% · 재료: 공급계약, 실적 개선 · 관련: 에이치디한국조선해양(주) 단일판매ㆍ공급계약체결(자회사의 주요경영사항)",
+      "confidence": "중",
+      "reason": "5/6점 · 외국인(+2.4만주)·기관(+1.3만주) 동반 순매수 · 거래대금 469억 · 거래량 1.10배 · 종가위치 76% · 재료: 수주, 주주환원 · 관련: 인도, 韓 조선사에 잇단 ‘러브콜’… HD현대 조선소 프로젝트도 ‘순...",
       "next_date": null,
       "next_close": null,
       "return_pct": null,
@@ -1738,7 +1764,10 @@
       "name": "대한광통신",
       "score": 6,
       "max_score": 6,
-      "reason": "4단계 리스크 제외 키워드 감지 (거래정지, 매매거래정지, 투자경고)"
+      "keyword": "매매거래정지",
+      "title": "대한광통신(주) 매매거래정지 예고",
+      "date": "2026-12-07",
+      "reason": "매매거래정지 — [공시 2026-12-07] 대한광통신(주) 매매거래정지 예고"
     }
   ],
   "records": [
@@ -1792,6 +1821,9 @@
       "verification": {
         "status": "PASS",
         "risk_flags": [],
+        "primary_risk": null,
+        "caution_items": [],
+        "primary_caution": null,
         "catalysts": [
           "투자 확대",
           "인프라 투자",
@@ -1799,12 +1831,6 @@
           "업황 회복"
         ],
         "headlines": [
-          {
-            "type": "공시",
-            "title": "에이치엠엠(주) 임시주주총회 결과",
-            "date": "2026-11-25",
-            "url": "https://m.stock.naver.com/domestic/stock/011200/notice"
-          },
           {
             "type": "뉴스",
             "title": "\"웃돈 주고 지분 100% 사야 한다니…누가 M&A 하겠나\"",
@@ -1816,11 +1842,17 @@
             "title": "HMM, 美 터미널 투자 확대…하역 능력 50% 키운다",
             "date": "2026-12-05",
             "url": "https://n.news.naver.com/mnews/article/030/0003493509"
+          },
+          {
+            "type": "뉴스",
+            "title": "세계 4번째 수출 1조 달러 달성 뒷받침한 한국해운[기고/전준수]",
+            "date": "2026-12-04",
+            "url": "https://n.news.naver.com/mnews/article/020/0003767305"
           }
         ]
       },
       "confidence": "상",
-      "reason": "6/6점 · 외국인(+127.8만주)·기관(+20.7만주) 동반 순매수 · 거래대금 557억 · 거래량 1.92배 · 종가위치 96% · 재료: 투자 확대, 인프라 투자 · 관련: 에이치엠엠(주) 임시주주총회 결과",
+      "reason": "6/6점 · 외국인(+127.8만주)·기관(+20.7만주) 동반 순매수 · 거래대금 557억 · 거래량 1.92배 · 종가위치 96% · 재료: 투자 확대, 인프라 투자 · 관련: \"웃돈 주고 지분 100% 사야 한다니…누가 M&A 하겠나\"",
       "next_date": null,
       "next_close": null,
       "return_pct": null,
@@ -1875,20 +1907,29 @@
         }
       },
       "verification": {
-        "status": "PASS",
+        "status": "CAUTION",
         "risk_flags": [],
+        "primary_risk": null,
+        "caution_items": [
+          {
+            "keyword": "가격제한폭 확대요건",
+            "type": "공시",
+            "date": "2026-11-24",
+            "title": "(주)포스코디엑스 주식선물ㆍ주식옵션 2단계 가격제한폭 확대요건 도달(상승)"
+          }
+        ],
+        "primary_caution": {
+          "keyword": "가격제한폭 확대요건",
+          "type": "공시",
+          "date": "2026-11-24",
+          "title": "(주)포스코디엑스 주식선물ㆍ주식옵션 2단계 가격제한폭 확대요건 도달(상승)"
+        },
         "catalysts": [
           "정책 수혜",
           "실적 개선",
           "주주환원"
         ],
         "headlines": [
-          {
-            "type": "공시",
-            "title": "(주)포스코디엑스 주식선물ㆍ주식옵션 2단계 가격제한폭 확대요건 도달(상승)",
-            "date": "2026-11-24",
-            "url": "https://m.stock.naver.com/domestic/stock/022100/notice"
-          },
           {
             "type": "뉴스",
             "title": "엔비디아 악재 속 코스피 하락...반도체 대신 보안주·지주사 순환매",
@@ -1900,11 +1941,17 @@
             "title": "코스피 0.34% 하락 마감…외국인 8522억원 순매도",
             "date": "2026-12-07",
             "url": "https://n.news.naver.com/mnews/article/030/0003494158"
+          },
+          {
+            "type": "뉴스",
+            "title": "[마켓뷰] AI 악재에 투자 심리 회복 못 해…코스피, 소폭 하락",
+            "date": "2026-12-07",
+            "url": "https://n.news.naver.com/mnews/article/366/0001209957"
           }
         ]
       },
-      "confidence": "상",
-      "reason": "6/6점 · 외국인(+3.6만주)·기관(+15.0만주) 동반 순매수 · 거래대금 162억 · 거래량 2.43배 · 종가위치 96% · 재료: 정책 수혜, 실적 개선 · 관련: (주)포스코디엑스 주식선물ㆍ주식옵션 2단계 가격제한폭 확대요건 도달(상승)",
+      "confidence": "중",
+      "reason": "6/6점 · 외국인(+3.6만주)·기관(+15.0만주) 동반 순매수 · 거래대금 162억 · 거래량 2.43배 · 종가위치 96% · 주의(가격제한폭 확대요건): (주)포스코디엑스 주식선물ㆍ주식옵션 2단계 가격제한폭 확대요건 도달(상승) · 재료: 정책 수혜, 실적 개선 · 관련: 엔비디아 악재 속 코스피 하락...반도체 대신 보안주·지주사 순환매",
       "next_date": null,
       "next_close": null,
       "return_pct": null,
@@ -1961,35 +2008,38 @@
       "verification": {
         "status": "PASS",
         "risk_flags": [],
+        "primary_risk": null,
+        "caution_items": [],
+        "primary_caution": null,
         "catalysts": [
-          "공급계약",
-          "실적 개선",
           "수주",
-          "주주환원"
+          "주주환원",
+          "배당",
+          "공급계약"
         ],
         "headlines": [
           {
-            "type": "공시",
-            "title": "에이치디한국조선해양(주) 단일판매ㆍ공급계약체결(자회사의 주요경영사항)",
-            "date": "2026-12-03",
-            "url": "https://m.stock.naver.com/domestic/stock/009540/notice"
+            "type": "뉴스",
+            "title": "인도, 韓 조선사에 잇단 ‘러브콜’… HD현대 조선소 프로젝트도 ‘순...",
+            "date": "2026-12-07",
+            "url": "https://n.news.naver.com/mnews/article/366/0001209951"
           },
           {
-            "type": "공시",
-            "title": "에이치디한국조선해양(주) 영업(잠정)실적(공정공시)",
-            "date": "2026-11-24",
-            "url": "https://m.stock.naver.com/domestic/stock/009540/notice"
+            "type": "뉴스",
+            "title": "트럭으로 선박에 암모니아 연료 공급… 울산서 세계 최초 실증",
+            "date": "2026-12-07",
+            "url": "https://n.news.naver.com/mnews/article/469/0000969920"
           },
           {
-            "type": "공시",
-            "title": "에이치디한국조선해양(주) 영업(잠정)실적(공정공시)(자회사의 주요경영사항)",
-            "date": "2026-11-24",
-            "url": "https://m.stock.naver.com/domestic/stock/009540/notice"
+            "type": "뉴스",
+            "title": "국민성장펀드 수혈에도 투자처 고심 깊은 PEF",
+            "date": "2026-12-06",
+            "url": "https://n.news.naver.com/mnews/article/009/0005773999"
           }
         ]
       },
-      "confidence": "상",
-      "reason": "5/6점 · 외국인(+2.4만주)·기관(+1.3만주) 동반 순매수 · 거래대금 469억 · 거래량 1.10배 · 종가위치 76% · 재료: 공급계약, 실적 개선 · 관련: 에이치디한국조선해양(주) 단일판매ㆍ공급계약체결(자회사의 주요경영사항)",
+      "confidence": "중",
+      "reason": "5/6점 · 외국인(+2.4만주)·기관(+1.3만주) 동반 순매수 · 거래대금 469억 · 거래량 1.10배 · 종가위치 76% · 재료: 수주, 주주환원 · 관련: 인도, 韓 조선사에 잇단 ‘러브콜’… HD현대 조선소 프로젝트도 ‘순...",
       "next_date": null,
       "next_close": null,
       "return_pct": null,
@@ -2213,8 +2263,14 @@
           todayContainer.innerHTML = `<div class="recs-grid">${today_recommendations.map((r) => {
             const url = `https://finance.naver.com/item/main.naver?code=${encodeURIComponent(r.code)}`;
             const confCls = r.confidence === "상" ? "high" : (r.confidence === "중" ? "mid" : "");
-            const hl = (r.verification && r.verification.headlines && r.verification.headlines[0]) || null;
-            const hlText = hl ? `[${hl.type}] ${hl.title}` : "최근 14일 악재 공시·뉴스 미검출";
+            const verif = r.verification || {};
+            const isCaution = verif.status === "CAUTION";
+            const cautionObj = verif.primary_caution || (verif.caution_items && verif.caution_items[0]) || null;
+            const hl = (verif.headlines && verif.headlines[0]) || null;
+            const verifyBadge = isCaution ? "⚠ 주의 (시장 조치)" : "✓ 뉴스·공시 확인";
+            const hlText = isCaution && cautionObj
+              ? `[${cautionObj.type} ${cautionObj.date || ""}] ${cautionObj.title}`
+              : (hl ? `[${hl.type}] ${hl.title}` : "최근 14일 악재 공시·뉴스 미검출");
             return `
               <article class="rec-card glass">
                 <div class="rec-top">
@@ -2241,8 +2297,8 @@
                   <span>기관 ${fmtSupply(r.inst_net)}</span>
                 </div>
                 <div class="rec-reason">${esc(r.reason)}</div>
-                <div class="verify-line">
-                  <span>✓ 뉴스·공시 확인</span>
+                <div class="verify-line ${isCaution ? "caution" : ""}">
+                  <span>${verifyBadge}</span>
                   <span class="muted" style="font-weight:500;" title="${esc(hlText)}">${esc(hlText)}</span>
                 </div>
               </article>
@@ -2334,7 +2390,9 @@
           .map((item) => `<li>${esc(item)}</li>`).join("");
         $("modal-scoring-list").innerHTML = (guideline_v2.scoring_criteria || [])
           .map((c, idx) => `<li><strong>${idx + 1}. ${esc(c.label)} (1점):</strong> ${esc(c.desc)}</li>`).join("");
-        $("modal-eval-rule").textContent = guideline_v2.evaluation_rule || "";
+        if (guideline_v2.evaluation_rule) {
+          $("modal-eval-rule").textContent = guideline_v2.evaluation_rule;
+        }
       }
 
       function safeGetStorage(key) {
