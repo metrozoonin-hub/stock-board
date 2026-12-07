@@ -177,6 +177,28 @@ class TestStockBoardScreenerV2(unittest.TestCase):
         self.assertEqual(screener.evaluate_confidence_v2(5, ["수주"], 5.0, "PASS"), "중")
         self.assertEqual(screener.evaluate_confidence_v2(4, ["수주"], 5.0, "PASS"), "하")
 
+    def test_unrelated_news_filtered_by_stock_name(self):
+        items = [
+            {
+                "type": "뉴스",
+                "title": "\"웃돈 주고 지분 100% 사야 한다니…누가 M&A 하겠나\"",
+                "body": "상법 개정안과 의무공개매수 제도 관련 일반 기사",
+                "date": "2026-12-07",
+                "url": "https://example.com/1",
+            },
+            {
+                "type": "뉴스",
+                "title": "HMM, 美 터미널 투자 확대…하역 능력 50% 키운다",
+                "body": "HMM이 미국 서안 터미널 투자를 확대한다",
+                "date": "2026-12-05",
+                "url": "https://example.com/2",
+            },
+        ]
+        verif = screener.verify_news_and_disclosures_v2(items, "2026-12-07", stock_name="HMM")
+        self.assertEqual(len(verif["headlines"]), 1)
+        self.assertIn("HMM", verif["headlines"][0]["title"])
+        self.assertIn("투자 확대", verif["catalysts"])
+
     def test_sync_embedded_html(self):
         with tempfile.TemporaryDirectory() as tmp:
             f = Path(tmp) / "index.html"

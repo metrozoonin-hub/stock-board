@@ -406,13 +406,29 @@ def is_risk_relief_title(title: str, keyword: str) -> bool:
     return any(rel in title for rel in RISK_RELIEF_KEYWORDS)
 
 
+def matches_stock_name(stock_name: str, title: str, body: str = "") -> bool:
+    """뉴스 제목 또는 본문 요약에 종목명이 실제로 포함되어 있는지 확인."""
+    name = (stock_name or "").strip()
+    if not name:
+        return True
+    haystack = f"{title} {body}".lower()
+    if name.lower() in haystack:
+        return True
+    # 공백 제거 비교 (예: "HD 한국조선해양" 등)
+    compact_name = re.sub(r"\s+", "", name).lower()
+    compact_hay = re.sub(r"\s+", "", haystack)
+    return compact_name in compact_hay
+
+
 def verify_news_and_disclosures_v2(
     items: list[dict[str, str]],
     ref_date_iso: str,
     lookback_days: int = 14,
+    stock_name: str = "",
 ) -> dict[str, Any]:
     """
     4단계 뉴스·공시 확인 (실제로 받은 제목만 사용):
+      - 뉴스 기사는 제목 또는 본문 요약(body)에 종목명이 포함된 기사만 관련 헤드라인·재료로 인정
       - 악재 해소("해제", "종료", "철회" 등) 제목은 악재로 잡지 않음 (보호예수/의무보유 해제 제외)
       - 제외 사유는 실제 걸린 대표 키워드 1개 + 해당 공시·기사 제목을 함께 기록
       - 시장 조치성 공시(가격제한폭 확대요건, 단기과열, 투자주의 등)는 호재로 분류하지 않고 주의(CAUTION)로 표시
@@ -433,8 +449,13 @@ def verify_news_and_disclosures_v2(
                     keep = False
             except ValueError:
                 pass
-        if keep:
-            recent_items.append(item)
+        if not keep:
+            continue
+        # 뉴스 기사는 제목 또는 본문 요약에 종목명이 없는 무관 기사 제외
+        if item.get("type") == "뉴스" and stock_name:
+            if not matches_stock_name(stock_name, item.get("title", ""), item.get("body", "")):
+                continue
+        recent_items.append(item)
 
     # 최신 날짜 항목을 우선 점검하여 가장 최근·구체적 리스크를 대표로 기록
     sorted_items = sorted(recent_items, key=lambda x: x.get("date", ""), reverse=True)
@@ -487,6 +508,16 @@ def verify_news_and_disclosures_v2(
     else:
         status = "PASS"
 
+    clean_headlines = [
+        {
+            "type": h.get("type", "뉴스"),
+            "title": h.get("title", ""),
+            "date": h.get("date", ""),
+            "url": h.get("url", ""),
+        }
+        for h in sorted_items[:3]
+    ]
+
     return {
         "status": status,
         "risk_flags": [primary_risk["keyword"]] if primary_risk else [],
@@ -494,7 +525,7 @@ def verify_news_and_disclosures_v2(
         "caution_items": caution_items[:3],
         "primary_caution": primary_caution,
         "catalysts": catalysts[:4],
-        "headlines": sorted_items[:3],
+        "headlines": clean_headlines,
     }
 
 
@@ -736,13 +767,14 @@ class NaverFinanceClient:
 
         news_groups = self.get_json(
             f"https://m.stock.naver.com/api/news/stock/{code}",
-            {"pageSize": 8, "page": 1},
+            {"pageSize": 10, "page": 1},
         )
         if isinstance(news_groups, list):
             added = 0
             for group in news_groups:
                 for art in group.get("items") or []:
                     title = html.unescape(str(art.get("title") or "")).strip()
+                    body = html.unescape(str(art.get("body") or "")).strip()
                     dt_raw = str(art.get("datetime") or "")
                     d_iso = (
                         f"{dt_raw[:4]}-{dt_raw[4:6]}-{dt_raw[6:8]}"
@@ -756,11 +788,19 @@ class NaverFinanceClient:
                         else f"https://m.stock.naver.com/domestic/stock/{code}/news"
                     )
                     if title:
-                        items.append({"type": "뉴스", "title": title, "date": d_iso, "url": url})
+                        items.append(
+                            {
+                                "type": "뉴스",
+                                "title": title,
+                                "body": body,
+                                "date": d_iso,
+                                "url": url,
+                            }
+                        )
                         added += 1
-                    if added >= 8:
+                    if added >= 10:
                         break
-                if added >= 8:
+                if added >= 10:
                     break
         return items
 
@@ -1026,7 +1066,9 @@ def run_screening(
                 if cand["score"] < min_rec_score:
                     continue
                 news_items = client.fetch_news_and_disclosures(cand["code"])
-                verif = verify_news_and_disclosures_v2(news_items, latest_trade_date)
+                verif = verify_news_and_disclosures_v2(
+                    news_items, latest_trade_date, stock_name=cand["name"]
+                )
                 if verif["status"] == "REJECT":
                     pr = verif.get("primary_risk") or {}
                     kw = pr.get("keyword") or (verif["risk_flags"][0] if verif["risk_flags"] else "리스크")
