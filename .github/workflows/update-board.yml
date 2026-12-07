@@ -44,7 +44,7 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: Run Criteria v3 Screener
+      - name: Run Criteria v4 Screener
         env:
           TZ: Asia/Seoul
         run: |

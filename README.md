@@ -1,6 +1,6 @@
-# 익일 상승 종목 보드 (기준 v3)
+# 익일 상승 종목 보드 (기준 v4)
 
-국내 주식 익일 상승 후보를 네이버 증권 데이터로 자동 스크리닝·판정하고, 단일 HTML 대시보드로 GitHub Pages에 자동 배포하는 저장소입니다.
+국내 주식 익일 상승 후보를 KRX 정규장 시세(다음 금융)와 네이버 증권 데이터로 자동 스크리닝·판정하고, 단일 HTML 대시보드로 GitHub Pages에 자동 배포하는 저장소입니다.
 
 - **대시보드 주소**: https://metrozoonin-hub.github.io/stock-board/
 - **선정 기준 원본 (유일한 기준서)**: [CRITERIA.md](./CRITERIA.md)

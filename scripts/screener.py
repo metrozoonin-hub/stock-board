@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-국내 주식 "익일 상승 종목 보드 (선정 기준 v3)" 자동 스크리너
+국내 주식 "익일 상승 종목 보드 (선정 기준 v4)" 자동 스크리너
 - 기준 원본: CRITERIA.md / 작업 규칙: AGENTS.md
 """
 
@@ -150,7 +150,7 @@ logging.basicConfig(
     format="[%(asctime)s] %(levelname)s %(message)s",
     datefmt="%H:%M:%S",
 )
-logger = logging.getLogger("stock-board-v3")
+logger = logging.getLogger("stock-board-v4")
 
 
 def parse_number(value: Any, default: float = 0.0) -> float:
@@ -203,42 +203,52 @@ def is_eligible_common_stock(
     return True
 
 
-def parse_fchart_xml(xml_bytes: bytes) -> list[dict[str, Any]]:
-    """fchart.stock.naver.com EUC-KR 일봉 XML 파싱 (오래된 날짜 -> 최신 날짜 순)."""
-    text = xml_bytes.decode("euc-kr", errors="replace").strip()
-    text = re.sub(r"^<\?xml[^>]*\?>", "", text).strip()
-    if not text:
-        return []
-    root = ET.fromstring(text)
-    records: dict[str, dict[str, Any]] = {}
-    for item in root.iter("item"):
-        data_attr = item.get("data") or ""
-        parts = data_attr.split("|")
-        if len(parts) < 6:
-            continue
-        raw_d = parts[0].strip()
-        if not re.fullmatch(r"\d{8}", raw_d):
-            continue
-        iso = f"{raw_d[:4]}-{raw_d[4:6]}-{raw_d[6:8]}"
-        open_p = int(parse_number(parts[1]))
-        high_p = int(parse_number(parts[2]))
-        low_p = int(parse_number(parts[3]))
-        close_p = int(parse_number(parts[4]))
-        vol = int(parse_number(parts[5]))
+def parse_daum_days(payload: Any, code: str) -> list[dict[str, Any]]:
+    """
+    다음 금융(KRX 정규장 기준) 일봉 응답 파싱 (오래된 날짜 -> 최신 날짜 순).
+    - 거래량은 정규장 거래량(accTradeVolume)만 사용한다. (대체거래소 합산값 totalAccTradeVolume 은 쓰지 않는다.)
+    - 응답이 비었거나 형식이 다르면 예외를 발생시킨다. (조용히 빈 값으로 대체하지 않음)
+    """
+    if not isinstance(payload, dict) or payload.get("code") != 200:
+        raise RuntimeError(f"다음 금융 일봉 응답 오류 ({code}): {str(payload)[:120]}")
+    rows = payload.get("data")
+    if not isinstance(rows, list) or not rows:
+        raise RuntimeError(f"다음 금융 일봉 데이터가 비어 있습니다 ({code})")
+    bars: dict[str, dict[str, Any]] = {}
+    for row in rows:
+        try:
+            iso = str(row["date"])[:10]
+            if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", iso):
+                raise ValueError(f"날짜 형식 오류: {row['date']}")
+            close_p = int(round(float(row["tradePrice"])))
+            open_p = int(round(float(row["openingPrice"])))
+            high_p = int(round(float(row["highPrice"])))
+            low_p = int(round(float(row["lowPrice"])))
+            vol = int(row["accTradeVolume"])
+            prev_close = int(round(float(row["prevClosingPrice"])))
+        except (KeyError, TypeError, ValueError) as exc:
+            raise RuntimeError(f"다음 금융 일봉 파싱 실패 ({code}): {exc}") from exc
         if close_p <= 0:
             continue
-        records[iso] = {
+        bars[iso] = {
             "date": iso,
             "open": open_p,
             "high": high_p,
             "low": low_p,
             "close": close_p,
             "volume": vol,
+            "prev_close": prev_close,
         }
-    return [records[d] for d in sorted(records.keys())]
+    return [bars[d] for d in sorted(bars.keys())]
 
 
-def passes_primary_filter_v3(ohlcv: list[dict[str, Any]]) -> tuple[bool, dict[str, float]]:
+def prev_close_of(ohlcv: list[dict[str, Any]]) -> int:
+    """당일 등락 계산용 전일 종가: 일봉이 제공하는 정규장 기준가(prevClosingPrice) 우선, 없으면 직전 일봉 종가."""
+    pc = int(ohlcv[-1].get("prev_close") or 0)
+    return pc if pc > 0 else int(ohlcv[-2]["close"])
+
+
+def passes_primary_filter_v4(ohlcv: list[dict[str, Any]]) -> tuple[bool, dict[str, float]]:
     """
     2단계 1차 필터 (4가지 모두 충족 + 데이터 부족 제외):
       - 일봉 25거래일 미만 제외, 당일 거래량 0 제외
@@ -256,11 +266,12 @@ def passes_primary_filter_v3(ohlcv: list[dict[str, Any]]) -> tuple[bool, dict[st
 
     close = latest["close"]
     vol = latest["volume"]
-    if close <= 0 or vol <= 0 or prev["close"] <= 0 or bar_5d_ago["close"] <= 0:
+    prev_close = prev_close_of(ohlcv)
+    if close <= 0 or vol <= 0 or prev_close <= 0 or bar_5d_ago["close"] <= 0:
         return False, {}
 
     trading_value = close * vol
-    change_pct = ((close / prev["close"]) - 1.0) * 100.0
+    change_pct = ((close / prev_close) - 1.0) * 100.0
     ret_5d = ((close / bar_5d_ago["close"]) - 1.0) * 100.0
     ma20 = sum(b["close"] for b in ohlcv[-20:]) / 20.0
 
@@ -278,7 +289,7 @@ def passes_primary_filter_v3(ohlcv: list[dict[str, Any]]) -> tuple[bool, dict[st
     }
 
 
-def score_candidate_v3(
+def score_candidate_v4(
     ohlcv: list[dict[str, Any]],
     foreign_net: int | None,
     inst_net: int | None,
@@ -311,7 +322,7 @@ def score_candidate_v3(
     close_pos_ratio = 0.5 if high == low else (close - low) / (high - low)
     close_pos_pct = round(close_pos_ratio * 100.0)
 
-    change_pct = round(((close / prev["close"]) - 1.0) * 100.0, 2)
+    change_pct = round(((close / prev_close_of(ohlcv)) - 1.0) * 100.0, 2)
     ret_5d = round(((close / bar_5d_ago["close"]) - 1.0) * 100.0, 1)
     trading_value_eok = round((close * vol) / 1e8)
 
@@ -437,7 +448,7 @@ def matches_stock_name(stock_name: str, title: str, body: str = "") -> bool:
     return compact_name in compact_hay
 
 
-def verify_news_and_disclosures_v3(
+def verify_news_and_disclosures_v4(
     items: list[dict[str, str]],
     ref_date_iso: str,
     lookback_days: int = 14,
@@ -566,7 +577,7 @@ def verify_news_and_disclosures_v3(
     }
 
 
-def evaluate_confidence_v3(
+def evaluate_confidence_v4(
     score: int,
     ret_5d: float,
     verification_status: str = "PASS",
@@ -628,7 +639,7 @@ def evaluate_record_against_ohlcv(
 
 
 class NaverFinanceClient:
-    """네이버 증권 데이터 클라이언트 (기준 v3 명시 엔드포인트 + 동시성 제한/재시도)."""
+    """데이터 클라이언트: 종목 시세·일봉은 다음 금융(KRX 정규장), 종목 목록·수급·지수·뉴스·공시는 네이버 증권 (동시성 제한/재시도)."""
 
     def __init__(self, timeout: int = 12, max_workers: int = 8) -> None:
         self.timeout = timeout
@@ -637,6 +648,12 @@ class NaverFinanceClient:
             "User-Agent": USER_AGENT,
             "Referer": "https://m.stock.naver.com/",
             "Accept": "application/json, application/xml, text/xml, */*;q=0.8",
+            "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7",
+        }
+        self.daum_headers = {
+            "User-Agent": USER_AGENT,
+            "Referer": "https://finance.daum.net/",
+            "Accept": "application/json, text/plain, */*",
             "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7",
         }
 
@@ -736,8 +753,6 @@ class NaverFinanceClient:
                             "market": market_code,
                             "market_kr": market_kr,
                             "market_cap_eok": cap_eok,
-                            "list_price": int(parse_number(item.get("closePrice"))),
-                            "list_change_pct": round(parse_number(item.get("fluctuationsRatio")), 2),
                         }
                     )
                 if reached_below:
@@ -748,19 +763,28 @@ class NaverFinanceClient:
         logger.info("1단계 대상 종목 수집 완료: %d종목 (관리종목 %d개 제외)", len(universe), len(management_codes))
         return universe
 
-    def fetch_daily_ohlcv_fchart(self, code: str, count: int = 60) -> list[dict[str, Any]]:
-        """일봉 60거래일: fchart.stock.naver.com/sise.nhn (EUC-KR XML)."""
-        raw = self._get_bytes(
-            "https://fchart.stock.naver.com/sise.nhn",
-            {"symbol": code, "timeframe": "day", "count": count, "requestType": 0},
-        )
-        if not raw:
-            return []
-        try:
-            return parse_fchart_xml(raw)
-        except Exception as exc:
-            logger.warning("일봉 XML 파싱 실패 (%s): %s", code, exc)
-            return []
+    def fetch_daily_ohlcv_krx(self, code: str, count: int = 60) -> list[dict[str, Any]]:
+        """
+        일봉 60거래일 (KRX 정규장 기준): 다음 금융 finance.daum.net/api/quote/A{code}/days.
+        네이버 일봉(fchart)·시세 API는 20:00 이후 대체거래소(NXT) 합산값으로 바뀌므로 쓰지 않는다.
+        받지 못하면 예외를 발생시켜 실행을 중단한다. (NXT 값으로 대체하지 않음)
+        """
+        sym = f"A{code}"
+        url = f"https://finance.daum.net/api/quote/{sym}/days"
+        params = {"symbolCode": sym, "page": 1, "perPage": count, "pagination": "true"}
+        full_url = f"{url}?{urllib.parse.urlencode(params)}"
+        last_exc: Exception | None = None
+        for attempt in range(5):
+            try:
+                req = urllib.request.Request(full_url, headers=self.daum_headers)
+                with urllib.request.urlopen(req, timeout=self.timeout) as resp:
+                    payload = json.loads(resp.read().decode("utf-8", errors="replace"))
+                return parse_daum_days(payload, code)
+            except Exception as exc:
+                last_exc = exc
+                logger.warning("다음 일봉 요청 실패 (%s, 시도 %d/5): %s", code, attempt + 1, exc)
+                time.sleep(1.0 * (attempt + 1))
+        raise RuntimeError(f"다음 금융(KRX 정규장) 일봉을 가져오지 못했습니다 ({code}): {last_exc}")
 
     def fetch_investor_supply_for_date(self, code: str, target_date_iso: str) -> tuple[int | None, int | None]:
         """외국인·기관 순매매: 날짜가 일봉 기준일과 같을 때만 당일 수급 인정, 다르면 미집계(None)."""
@@ -841,6 +865,57 @@ class NaverFinanceClient:
         return items
 
 
+def reconcile_records_with_krx(client: "NaverFinanceClient", records: list[dict[str, Any]]) -> int:
+    """
+    기존 추천 기록의 가격 필드를 KRX 정규장 일봉으로 맞춘다. (값을 새로 지어내지 않고 일봉에서 계산한 값만 덮어씀)
+      - 추천일 종가(rec_close), 등락률(change_pct), 거래대금(trading_value_eok), 거래량 배수(volume_ratio), 종가 위치(close_pos)
+      - 다음 거래일 종가(next_close)·수익률·장중 고가 수익률·판정 (다음 거래일 일봉이 있을 때)
+    일봉(최근 60거래일)에 추천일이 없는 오래된 기록은 건드리지 않고 경고만 남긴다.
+    점수·수급·근거 문장은 바꾸지 않는다.
+    """
+    changed = 0
+    cache: dict[str, list[dict[str, Any]]] = {}
+    for rec in records:
+        code = rec.get("code", "")
+        rec_date = rec.get("rec_date", "")
+        if not re.fullmatch(r"\d{6}", code) or not rec_date:
+            continue
+        if code not in cache:
+            cache[code] = client.fetch_daily_ohlcv_krx(code, count=60)
+        bars = cache[code]
+        idx = next((i for i, b in enumerate(bars) if b["date"] == rec_date), None)
+        if idx is None:
+            logger.warning("KRX 일봉에 추천일 %s 이(가) 없어 기록을 보정하지 못했습니다: %s(%s)", rec_date, rec.get("name"), code)
+            continue
+        bar = bars[idx]
+        prev_close = int(bar.get("prev_close") or 0) or (bars[idx - 1]["close"] if idx > 0 else 0)
+        new: dict[str, Any] = {"rec_close": bar["close"]}
+        if prev_close > 0:
+            new["change_pct"] = round(((bar["close"] / prev_close) - 1.0) * 100.0, 2)
+        new["trading_value_eok"] = round((bar["close"] * bar["volume"]) / 1e8)
+        prior_vols = [b["volume"] for b in bars[max(0, idx - 20):idx]]
+        if len(prior_vols) == 20:
+            new["volume_ratio"] = round(bar["volume"] / max(sum(prior_vols) / 20.0, 1.0), 2)
+        new["close_pos"] = int(round((0.5 if bar["high"] == bar["low"] else (bar["close"] - bar["low"]) / (bar["high"] - bar["low"])) * 100.0))
+        nxt = next((b for b in bars if b["date"] > rec_date), None)
+        if nxt:
+            ev = evaluate_record_against_ohlcv(rec_date, bar["close"], bars)
+            if ev:
+                new.update(
+                    next_date=ev["next_date"],
+                    next_close=ev["next_close"],
+                    return_pct=ev["return_pct"],
+                    high_return_pct=ev["high_return_pct"],
+                    result=ev["result"],
+                )
+        diffs = {k: (rec.get(k), v) for k, v in new.items() if rec.get(k) != v}
+        if diffs:
+            logger.info("KRX 정규장 기준으로 기록 보정: [%s] %s(%s) %s", rec_date, rec.get("name"), code, diffs)
+            rec.update(new)
+            changed += 1
+    return changed
+
+
 def evaluate_all_records(client: NaverFinanceClient, records: list[dict[str, Any]]) -> int:
     """추천 기록 중 판정 대기 건을 다음 거래일 종가로 자동 판정."""
     updated = 0
@@ -852,7 +927,7 @@ def evaluate_all_records(client: NaverFinanceClient, records: list[dict[str, Any
         if not re.fullmatch(r"\d{6}", code):
             continue
         if code not in cache:
-            cache[code] = client.fetch_daily_ohlcv_fchart(code, count=60)
+            cache[code] = client.fetch_daily_ohlcv_krx(code, count=60)
         ev = evaluate_record_against_ohlcv(rec["rec_date"], int(rec.get("rec_close") or 0), cache[code])
         if ev:
             rec["rec_close"] = ev["rec_close"]
@@ -983,11 +1058,11 @@ def run_screening(
     board_data = json.loads(DATA_PATH.read_text(encoding="utf-8"))
     records: list[dict[str, Any]] = board_data.get("records", [])
 
-    # 기준 v3 메타데이터 동기화 (구 guideline 키 제거)
-    board_data.pop("guideline_v4", None)
+    # 기준 v4 메타데이터 동기화 (구 guideline 키 제거)
+    board_data.pop("guideline_v3", None)
     board_data.pop("guideline_v2", None)
-    board_data["meta"]["version"] = "기준 v3"
-    board_data["guideline_v3"] = {
+    board_data["meta"]["version"] = "기준 v4"
+    board_data["guideline_v4"] = {
         "primary_filters": [
             "1단계: 코스피·코스닥 시가총액 5,000억 원 이상 보통주 (우선주·ETF·ETN·스팩/○호·리츠·인프라·거래정지·관리종목 제외)",
             "2단계 거래대금: 당일 종가 × 당일 거래량 ≥ 100억 원 (일봉 25거래일 미만·거래량 0 제외)",
@@ -1019,20 +1094,26 @@ def run_screening(
     session_label = determine_session_label(now_kst)
     client = NaverFinanceClient(max_workers=8)
 
-    logger.info("=== 선정 기준 v3 스크리닝 시작 (%s / preview_only=%s) ===", session_label, is_preview)
+    logger.info("=== 선정 기준 v4 스크리닝 시작 (%s / preview_only=%s) ===", session_label, is_preview)
 
     # 0. 지수 시세 조회 (실패 시 예외 발생하여 중단) & 이전 추천 자동 판정
     benchmarks = client.fetch_benchmarks()
     market_cap_limit, market_note = market_filter_max_recs(benchmarks, default_max=max_recommendations)
+    reconcile_records_with_krx(client, records)
     evaluate_all_records(client, records)
 
     # 1단계: 대상 종목 전체 수집
     universe = client.fetch_universe(min_market_cap_eok=5000)
 
     # 2단계: 전체 대상 종목 일봉 60거래일 조회(동시 8개 제한) → 1차 필터 적용
+    latest_bar_dates: list[str] = []
+
     def inspect_ohlcv(stock: dict[str, Any]) -> tuple[dict[str, Any], list[dict[str, Any]]] | None:
-        ohlcv = client.fetch_daily_ohlcv_fchart(stock["code"], count=60)
-        passed, _ = passes_primary_filter_v3(ohlcv)
+        # KRX 정규장 일봉 (받지 못하면 예외 -> 실행 중단, NXT 값으로 대체하지 않음)
+        ohlcv = client.fetch_daily_ohlcv_krx(stock["code"], count=60)
+        if ohlcv:
+            latest_bar_dates.append(ohlcv[-1]["date"])
+        passed, _ = passes_primary_filter_v4(ohlcv)
         if not passed:
             return None
         return stock, ohlcv
@@ -1044,6 +1125,14 @@ def run_screening(
             res = fut.result()
             if res is not None:
                 passed_pairs.append(res)
+
+    # 기준일(전 종목 최신 일봉 날짜 중 최댓값)보다 오래된 일봉(당일 거래 없음)은 당일 정규장 데이터가 아니므로 제외
+    if latest_bar_dates:
+        reference_date = max(latest_bar_dates)
+        stale = [st["code"] for st, ohlcv in passed_pairs if ohlcv[-1]["date"] != reference_date]
+        if stale:
+            logger.warning("기준일 %s 일봉이 없는 종목 %d개 제외: %s", reference_date, len(stale), ", ".join(stale))
+            passed_pairs = [(st, ohlcv) for st, ohlcv in passed_pairs if ohlcv[-1]["date"] == reference_date]
 
     primary_passed_count = len(passed_pairs)
     latest_trade_date = (
@@ -1058,7 +1147,7 @@ def run_screening(
         stock, ohlcv = pair
         bar_date = ohlcv[-1]["date"]
         f_net, i_net = client.fetch_investor_supply_for_date(stock["code"], bar_date)
-        score, max_score, breakdown, metrics = score_candidate_v3(ohlcv, f_net, i_net)
+        score, max_score, breakdown, metrics = score_candidate_v4(ohlcv, f_net, i_net)
         return {
             "code": stock["code"],
             "name": stock["name"],
@@ -1114,7 +1203,7 @@ def run_screening(
                 if cand["score"] < min_rec_score:
                     continue
                 news_items = client.fetch_news_and_disclosures(cand["code"])
-                verif = verify_news_and_disclosures_v3(
+                verif = verify_news_and_disclosures_v4(
                     news_items, latest_trade_date, stock_name=cand["name"]
                 )
                 if verif["status"] == "REJECT":
@@ -1162,7 +1251,7 @@ def run_screening(
             for _, cand in verified_pool[:market_cap_limit]:
                 chosen_codes.add(cand["code"])
                 verif = cand["verification"]
-                conf = evaluate_confidence_v3(
+                conf = evaluate_confidence_v4(
                     cand["score"],
                     cand["ret_5d"],
                     verif["status"],
@@ -1263,7 +1352,7 @@ def run_screening(
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="익일 상승 종목 보드 (선정 기준 v3) 자동 스크리너")
+    parser = argparse.ArgumentParser(description="익일 상승 종목 보드 (선정 기준 v4) 자동 스크리너")
     parser.add_argument("--top-candidates", type=int, default=10, help="상위 후보 수 (기본 10)")
     parser.add_argument("--max-recs", type=int, default=3, help="최대 추천 수 (기본 3)")
     parser.add_argument("--min-score", type=int, default=4, help="추천 최소 점수 (기본 4)")
