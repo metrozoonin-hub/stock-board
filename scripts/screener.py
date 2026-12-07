@@ -385,17 +385,18 @@ def format_net_shares(qty: int | None) -> str:
     return f"{sign}{qty:,}주"
 
 
-def is_intraday_session(now_kst: datetime) -> bool:
+def is_final_commit_session(now_kst: datetime) -> bool:
+    """추천 기록(records) 확정 여부: 18:00 KST 이후 최종 실행에서만 기록, 13:45·16:20은 후보 미리보기 전용."""
     hm = now_kst.hour * 60 + now_kst.minute
-    return 8 * 60 + 30 <= hm < 15 * 60 + 40
+    return hm >= 18 * 60 or hm < 8 * 60 + 30
 
 
 def determine_session_label(now_kst: datetime) -> str:
     hm = now_kst.hour * 60 + now_kst.minute
     if 13 * 60 + 15 <= hm <= 14 * 60 + 30:
-        return f"장중 1차 스냅샷 ({now_kst.strftime('%H:%M')} KST)"
+        return f"장중 1차 미리보기 ({now_kst.strftime('%H:%M')} KST)"
     if 15 * 60 + 50 <= hm <= 17 * 60 + 15:
-        return f"장마감 잠정 스캔 ({now_kst.strftime('%H:%M')} KST)"
+        return f"장마감 잠정 미리보기 ({now_kst.strftime('%H:%M')} KST)"
     if 18 * 60 <= hm <= 19 * 60 + 30:
         return f"종가·수급 최종 확정 ({now_kst.strftime('%H:%M')} KST)"
     return f"자동/수동 갱신 ({now_kst.strftime('%H:%M')} KST)"
@@ -977,6 +978,7 @@ def run_screening(
     max_recommendations: int = 3,
     min_rec_score: int = 4,
     sync_only: bool = False,
+    preview_only: bool | None = None,
 ) -> dict[str, Any]:
     board_data = json.loads(DATA_PATH.read_text(encoding="utf-8"))
     records: list[dict[str, Any]] = board_data.get("records", [])
@@ -1013,11 +1015,11 @@ def run_screening(
         return board_data
 
     now_kst = datetime.now(KST)
-    intraday = is_intraday_session(now_kst)
+    is_preview = (not is_final_commit_session(now_kst)) if preview_only is None else preview_only
     session_label = determine_session_label(now_kst)
     client = NaverFinanceClient(max_workers=8)
 
-    logger.info("=== 선정 기준 v3 스크리닝 시작 (%s / intraday=%s) ===", session_label, intraday)
+    logger.info("=== 선정 기준 v3 스크리닝 시작 (%s / preview_only=%s) ===", session_label, is_preview)
 
     # 0. 지수 시세 조회 (실패 시 예외 발생하여 중단) & 이전 추천 자동 판정
     benchmarks = client.fetch_benchmarks()
@@ -1087,11 +1089,12 @@ def run_screening(
     top10 = scored_candidates[:top_candidates]
     supply_collected = any(c["max_score"] == 6 for c in top10)
 
-    # 4단계: 매 실행마다 점수 순위(top10)에서 새로 선별 + 순위 높은 제외 종목 사유 기록
+    # 4단계: 18:20 최종 확정 실행(not is_preview & 수급 집계 완료)에서만 추천 확정 및 records 저장
+    #        13:45·16:20 실행은 화면의 스크리너 후보(top10) 미리보기만 갱신하고 records는 건드리지 않음
     today_recs: list[dict[str, Any]] = []
     excluded_by_risk: list[dict[str, Any]] = []
 
-    if (not intraday) and supply_collected:
+    if (not is_preview) and supply_collected:
         if market_cap_limit == 0:
             for idx, cand in enumerate(top10[:max_recommendations], start=1):
                 if cand["score"] >= min_rec_score:
@@ -1215,7 +1218,8 @@ def run_screening(
         {
             "as_of_kst": now_kst.strftime("%Y-%m-%d %H:%M"),
             "trade_date": latest_trade_date,
-            "is_intraday": intraday or (not supply_collected),
+            "is_intraday": is_preview or (not supply_collected),
+            "preview_only": is_preview,
             "supply_collected": supply_collected,
             "session_label": session_label,
             "market_filter_note": market_note,
@@ -1264,7 +1268,24 @@ def main() -> int:
     parser.add_argument("--max-recs", type=int, default=3, help="최대 추천 수 (기본 3)")
     parser.add_argument("--min-score", type=int, default=4, help="추천 최소 점수 (기본 4)")
     parser.add_argument("--sync-only", action="store_true", help="네트워크 없이 통계/HTML 동기화만 수행")
+    mode_group = parser.add_mutually_exclusive_group()
+    mode_group.add_argument(
+        "--preview-only",
+        action="store_true",
+        help="13:45·16:20용: 스크리너 후보 미리보기만 갱신하고 추천 기록(records)은 저장하지 않음",
+    )
+    mode_group.add_argument(
+        "--commit-records",
+        action="store_true",
+        help="18:20 최종 확정용: 오늘 추천을 확정하고 추천 기록(records)에 저장",
+    )
     args = parser.parse_args()
+
+    preview_flag: bool | None = None
+    if args.preview_only:
+        preview_flag = True
+    elif args.commit_records:
+        preview_flag = False
 
     try:
         run_screening(
@@ -1272,6 +1293,7 @@ def main() -> int:
             max_recommendations=args.max_recs,
             min_rec_score=args.min_score,
             sync_only=args.sync_only,
+            preview_only=preview_flag,
         )
         return 0
     except Exception as exc:

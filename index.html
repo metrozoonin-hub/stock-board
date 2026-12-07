@@ -934,10 +934,10 @@
   "meta": {
     "title": "익일 상승 종목 보드",
     "version": "기준 v3",
-    "as_of_kst": "2026-12-07 23:08",
+    "as_of_kst": "2026-12-07 23:13",
     "trade_date": "2026-12-07",
     "is_intraday": false,
-    "session_label": "자동/수동 갱신 (23:08 KST)",
+    "session_label": "자동/수동 갱신 (23:13 KST)",
     "schedule_kst": [
       "13:45",
       "16:20",
@@ -961,7 +961,8 @@
     "primary_passed_count": 64,
     "risk_excluded_count": 1,
     "supply_collected": true,
-    "market_filter_note": "시장 정상(KOSPI -0.34%, KOSDAQ -0.58%)"
+    "market_filter_note": "시장 정상(KOSPI -0.34%, KOSDAQ -0.58%)",
+    "preview_only": false
   },
   "stats": {
     "evaluated_count": 2,
@@ -2255,9 +2256,9 @@
         // Section 1: Today's Recommendations
         const todayDesc = $("today-desc");
         const todayContainer = $("today-recs-container");
-        if (meta.is_intraday || today_recommendations.length === 0) {
-          todayDesc.textContent = meta.is_intraday
-            ? "장 마감 전입니다. 추천은 종가와 수급이 확정된 뒤에 올라옵니다."
+        if (meta.preview_only || meta.is_intraday || today_recommendations.length === 0) {
+          todayDesc.textContent = (meta.preview_only || meta.is_intraday)
+            ? "18:20 최종 확정 전 미리보기 상태입니다. 확정 추천과 추천 기록은 18:20 종가·수급 확정 뒤에 올라옵니다."
             : `${meta.trade_date} 기준 종가·수급·공시 검증 결과입니다.`;
           todayContainer.innerHTML = `
             <div class="empty-glass glass">

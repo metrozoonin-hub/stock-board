@@ -185,6 +185,14 @@ class TestStockBoardScreenerV3(unittest.TestCase):
         self.assertIn("HMM", verif["headlines"][0]["title"])
         self.assertIn("투자 확대", verif["related_keywords"])
 
+    def test_session_commit_policy(self):
+        from datetime import datetime
+        # 13:45, 16:20은 미리보기 전용 (records 미저장)
+        self.assertFalse(screener.is_final_commit_session(datetime(2026, 12, 7, 13, 45, tzinfo=screener.KST)))
+        self.assertFalse(screener.is_final_commit_session(datetime(2026, 12, 7, 16, 20, tzinfo=screener.KST)))
+        # 18:20 이후 최종 실행만 records 저장
+        self.assertTrue(screener.is_final_commit_session(datetime(2026, 12, 7, 18, 20, tzinfo=screener.KST)))
+
     def test_sync_embedded_html(self):
         with tempfile.TemporaryDirectory() as tmp:
             f = Path(tmp) / "index.html"

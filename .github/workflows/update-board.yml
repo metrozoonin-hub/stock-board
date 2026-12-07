@@ -50,7 +50,14 @@ jobs:
         run: |
           if [ "${{ github.event_name }}" = "push" ] || [ "${{ inputs.sync_only }}" = "true" ]; then
             python3 scripts/screener.py --sync-only
+          elif [ "${{ github.event.schedule }}" = "45 4 * * 1-5" ] || [ "${{ github.event.schedule }}" = "20 7 * * 1-5" ]; then
+            # 13:45 / 16:20 KST 실행은 후보 미리보기만 갱신 (records 미저장)
+            python3 scripts/screener.py --top-candidates 10 --max-recs 3 --min-score 4 --preview-only
+          elif [ "${{ github.event.schedule }}" = "20 9 * * 1-5" ]; then
+            # 18:20 KST 최종 실행만 확정 추천을 records에 저장
+            python3 scripts/screener.py --top-candidates 10 --max-recs 3 --min-score 4 --commit-records
           else
+            # 수동 실행(workflow_dispatch): 18:00 KST 이전은 미리보기, 18:00 이후는 확정 저장
             python3 scripts/screener.py --top-candidates 10 --max-recs 3 --min-score 4
           fi
 
