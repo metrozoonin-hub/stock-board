@@ -1,0 +1,95 @@
+name: Update Stock Board & Deploy GitHub Pages
+
+on:
+  schedule:
+    # 평일(월~금) KST 13:45 (UTC 04:45) — 장중 1차 스캔
+    - cron: '45 4 * * 1-5'
+    # 평일(월~금) KST 16:20 (UTC 07:20) — 장마감 잠정 스캔
+    - cron: '20 7 * * 1-5'
+    # 평일(월~금) KST 18:20 (UTC 09:20) — 외국인/기관 수급·공시 최종 확정
+    - cron: '20 9 * * 1-5'
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+    inputs:
+      sync_only:
+        description: '네트워크 스크래핑 없이 HTML 동기화 및 배포만 실행'
+        required: false
+        default: 'false'
+        type: boolean
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: stock-board-pages
+  cancel-in-progress: false
+
+jobs:
+  screen-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run Guideline v4 Screener
+        env:
+          TZ: Asia/Seoul
+        run: |
+          if [ "${{ github.event_name }}" = "push" ] || [ "${{ inputs.sync_only }}" = "true" ]; then
+            python3 scripts/screener.py --sync-only
+          else
+            python3 scripts/screener.py --max-candidates 40 --top-k 5 --min-score 4
+          fi
+
+      - name: Commit updated board data and HTML
+        if: github.event_name != 'push'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/board_data.json index.html
+          if ! git diff --cached --quiet; then
+            NOW_KST=$(TZ=Asia/Seoul date "+%Y-%m-%d %H:%M KST")
+            git commit -m "chore(board): 자동 스크리닝 갱신 (${NOW_KST})"
+            git push
+          else
+            echo "변경 사항이 없어 커밋을 생략합니다."
+          fi
+
+      - name: Prepare GitHub Pages bundle
+        run: |
+          mkdir -p _site/data
+          cp index.html _site/index.html
+          cp data/board_data.json _site/data/board_data.json
+          touch _site/.nojekyll
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: '_site'
+
+  deploy:
+    needs: screen-and-build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

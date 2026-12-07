@@ -1,0 +1,2344 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="국내 주식 익일 상승 종목 보드 (지침 v4) — 네이버 증권 시총 5천억 이상 보통주 자동 스크리너 · 6점 채점 · 공시·뉴스 검증 · 이전 추천 자동 판정" />
+  <title>익일 상승 종목 보드 · 지침 v4</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <style>
+    :root {
+      --bg-base: #eef3fb;
+      --bg-grad-1: rgba(98, 168, 255, 0.34);
+      --bg-grad-2: rgba(167, 139, 250, 0.28);
+      --bg-grad-3: rgba(56, 217, 192, 0.24);
+      --bg-grad-4: rgba(255, 168, 198, 0.22);
+
+      --glass-bg: rgba(255, 255, 255, 0.56);
+      --glass-bg-strong: rgba(255, 255, 255, 0.76);
+      --glass-bg-subtle: rgba(255, 255, 255, 0.36);
+      --glass-border: rgba(255, 255, 255, 0.72);
+      --glass-border-outer: rgba(148, 163, 184, 0.22);
+      --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.88), inset 0 -1px 0 rgba(255, 255, 255, 0.25);
+      --glass-shadow: 0 20px 50px -18px rgba(15, 23, 42, 0.14), 0 4px 16px -4px rgba(15, 23, 42, 0.06);
+      --glass-shadow-hover: 0 28px 60px -18px rgba(15, 23, 42, 0.20), 0 8px 24px -6px rgba(37, 99, 235, 0.10);
+
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+
+      --accent: #0071e3;
+      --accent-soft: rgba(0, 113, 227, 0.12);
+      --kr-up: #e11d48;
+      --kr-up-soft: rgba(225, 29, 72, 0.11);
+      --kr-down: #2563eb;
+      --kr-down-soft: rgba(37, 99, 235, 0.11);
+      --ok: #059669;
+      --ok-soft: rgba(5, 150, 105, 0.12);
+      --warn: #d97706;
+      --warn-soft: rgba(217, 119, 6, 0.13);
+      --pending: #6366f1;
+      --pending-soft: rgba(99, 102, 241, 0.12);
+      --divider: rgba(15, 23, 42, 0.08);
+      --pill-bg: rgba(15, 23, 42, 0.055);
+      --radius-xl: 28px;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-pill: 999px;
+      --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-theme="dark"] {
+      --bg-base: #090d16;
+      --bg-grad-1: rgba(37, 99, 235, 0.30);
+      --bg-grad-2: rgba(124, 58, 237, 0.24);
+      --bg-grad-3: rgba(16, 185, 129, 0.18);
+      --bg-grad-4: rgba(236, 72, 153, 0.16);
+
+      --glass-bg: rgba(22, 29, 44, 0.56);
+      --glass-bg-strong: rgba(28, 37, 56, 0.78);
+      --glass-bg-subtle: rgba(255, 255, 255, 0.045);
+      --glass-border: rgba(255, 255, 255, 0.16);
+      --glass-border-outer: rgba(255, 255, 255, 0.08);
+      --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 -1px 0 rgba(255, 255, 255, 0.04);
+      --glass-shadow: 0 24px 56px -16px rgba(0, 0, 0, 0.55), 0 4px 18px -4px rgba(0, 0, 0, 0.35);
+      --glass-shadow-hover: 0 32px 68px -16px rgba(0, 0, 0, 0.68), 0 8px 28px -6px rgba(59, 130, 246, 0.22);
+
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+
+      --accent: #3b9eff;
+      --accent-soft: rgba(59, 158, 255, 0.18);
+      --kr-up: #fb7185;
+      --kr-up-soft: rgba(251, 113, 133, 0.16);
+      --kr-down: #60a5fa;
+      --kr-down-soft: rgba(96, 165, 250, 0.16);
+      --ok: #34d399;
+      --ok-soft: rgba(52, 211, 153, 0.16);
+      --warn: #fbbf24;
+      --warn-soft: rgba(251, 191, 36, 0.16);
+      --pending: #a5b4fc;
+      --pending-soft: rgba(165, 180, 252, 0.16);
+      --divider: rgba(255, 255, 255, 0.10);
+      --pill-bg: rgba(255, 255, 255, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Pretendard Variable", "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      line-height: 1.5;
+      overflow-x: hidden;
+      transition: background-color 0.4s var(--ease-spring), color 0.3s ease;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+
+    /* Ambient Liquid Glass Backdrop */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(88px);
+      opacity: 0.9;
+      animation: floatOrb 22s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      width: 56vw;
+      height: 56vw;
+      max-width: 720px;
+      max-height: 720px;
+      top: -18%;
+      left: -10%;
+      background: radial-gradient(circle, var(--bg-grad-1), transparent 70%);
+    }
+
+    .orb-2 {
+      width: 50vw;
+      height: 50vw;
+      max-width: 680px;
+      max-height: 680px;
+      top: 10%;
+      right: -12%;
+      background: radial-gradient(circle, var(--bg-grad-2), transparent 70%);
+      animation-delay: -6s;
+    }
+
+    .orb-3 {
+      width: 48vw;
+      height: 48vw;
+      max-width: 620px;
+      max-height: 620px;
+      bottom: -16%;
+      left: 22%;
+      background: radial-gradient(circle, var(--bg-grad-3), transparent 70%);
+      animation-delay: -12s;
+    }
+
+    .orb-4 {
+      width: 36vw;
+      height: 36vw;
+      max-width: 460px;
+      max-height: 460px;
+      bottom: 8%;
+      right: 12%;
+      background: radial-gradient(circle, var(--bg-grad-4), transparent 70%);
+      animation-delay: -16s;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(28px, 24px, 0) scale(1.08); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .orb { animation: none; }
+    }
+
+    /* Core Liquid Glass Surface */
+    .glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(28px) saturate(190%);
+      -webkit-backdrop-filter: blur(28px) saturate(190%);
+      border: 1px solid var(--glass-border);
+      outline: 1px solid var(--glass-border-outer);
+      box-shadow: var(--glass-highlight), var(--glass-shadow);
+      border-radius: var(--radius-xl);
+      transition: transform 0.35s var(--ease-spring), box-shadow 0.35s var(--ease-spring), background-color 0.35s ease, border-color 0.35s ease;
+    }
+
+    .glass-interactive:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--glass-highlight), var(--glass-shadow-hover);
+    }
+
+    .glass-sub {
+      background: var(--glass-bg-subtle);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-md);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    /* Main Shell */
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 22px 20px 64px;
+    }
+
+    /* Sticky Floating Header */
+    .top-bar {
+      position: sticky;
+      top: 14px;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 20px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 24px;
+      background: var(--glass-bg-strong);
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #0071e3 0%, #6366f1 55%, #06b6d4 100%);
+      color: #fff;
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.65), 0 8px 20px -4px rgba(0, 113, 227, 0.45);
+      flex-shrink: 0;
+    }
+
+    .brand-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .brand h1 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+    }
+
+    .v4-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(0, 113, 227, 0.22);
+    }
+
+    .brand-sub {
+      font-size: 0.77rem;
+      color: var(--text-muted);
+    }
+
+    .header-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .ticker-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--pill-bg);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .ticker-pill strong {
+      color: var(--text-primary);
+    }
+
+    .up { color: var(--kr-up) !important; }
+    .down { color: var(--kr-down) !important; }
+
+    .glass-btn {
+      appearance: none;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg);
+      color: var(--text-primary);
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: inherit;
+      box-shadow: var(--glass-highlight);
+      transition: transform 0.2s var(--ease-spring), background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .glass-btn:hover {
+      background: var(--glass-bg-strong);
+      transform: translateY(-1px);
+    }
+
+    .glass-btn:active {
+      transform: scale(0.97);
+    }
+
+    .glass-btn.icon-only {
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      justify-content: center;
+    }
+
+    /* Live Status Banner */
+    .status-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 13px 20px;
+      margin-bottom: 20px;
+      border-radius: var(--radius-lg);
+      font-size: 0.83rem;
+    }
+
+    .status-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .live-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.22);
+      flex-shrink: 0;
+    }
+
+    .schedule-tags {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .sched-chip {
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      font-size: 0.74rem;
+      font-weight: 600;
+      background: var(--pill-bg);
+      color: var(--text-secondary);
+    }
+
+    /* KPI Bento Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .kpi-card {
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 132px;
+    }
+
+    .kpi-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .kpi-value {
+      font-size: 1.85rem;
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.1;
+    }
+
+    .kpi-foot {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .funnel-mini {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .funnel-arrow {
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    /* Controls Bar */
+    .controls-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .segmented {
+      display: inline-flex;
+      padding: 4px;
+      border-radius: var(--radius-pill);
+      background: var(--pill-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+
+    .seg-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 8px 18px;
+      border-radius: var(--radius-pill);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.25s var(--ease-spring);
+    }
+
+    .seg-btn.active {
+      background: var(--glass-bg-strong);
+      color: var(--text-primary);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    }
+
+    .filter-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .search-input {
+      appearance: none;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg);
+      color: var(--text-primary);
+      border-radius: var(--radius-pill);
+      padding: 8px 14px;
+      font-size: 0.82rem;
+      font-family: inherit;
+      width: 190px;
+      outline: none;
+      backdrop-filter: blur(20px);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, width 0.25s var(--ease-spring);
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+      width: 225px;
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .filter-pill {
+      appearance: none;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg);
+      color: var(--text-secondary);
+      padding: 7px 13px;
+      border-radius: var(--radius-pill);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.2s ease;
+    }
+
+    .filter-pill.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 6px 16px -4px rgba(0, 113, 227, 0.45);
+    }
+
+    /* Date Selector Strip */
+    .date-strip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 18px;
+      scrollbar-width: none;
+    }
+
+    .date-strip::-webkit-scrollbar { display: none; }
+
+    .date-pill {
+      appearance: none;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg);
+      color: var(--text-secondary);
+      padding: 9px 15px;
+      border-radius: var(--radius-pill);
+      font-size: 0.81rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: var(--glass-highlight);
+      transition: all 0.25s var(--ease-spring);
+    }
+
+    .date-pill:hover {
+      background: var(--glass-bg-strong);
+      color: var(--text-primary);
+    }
+
+    .date-pill.active {
+      background: var(--text-primary);
+      color: var(--bg-base);
+      border-color: transparent;
+      box-shadow: 0 10px 24px -8px rgba(15, 23, 42, 0.35);
+    }
+
+    .date-count {
+      font-size: 0.71rem;
+      padding: 2px 7px;
+      border-radius: var(--radius-pill);
+      background: rgba(128, 128, 128, 0.18);
+    }
+
+    /* Stock Cards Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 20px;
+    }
+
+    .stock-card {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stock-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.28) 0%, transparent 45%);
+      pointer-events: none;
+    }
+
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      position: relative;
+    }
+
+    .stock-identity {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .rank-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .rank-badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(135deg, #0071e3, #6366f1);
+      color: #fff;
+    }
+
+    .tag-pill {
+      font-size: 0.71rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--pill-bg);
+      color: var(--text-secondary);
+    }
+
+    .stock-name-link {
+      font-size: 1.28rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      text-decoration: none;
+      letter-spacing: -0.025em;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 7px;
+    }
+
+    .stock-name-link:hover {
+      color: var(--accent);
+    }
+
+    .stock-code {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    /* 6-Point Score Ring */
+    .score-ring-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      flex-shrink: 0;
+    }
+
+    .score-ring {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      position: relative;
+      background: conic-gradient(var(--ring-color, var(--accent)) var(--ring-deg, 300deg), var(--pill-bg) 0deg);
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.5);
+    }
+
+    .score-ring-inner {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: var(--glass-bg-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.02rem;
+      line-height: 1;
+      color: var(--text-primary);
+    }
+
+    .score-ring-inner span {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .score-caption {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    /* Price & Change Row */
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--divider);
+    }
+
+    .price-main {
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .change-badge {
+      font-size: 0.86rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+    }
+
+    .change-badge.up {
+      background: var(--kr-up-soft);
+      color: var(--kr-up);
+    }
+
+    .change-badge.down {
+      background: var(--kr-down-soft);
+      color: var(--kr-down);
+    }
+
+    /* Mini Metrics Grid */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .metric-cell {
+      padding: 9px 11px;
+      border-radius: 13px;
+      background: var(--glass-bg-subtle);
+      border: 1px solid var(--glass-border-outer);
+    }
+
+    .metric-k {
+      font-size: 0.69rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .metric-v {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    /* 6-Point Breakdown */
+    .criteria-section {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .section-mini-title {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .criteria-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 5px;
+    }
+
+    .crit-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 0.78rem;
+      padding: 5px 8px;
+      border-radius: 10px;
+      background: var(--glass-bg-subtle);
+    }
+
+    .crit-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 0.68rem;
+      font-weight: 800;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .crit-dot.pass {
+      background: var(--ok-soft);
+      color: var(--ok);
+    }
+
+    .crit-dot.miss {
+      background: var(--pill-bg);
+      color: var(--text-muted);
+    }
+
+    .crit-label {
+      font-weight: 700;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    .crit-detail {
+      color: var(--text-secondary);
+      line-height: 1.35;
+    }
+
+    /* Verification Box */
+    .verify-box {
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .verify-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .status-pill.pass {
+      background: var(--ok-soft);
+      color: var(--ok);
+    }
+
+    .status-pill.caution {
+      background: var(--warn-soft);
+      color: var(--warn);
+    }
+
+    .status-pill.pending {
+      background: var(--pending-soft);
+      color: var(--pending);
+    }
+
+    .status-pill.success {
+      background: var(--kr-up-soft);
+      color: var(--kr-up);
+    }
+
+    .status-pill.fail {
+      background: var(--kr-down-soft);
+      color: var(--kr-down);
+    }
+
+    .catalyst-row {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .catalyst-chip {
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .verify-summary {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    .headline-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      border-top: 1px solid var(--divider);
+      padding-top: 7px;
+    }
+
+    .headline-item {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      font-size: 0.75rem;
+      text-decoration: none;
+      color: var(--text-secondary);
+      transition: color 0.15s ease;
+    }
+
+    .headline-item:hover {
+      color: var(--accent);
+    }
+
+    .hl-type {
+      font-size: 0.66rem;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 6px;
+      background: var(--pill-bg);
+      color: var(--text-primary);
+      flex-shrink: 0;
+    }
+
+    /* Next-Day Evaluation Footer */
+    .eval-bar {
+      padding: 11px 14px;
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--glass-bg-subtle);
+      border: 1px solid var(--glass-border-outer);
+    }
+
+    .eval-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .eval-metrics {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .eval-note {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    /* Risk Excluded Notice */
+    .risk-panel {
+      margin-top: 20px;
+      padding: 16px 20px;
+      border-radius: var(--radius-lg);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .risk-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      flex-wrap: wrap;
+    }
+
+    /* History Table View */
+    .history-panel {
+      padding: 20px;
+      overflow-x: auto;
+    }
+
+    .history-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 780px;
+      font-size: 0.84rem;
+    }
+
+    .history-table th {
+      text-align: left;
+      padding: 10px 12px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--divider);
+      white-space: nowrap;
+    }
+
+    .history-table td {
+      padding: 13px 12px;
+      border-bottom: 1px solid var(--divider);
+      vertical-align: middle;
+    }
+
+    .history-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .history-table tbody tr {
+      transition: background-color 0.2s ease;
+    }
+
+    .history-table tbody tr:hover {
+      background: var(--glass-bg-subtle);
+    }
+
+    /* Empty State */
+    .empty-state {
+      padding: 48px 24px;
+      text-align: center;
+      color: var(--text-secondary);
+    }
+
+    /* Modal (Guideline v4 Sheet) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(15, 23, 42, 0.42);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 680px;
+      max-height: 86vh;
+      overflow-y: auto;
+      padding: 26px;
+      background: var(--glass-bg-strong);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      animation: sheetIn 0.3s var(--ease-spring);
+    }
+
+    @keyframes sheetIn {
+      from { opacity: 0; transform: translateY(16px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-block h3 {
+      font-size: 0.9rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: var(--text-primary);
+    }
+
+    .modal-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .modal-list li {
+      padding: 9px 12px;
+      border-radius: 12px;
+      background: var(--glass-bg-subtle);
+      border: 1px solid var(--glass-border-outer);
+    }
+
+    .modal-list strong {
+      color: var(--text-primary);
+    }
+
+    /* Footer */
+    .site-footer {
+      margin-top: 36px;
+      text-align: center;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 980px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 640px) {
+      .app-shell { padding: 14px 12px 48px; }
+      .top-bar { border-radius: 24px; padding: 12px 14px; }
+      .kpi-grid { grid-template-columns: 1fr; }
+      .cards-grid { grid-template-columns: 1fr; }
+      .metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .search-input { width: 100%; }
+      .search-input:focus { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="orb orb-4"></div>
+  </div>
+
+  <div class="app-shell">
+    <!-- Floating Glass Navigation -->
+    <header class="top-bar glass">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
+            <polyline points="16 7 22 7 22 13"></polyline>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title-row">
+            <h1 id="board-title">익일 상승 종목 보드</h1>
+            <span class="v4-badge">지침 v4</span>
+          </div>
+          <div class="brand-sub" id="board-subtitle">시총 5천억+ 보통주 자동 스크리너 · 6점 채점 · 공시·뉴스 검증</div>
+        </div>
+      </div>
+
+      <div class="header-meta">
+        <div class="ticker-pill tabular" id="ticker-kospi">KOSPI <strong>—</strong></div>
+        <div class="ticker-pill tabular" id="ticker-kosdaq">KOSDAQ <strong>—</strong></div>
+        <button class="glass-btn" id="open-guideline-btn" type="button">지침 v4 기준</button>
+        <button class="glass-btn icon-only" id="theme-toggle-btn" type="button" aria-label="테마 전환" title="라이트/다크 리퀴드 글래스 전환">
+          <span id="theme-icon">◐</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Live Update & Schedule Strip -->
+    <section class="status-strip glass">
+      <div class="status-left">
+        <span class="live-dot" aria-hidden="true"></span>
+        <strong id="session-label">수급·공시 최종 확정 (18:20 KST)</strong>
+        <span style="color: var(--text-muted);" id="last-updated-text">최근 갱신: 2026-12-07 18:20 KST</span>
+      </div>
+      <div class="schedule-tags">
+        <span style="color: var(--text-muted); font-weight: 600;">평일 자동 갱신(KST)</span>
+        <span class="sched-chip tabular">13:45</span>
+        <span class="sched-chip tabular">16:20</span>
+        <span class="sched-chip tabular">18:20</span>
+      </div>
+    </section>
+
+    <!-- KPI Bento Row -->
+    <section class="kpi-grid" aria-label="성과 및 스캔 요약">
+      <article class="kpi-card glass glass-interactive">
+        <div class="kpi-label">
+          <span>이전 추천 자동 판정 적중률</span>
+          <span class="status-pill success" id="kpi-record-pill">2승 0패</span>
+        </div>
+        <div class="kpi-value tabular" id="kpi-winrate">100.0%</div>
+        <div class="kpi-foot" id="kpi-winrate-foot">판정 완료 2종목 · 익일 대기 3종목</div>
+      </article>
+
+      <article class="kpi-card glass glass-interactive">
+        <div class="kpi-label">
+          <span>익일 평균 고가 수익률</span>
+          <span class="tag-pill">T+1 자동 검증</span>
+        </div>
+        <div class="kpi-value tabular up" id="kpi-avg-high">+3.12%</div>
+        <div class="kpi-foot tabular" id="kpi-avg-close">익일 평균 종가 수익률 +1.88%</div>
+      </article>
+
+      <article class="kpi-card glass glass-interactive">
+        <div class="kpi-label">
+          <span>선택일 스크리닝 퍼널</span>
+          <span class="tag-pill">시총 5천억+</span>
+        </div>
+        <div class="funnel-mini tabular" id="kpi-funnel">374 → 38 → 3</div>
+        <div class="kpi-foot" id="kpi-funnel-foot">유니버스 → 1차 필터 → 최종 선정 (악재 제외 4)</div>
+      </article>
+
+      <article class="kpi-card glass glass-interactive">
+        <div class="kpi-label">
+          <span>최고 적중 종목</span>
+          <span class="tag-pill" id="kpi-best-date">2026-12-01</span>
+        </div>
+        <div class="kpi-value tabular" id="kpi-best-name">KB금융</div>
+        <div class="kpi-foot tabular" id="kpi-best-ret">익일 고가 +3.65% · 종가 +2.34%</div>
+      </article>
+    </section>
+
+    <!-- View & Filter Controls -->
+    <section class="controls-wrap">
+      <div class="segmented" role="tablist" aria-label="보기 전환">
+        <button class="seg-btn active" data-view="board" role="tab" aria-selected="true" type="button">종목 보드</button>
+        <button class="seg-btn" data-view="history" role="tab" aria-selected="false" type="button">누적 이력 · 자동 판정</button>
+      </div>
+
+      <div class="filter-group">
+        <input type="search" id="search-input" class="search-input" placeholder="종목명·코드·섹터 검색..." aria-label="종목 검색" />
+        <button class="filter-pill active" data-market="ALL" type="button">전체</button>
+        <button class="filter-pill" data-market="KOSPI" type="button">KOSPI</button>
+        <button class="filter-pill" data-market="KOSDAQ" type="button">KOSDAQ</button>
+        <button class="filter-pill" data-minscore="0" id="perfect-score-btn" type="button">6/6 만점만</button>
+      </div>
+    </section>
+
+    <!-- Date Selector Pills (Board View) -->
+    <nav class="date-strip" id="date-strip" aria-label="날짜별 기록 선택"></nav>
+
+    <!-- Primary Board View -->
+    <main id="board-view">
+      <div class="cards-grid" id="cards-grid"></div>
+      <div class="risk-panel glass hidden" id="risk-panel"></div>
+    </main>
+
+    <!-- Cumulative History View -->
+    <section id="history-view" class="hidden">
+      <div class="history-panel glass">
+        <table class="history-table">
+          <thead>
+            <tr>
+              <th>추천일</th>
+              <th>종목</th>
+              <th>섹터</th>
+              <th>지침 v4 점수</th>
+              <th>추천 종가</th>
+              <th>익일 시가</th>
+              <th>익일 고가</th>
+              <th>익일 종가</th>
+              <th>자동 판정</th>
+            </tr>
+          </thead>
+          <tbody id="history-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div>본 보드는 네이버 증권 공개 시세·수급·공시·뉴스 데이터를 기반으로 지침 v4 정량 규칙에 따라 GitHub Actions에서 자동 갱신됩니다.</div>
+      <div>정보 제공 및 전략 백테스트·기록 목적이며, 모든 투자 판단과 책임은 투자자 본인에게 있습니다.</div>
+    </footer>
+  </div>
+
+  <!-- Guideline v4 Modal -->
+  <div class="modal-backdrop" id="guideline-modal" role="dialog" aria-modal="true" aria-labelledby="guideline-modal-title">
+    <div class="modal-sheet glass">
+      <div class="modal-header">
+        <div>
+          <h2 id="guideline-modal-title" style="font-size: 1.15rem; font-weight: 800;">익일 상승 종목 보드 · 지침 v4 기준</h2>
+          <p style="font-size: 0.78rem; color: var(--text-muted);">네이버 증권 시총 5,000억 이상 보통주 자동 스크리닝 &amp; 익일 자동 판정</p>
+        </div>
+        <button class="glass-btn" id="close-guideline-btn" type="button">닫기</button>
+      </div>
+
+      <div class="modal-block">
+        <h3>1. 1차 필터 (유니버스 정제)</h3>
+        <ul class="modal-list" id="modal-primary-list"></ul>
+      </div>
+
+      <div class="modal-block">
+        <h3>2. 6점 정량 채점 기준 (4점 이상 후보 · 상위 5종목)</h3>
+        <ul class="modal-list" id="modal-scoring-list"></ul>
+      </div>
+
+      <div class="modal-block">
+        <h3>3. 공시·뉴스 악재 차단 &amp; 익일 자동 판정</h3>
+        <ul class="modal-list">
+          <li><strong>치명적 악재 자동 제외:</strong> 최근 14일 내 유상증자, 전환사채(CB), BW, 횡령·배임, 감사의견 거절/한정, 거래정지, 불성실공시 감지 시 보드에서 즉시 제외</li>
+          <li><strong>이전 추천 자동 판정:</strong> <span id="modal-eval-rule"></span></li>
+          <li><strong>자동 갱신 스케줄:</strong> 평일(월~금) KST <strong>13:45</strong>(장중 1차) · <strong>16:20</strong>(장마감 잠정) · <strong>18:20</strong>(외국인/기관 수급·공시 최종 확정)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+<!-- BOARD_DATA_START -->
+<script id="embedded-board-data" type="application/json">
+{
+  "meta": {
+    "title": "익일 상승 종목 보드",
+    "subtitle": "국내 주식 자동 스크리너 · 지침 v4",
+    "version": "v4.0",
+    "universe_rule": "네이버 증권 코스피·코스닥 시가총액 5,000억 원 이상 보통주",
+    "schedule_kst": [
+      "13:45",
+      "16:20",
+      "18:20"
+    ],
+    "last_updated_kst": "2026-12-07 18:20 KST",
+    "last_session_label": "수급·공시 최종 확정 (18:20 KST)",
+    "active_date": "2026-12-07",
+    "benchmarks": {
+      "KOSPI": {
+        "close": 2548.62,
+        "change_pct": 0.68
+      },
+      "KOSDAQ": {
+        "close": 718.45,
+        "change_pct": 0.92
+      }
+    },
+    "scan_summary": {
+      "universe_count": 374,
+      "primary_filtered_count": 38,
+      "risk_excluded_count": 4,
+      "final_selected_count": 3
+    }
+  },
+  "guideline_v4": {
+    "primary_filters": [
+      "코스피·코스닥 시가총액 5,000억 원 이상 보통주 (우선주·스팩·ETF·ETN·리츠 제외)",
+      "당일 주가 3,000원 이상 및 당일 거래대금 100억 원 이상 유동성 확보",
+      "당일 등락률 +0.5% ~ +18.0% (하락 종목 및 상한가·급등 과열 제외)",
+      "관리종목·거래정지·치명적 악재 공시(유상증자·CB/BW·횡령/배임·불성실공시) 자동 제외"
+    ],
+    "scoring_criteria": [
+      {
+        "key": "supply",
+        "label": "수급 강도",
+        "desc": "외국인·기관 쌍끌이 순매수 또는 최근 3거래일 합산 순매수 우위"
+      },
+      {
+        "key": "volume",
+        "label": "거래대금·거래량",
+        "desc": "당일 거래대금 300억 원 이상 & 20일 평균 거래량 대비 1.5배 이상 유입"
+      },
+      {
+        "key": "trend",
+        "label": "추세 정배열·돌파",
+        "desc": "현재가 > 5일선 > 20일선 정배열 또는 최근 20거래일 고가 돌파/근접(97%↑)"
+      },
+      {
+        "key": "candle",
+        "label": "캔들 마감 강도",
+        "desc": "종가강도 65% 이상(고가권 마감) & 윗꼬리 비율 30% 이하로 매물 소화 양호"
+      },
+      {
+        "key": "relative_strength",
+        "label": "시장 초과강세",
+        "desc": "당일 수익률이 소속 시장(KOSPI/KOSDAQ) 지수 대비 +1.5%p 이상 아웃퍼폼"
+      },
+      {
+        "key": "stability",
+        "label": "과열 미달·안정성",
+        "desc": "20일 이격도 100%~118% 적정 구간 & 최근 3일 누적 급등 25% 이하 & 흑자/턴어라운드"
+      }
+    ],
+    "evaluation_rule": "추천일(T) 종가 기준 익일(T+1) 장중 고가 +1.5% 이상 도달 또는 익일 종가 상승(>0%) 시 적중(SUCCESS) 자동 판정"
+  },
+  "stats": {
+    "total_picks": 5,
+    "evaluated_picks": 2,
+    "pending_picks": 3,
+    "win_count": 2,
+    "loss_count": 0,
+    "win_rate": 100.0,
+    "avg_high_return": 3.12,
+    "avg_close_return": 1.88,
+    "best_pick": {
+      "date": "2026-12-01",
+      "name": "KB금융",
+      "code": "105560",
+      "high_return_pct": 3.65,
+      "close_return_pct": 2.34
+    }
+  },
+  "history": [
+    {
+      "date": "2026-12-07",
+      "session_label": "수급·공시 최종 확정 (18:20 KST)",
+      "updated_at_kst": "2026-12-07 18:20 KST",
+      "benchmarks": {
+        "KOSPI": 0.68,
+        "KOSDAQ": 0.92
+      },
+      "scan_summary": {
+        "universe_count": 374,
+        "primary_filtered_count": 38,
+        "risk_excluded_count": 4,
+        "final_selected_count": 3
+      },
+      "picks": [
+        {
+          "rank": 1,
+          "code": "009540",
+          "name": "HD한국조선해양",
+          "market": "KOSPI",
+          "sector": "조선·해양플랜트",
+          "market_cap_eok": 152800,
+          "price": 215500,
+          "change_pct": 4.61,
+          "trading_value_eok": 1482,
+          "volume_ratio": 2.18,
+          "foreign_net": 142500,
+          "inst_net": 98400,
+          "supply_summary": "외국인·기관 쌍끌이 순매수 (3일 연속)",
+          "close_strength": 0.89,
+          "disparity_20": 106.4,
+          "score": 6,
+          "max_score": 6,
+          "score_breakdown": {
+            "supply": {
+              "passed": true,
+              "detail": "외국인 +14.3만주 / 기관 +9.8만주 쌍끌이"
+            },
+            "volume": {
+              "passed": true,
+              "detail": "거래대금 1,482억 · 20일 평균 대비 2.18배"
+            },
+            "trend": {
+              "passed": true,
+              "detail": "5·20·60일선 정배열 · 20일 고가 돌파"
+            },
+            "candle": {
+              "passed": true,
+              "detail": "종가강도 89% · 윗꼬리 11% 고가권 마감"
+            },
+            "relative_strength": {
+              "passed": true,
+              "detail": "KOSPI 대비 +3.93%p 초과강세"
+            },
+            "stability": {
+              "passed": true,
+              "detail": "20일 이격도 106.4% · 안정적 추세 구간"
+            }
+          },
+          "verification": {
+            "status": "PASS",
+            "risk_flags": [],
+            "catalysts": [
+              "대형 수주",
+              "실적 개선",
+              "목표가 상향"
+            ],
+            "summary": "친환경 LNG·컨테이너선 추가 수주 모멘텀 및 악재 공시 없음",
+            "headlines": [
+              {
+                "type": "공시",
+                "title": "단일판매·공급계약체결(자회사 초대형 친환경 선박 수주)",
+                "date": "2026-12-07",
+                "url": "https://finance.naver.com/item/news_notice.naver?code=009540"
+              },
+              {
+                "type": "뉴스",
+                "title": "HD한국조선해양, 고부가 선종 수주 잔고 확대에 외국인·기관 동반 매수",
+                "date": "2026-12-07",
+                "url": "https://finance.naver.com/item/news.naver?code=009540"
+              }
+            ]
+          },
+          "evaluation": {
+            "status": "PENDING",
+            "eval_date": null,
+            "entry_price": 215500,
+            "next_open": null,
+            "next_high": null,
+            "next_low": null,
+            "next_close": null,
+            "open_return_pct": null,
+            "high_return_pct": null,
+            "close_return_pct": null,
+            "verdict_note": "익일(2026-12-08) 시세 반영 후 자동 판정 예정"
+          }
+        },
+        {
+          "rank": 2,
+          "code": "011200",
+          "name": "HMM",
+          "market": "KOSPI",
+          "sector": "해운·물류",
+          "market_cap_eok": 176400,
+          "price": 19850,
+          "change_pct": 3.93,
+          "trading_value_eok": 1245,
+          "volume_ratio": 1.94,
+          "foreign_net": 1185000,
+          "inst_net": 462000,
+          "supply_summary": "외국인 대량 순매수 + 기관 동반 유입",
+          "close_strength": 0.84,
+          "disparity_20": 105.1,
+          "score": 5,
+          "max_score": 6,
+          "score_breakdown": {
+            "supply": {
+              "passed": true,
+              "detail": "외국인 +118.5만주 / 기관 +46.2만주 순매수"
+            },
+            "volume": {
+              "passed": true,
+              "detail": "거래대금 1,245억 · 20일 평균 대비 1.94배"
+            },
+            "trend": {
+              "passed": true,
+              "detail": "5·20일선 정배열 전환 및 저항선 돌파"
+            },
+            "candle": {
+              "passed": true,
+              "detail": "종가강도 84% · 윗꼬리 16% 양봉 마감"
+            },
+            "relative_strength": {
+              "passed": true,
+              "detail": "KOSPI 대비 +3.25%p 초과강세"
+            },
+            "stability": {
+              "passed": false,
+              "detail": "단기 변동성 확대 구간 (주의 모니터링)"
+            }
+          },
+          "verification": {
+            "status": "PASS",
+            "risk_flags": [],
+            "catalysts": [
+              "운임 반등",
+              "주주환원",
+              "외국인 수급"
+            ],
+            "summary": "글로벌 해상운임 지수 반등 및 주주환원 기대감, 특이 악재 공시 없음",
+            "headlines": [
+              {
+                "type": "뉴스",
+                "title": "HMM, 상하이컨테이너운임지수(SCFI) 반등 속 외국인 순매수 상위권",
+                "date": "2026-12-07",
+                "url": "https://finance.naver.com/item/news.naver?code=011200"
+              },
+              {
+                "type": "공시",
+                "title": "최근 7거래일 유상증자·CB 발행 등 희석성 악재 공시 없음 확인",
+                "date": "2026-12-07",
+                "url": "https://finance.naver.com/item/news_notice.naver?code=011200"
+              }
+            ]
+          },
+          "evaluation": {
+            "status": "PENDING",
+            "eval_date": null,
+            "entry_price": 19850,
+            "next_open": null,
+            "next_high": null,
+            "next_low": null,
+            "next_close": null,
+            "open_return_pct": null,
+            "high_return_pct": null,
+            "close_return_pct": null,
+            "verdict_note": "익일(2026-12-08) 시세 반영 후 자동 판정 예정"
+          }
+        },
+        {
+          "rank": 3,
+          "code": "004020",
+          "name": "현대제철",
+          "market": "KOSPI",
+          "sector": "철강·금속",
+          "market_cap_eok": 36900,
+          "price": 27650,
+          "change_pct": 3.56,
+          "trading_value_eok": 568,
+          "volume_ratio": 2.32,
+          "foreign_net": 284000,
+          "inst_net": 156000,
+          "supply_summary": "외국인·기관 동시 순매수 전환",
+          "close_strength": 0.78,
+          "disparity_20": 104.2,
+          "score": 5,
+          "max_score": 6,
+          "score_breakdown": {
+            "supply": {
+              "passed": true,
+              "detail": "외국인 +28.4만주 / 기관 +15.6만주 순매수"
+            },
+            "volume": {
+              "passed": true,
+              "detail": "거래대금 568억 · 20일 평균 대비 2.32배"
+            },
+            "trend": {
+              "passed": false,
+              "detail": "20일선 돌파 완료 · 60일선 안착 시도 중"
+            },
+            "candle": {
+              "passed": true,
+              "detail": "종가강도 78% · 윗꼬리 22% 견조 마감"
+            },
+            "relative_strength": {
+              "passed": true,
+              "detail": "KOSPI 대비 +2.88%p 초과강세"
+            },
+            "stability": {
+              "passed": true,
+              "detail": "20일 이격도 104.2% · 저PBR 바닥권 반등"
+            }
+          },
+          "verification": {
+            "status": "PASS",
+            "risk_flags": [],
+            "catalysts": [
+              "업황 반등",
+              "반덤핑 기대",
+              "저PBR"
+            ],
+            "summary": "철강 업황 바닥 통과 및 무역구제 기대감, 치명적 악재 공시 없음",
+            "headlines": [
+              {
+                "type": "뉴스",
+                "title": "현대제철, 후판·열연 업황 개선 및 저평가 매력 부각에 기관 매수 유입",
+                "date": "2026-12-07",
+                "url": "https://finance.naver.com/item/news.naver?code=004020"
+              },
+              {
+                "type": "공시",
+                "title": "최근 공시 점검 완료 — 특이 희석·규제 리스크 미검출",
+                "date": "2026-12-07",
+                "url": "https://finance.naver.com/item/news_notice.naver?code=004020"
+              }
+            ]
+          },
+          "evaluation": {
+            "status": "PENDING",
+            "eval_date": null,
+            "entry_price": 27650,
+            "next_open": null,
+            "next_high": null,
+            "next_low": null,
+            "next_close": null,
+            "open_return_pct": null,
+            "high_return_pct": null,
+            "close_return_pct": null,
+            "verdict_note": "익일(2026-12-08) 시세 반영 후 자동 판정 예정"
+          }
+        }
+      ],
+      "excluded_by_risk": [
+        {
+          "code": "SAMPLE",
+          "name": "악재 필터 예시 (자동 갱신 시 실종목 기록)",
+          "reason": "전환사채(CB)·유상증자·단기과열 등 악재 공시 감지 종목은 본 보드에서 자동 제외됩니다."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "session_label": "수급·공시 최종 확정 (18:20 KST)",
+      "updated_at_kst": "2026-12-01 18:20 KST",
+      "benchmarks": {
+        "KOSPI": 0.42,
+        "KOSDAQ": 0.35
+      },
+      "scan_summary": {
+        "universe_count": 371,
+        "primary_filtered_count": 29,
+        "risk_excluded_count": 3,
+        "final_selected_count": 2
+      },
+      "picks": [
+        {
+          "rank": 1,
+          "code": "105560",
+          "name": "KB금융",
+          "market": "KOSPI",
+          "sector": "은행·금융지주",
+          "market_cap_eok": 368500,
+          "price": 93200,
+          "change_pct": 3.44,
+          "trading_value_eok": 1820,
+          "volume_ratio": 1.88,
+          "foreign_net": 315000,
+          "inst_net": 194000,
+          "supply_summary": "외국인·기관 쌍끌이 순매수 (밸류업 주도)",
+          "close_strength": 0.91,
+          "disparity_20": 105.6,
+          "score": 6,
+          "max_score": 6,
+          "score_breakdown": {
+            "supply": {
+              "passed": true,
+              "detail": "외국인 +31.5만주 / 기관 +19.4만주 쌍끌이"
+            },
+            "volume": {
+              "passed": true,
+              "detail": "거래대금 1,820억 · 20일 평균 대비 1.88배"
+            },
+            "trend": {
+              "passed": true,
+              "detail": "5·20·60일선 완전 정배열 · 신고가 경신"
+            },
+            "candle": {
+              "passed": true,
+              "detail": "종가강도 91% · 장중 최고가 부근 마감"
+            },
+            "relative_strength": {
+              "passed": true,
+              "detail": "KOSPI 대비 +3.02%p 초과강세"
+            },
+            "stability": {
+              "passed": true,
+              "detail": "20일 이격도 105.6% · 안정적 밸류에이션"
+            }
+          },
+          "verification": {
+            "status": "PASS",
+            "risk_flags": [],
+            "catalysts": [
+              "밸류업",
+              "자사주 소각",
+              "배당 확대"
+            ],
+            "summary": "기업가치 제고 계획 및 주주환원율 상향 모멘텀, 악재 공시 없음",
+            "headlines": [
+              {
+                "type": "뉴스",
+                "title": "KB금융, 주주환원 확대 및 CET1 비율 우위 부각에 외국인 집중 매수",
+                "date": "2026-12-01",
+                "url": "https://finance.naver.com/item/news.naver?code=105560"
+              },
+              {
+                "type": "공시",
+                "title": "자기주식 취득·소각 이행 현황 공시 확인 (호재성)",
+                "date": "2026-12-01",
+                "url": "https://finance.naver.com/item/news_notice.naver?code=105560"
+              }
+            ]
+          },
+          "evaluation": {
+            "status": "SUCCESS",
+            "eval_date": "2026-12-02",
+            "entry_price": 93200,
+            "next_open": 94100,
+            "next_high": 96600,
+            "next_low": 93600,
+            "next_close": 95380,
+            "open_return_pct": 0.97,
+            "high_return_pct": 3.65,
+            "close_return_pct": 2.34,
+            "verdict_note": "익일 장중 +3.65% · 종가 +2.34% 상승 적중"
+          }
+        },
+        {
+          "rank": 2,
+          "code": "032830",
+          "name": "삼성생명",
+          "market": "KOSPI",
+          "sector": "생명보험",
+          "market_cap_eok": 209400,
+          "price": 104700,
+          "change_pct": 2.85,
+          "trading_value_eok": 742,
+          "volume_ratio": 1.72,
+          "foreign_net": 112000,
+          "inst_net": 86500,
+          "supply_summary": "외국인·기관 동반 순매수 (보험주 강세)",
+          "close_strength": 0.82,
+          "disparity_20": 104.8,
+          "score": 5,
+          "max_score": 6,
+          "score_breakdown": {
+            "supply": {
+              "passed": true,
+              "detail": "외국인 +11.2만주 / 기관 +8.7만주 순매수"
+            },
+            "volume": {
+              "passed": true,
+              "detail": "거래대금 742억 · 20일 평균 대비 1.72배"
+            },
+            "trend": {
+              "passed": true,
+              "detail": "5·20일선 정배열 · 직전 박스권 상단 돌파"
+            },
+            "candle": {
+              "passed": true,
+              "detail": "종가강도 82% · 윗꼬리 18% 양봉 마감"
+            },
+            "relative_strength": {
+              "passed": true,
+              "detail": "KOSPI 대비 +2.43%p 초과강세"
+            },
+            "stability": {
+              "passed": false,
+              "detail": "배당락/금리 민감도 체크 필요 (참고 항목)"
+            }
+          },
+          "verification": {
+            "status": "PASS",
+            "risk_flags": [],
+            "catalysts": [
+              "배당 매력",
+              "밸류업",
+              "기관 수급"
+            ],
+            "summary": "주주환원 정책 기대감 및 연말 고배당 수급 유입, 악재 공시 없음",
+            "headlines": [
+              {
+                "type": "뉴스",
+                "title": "삼성생명, 주주환원율 상향 기대와 보험업종 강세에 동반 상승",
+                "date": "2026-12-01",
+                "url": "https://finance.naver.com/item/news.naver?code=032830"
+              },
+              {
+                "type": "공시",
+                "title": "최근 공시 점검 완료 — 특이 악재 미검출",
+                "date": "2026-12-01",
+                "url": "https://finance.naver.com/item/news_notice.naver?code=032830"
+              }
+            ]
+          },
+          "evaluation": {
+            "status": "SUCCESS",
+            "eval_date": "2026-12-02",
+            "entry_price": 104700,
+            "next_open": 105400,
+            "next_high": 107400,
+            "next_low": 104500,
+            "next_close": 106200,
+            "open_return_pct": 0.67,
+            "high_return_pct": 2.58,
+            "close_return_pct": 1.43,
+            "verdict_note": "익일 장중 +2.58% · 종가 +1.43% 상승 적중"
+          }
+        }
+      ],
+      "excluded_by_risk": []
+    }
+  ]
+}
+</script>
+<!-- BOARD_DATA_END -->
+
+  <script>
+    (() => {
+      const CRITERIA_LABELS = {
+        supply: "수급 강도",
+        volume: "거래대금·거래량",
+        trend: "추세 정배열",
+        candle: "캔들 강도",
+        relative_strength: "초과강세",
+        stability: "안정성"
+      };
+
+      const state = {
+        data: null,
+        view: "board",
+        selectedDate: null,
+        market: "ALL",
+        onlyPerfect: false,
+        query: ""
+      };
+
+      const $ = (id) => document.getElementById(id);
+
+      function formatKRW(n) {
+        if (n === null || n === undefined || Number.isNaN(Number(n))) return "—";
+        return Number(n).toLocaleString("ko-KR") + "원";
+      }
+
+      function formatEok(n) {
+        if (n === null || n === undefined) return "—";
+        const num = Number(n);
+        if (num >= 10000) {
+          return (num / 10000).toFixed(1) + "조";
+        }
+        return num.toLocaleString("ko-KR") + "억";
+      }
+
+      function formatPct(n) {
+        if (n === null || n === undefined || Number.isNaN(Number(n))) return "—";
+        const num = Number(n);
+        return (num > 0 ? "+" : "") + num.toFixed(2) + "%";
+      }
+
+      function pctClass(n) {
+        if (n === null || n === undefined) return "";
+        const num = Number(n);
+        if (num > 0) return "up";
+        if (num < 0) return "down";
+        return "";
+      }
+
+      function escapeHtml(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function loadEmbeddedData() {
+        try {
+          const el = $("embedded-board-data");
+          if (!el) return null;
+          const parsed = JSON.parse(el.textContent.trim());
+          return parsed && parsed.history ? parsed : null;
+        } catch (err) {
+          console.warn("내장 데이터 파싱 실패:", err);
+          return null;
+        }
+      }
+
+      async function fetchLiveData() {
+        if (location.protocol === "file:") return null;
+        try {
+          const res = await fetch(`./data/board_data.json?t=${Date.now()}`, { cache: "no-store" });
+          if (!res.ok) return null;
+          const parsed = await res.json();
+          return parsed && parsed.history ? parsed : null;
+        } catch {
+          return null;
+        }
+      }
+
+      function renderHeaderAndKPIs() {
+        const { meta, stats, history } = state.data;
+        $("board-title").textContent = meta.title || "익일 상승 종목 보드";
+        $("board-subtitle").textContent = meta.universe_rule || "시총 5천억+ 보통주 자동 스크리너";
+        $("session-label").textContent = meta.last_session_label || "자동 갱신 완료";
+        $("last-updated-text").textContent = `최근 갱신: ${meta.last_updated_kst || "-"}`;
+
+        const bm = meta.benchmarks || {};
+        if (bm.KOSPI) {
+          const k = bm.KOSPI;
+          $("ticker-kospi").innerHTML = `KOSPI <strong>${Number(k.close || 0).toLocaleString("ko-KR", { maximumFractionDigits: 2 })}</strong> <span class="${pctClass(k.change_pct)}">${formatPct(k.change_pct)}</span>`;
+        }
+        if (bm.KOSDAQ) {
+          const q = bm.KOSDAQ;
+          $("ticker-kosdaq").innerHTML = `KOSDAQ <strong>${Number(q.close || 0).toLocaleString("ko-KR", { maximumFractionDigits: 2 })}</strong> <span class="${pctClass(q.change_pct)}">${formatPct(q.change_pct)}</span>`;
+        }
+
+        // KPIs
+        $("kpi-winrate").textContent = stats.evaluated_picks > 0 ? `${Number(stats.win_rate).toFixed(1)}%` : "대기중";
+        $("kpi-record-pill").textContent = `${stats.win_count}승 ${stats.loss_count}패`;
+        $("kpi-winrate-foot").textContent = `판정 완료 ${stats.evaluated_picks}종목 · 익일 대기 ${stats.pending_picks}종목`;
+
+        const avgH = Number(stats.avg_high_return || 0);
+        const avgC = Number(stats.avg_close_return || 0);
+        $("kpi-avg-high").textContent = stats.evaluated_picks > 0 ? formatPct(avgH) : "—";
+        $("kpi-avg-high").className = `kpi-value tabular ${pctClass(avgH)}`;
+        $("kpi-avg-close").textContent = stats.evaluated_picks > 0
+          ? `익일 평균 종가 수익률 ${formatPct(avgC)}`
+          : "익일 종가 데이터 수집 대기 중";
+
+        const activeDay = history.find((d) => d.date === state.selectedDate) || history[0];
+        const sc = (activeDay && activeDay.scan_summary) || meta.scan_summary || {};
+        $("kpi-funnel").innerHTML = `${sc.universe_count ?? "-"} <span class="funnel-arrow">→</span> ${sc.primary_filtered_count ?? "-"} <span class="funnel-arrow">→</span> <span style="color: var(--accent)">${sc.final_selected_count ?? "-"}</span>`;
+        $("kpi-funnel-foot").textContent = `유니버스 → 1차 → 최종 (악재 제외 ${sc.risk_excluded_count ?? 0})`;
+
+        if (stats.best_pick) {
+          $("kpi-best-date").textContent = stats.best_pick.date;
+          $("kpi-best-name").textContent = stats.best_pick.name;
+          $("kpi-best-ret").innerHTML = `익일 고가 <strong class="up">${formatPct(stats.best_pick.high_return_pct)}</strong> · 종가 <strong class="${pctClass(stats.best_pick.close_return_pct)}">${formatPct(stats.best_pick.close_return_pct)}</strong>`;
+        } else {
+          $("kpi-best-date").textContent = "—";
+          $("kpi-best-name").textContent = "판정 대기";
+          $("kpi-best-ret").textContent = "익일(T+1) 거래 후 자동 집계";
+        }
+      }
+
+      function renderDateStrip() {
+        const strip = $("date-strip");
+        const history = state.data.history || [];
+        strip.innerHTML = history.map((day, idx) => {
+          const active = day.date === state.selectedDate ? "active" : "";
+          const evaluatedAll = (day.picks || []).length > 0 && (day.picks || []).every((p) => p.evaluation && p.evaluation.status !== "PENDING");
+          const badge = idx === 0 ? "최신" : (evaluatedAll ? "판정완료" : `${(day.picks || []).length}종목`);
+          return `
+            <button class="date-pill ${active}" data-date="${escapeHtml(day.date)}" type="button">
+              <span class="tabular">${escapeHtml(day.date)}</span>
+              <span class="date-count">${escapeHtml(badge)} · ${(day.picks || []).length}</span>
+            </button>
+          `;
+        }).join("");
+
+        strip.querySelectorAll(".date-pill").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.selectedDate = btn.dataset.date;
+            renderAll();
+          });
+        });
+      }
+
+      function filterPicks(picks) {
+        const q = state.query.trim().toLowerCase();
+        return (picks || []).filter((p) => {
+          if (state.market !== "ALL" && p.market !== state.market) return false;
+          if (state.onlyPerfect && Number(p.score) < 6) return false;
+          if (q) {
+            const hay = `${p.name} ${p.code} ${p.sector} ${p.supply_summary}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+      }
+
+      function renderEvalBadge(ev) {
+        const st = (ev && ev.status) || "PENDING";
+        if (st === "SUCCESS") return `<span class="status-pill success">● 익일 상승 적중</span>`;
+        if (st === "FAIL") return `<span class="status-pill fail">● 익일 기준 미달</span>`;
+        return `<span class="status-pill pending">◌ 익일 판정 대기</span>`;
+      }
+
+      function renderStockCard(pick) {
+        const score = Number(pick.score || 0);
+        const maxScore = Number(pick.max_score || 6);
+        const ringDeg = Math.round((score / maxScore) * 360);
+        const ringColor = score === 6 ? "#059669" : (score === 5 ? "#0071e3" : "#6366f1");
+        const naverUrl = `https://finance.naver.com/item/main.naver?code=${encodeURIComponent(pick.code)}`;
+
+        const breakdownEntries = Object.entries(pick.score_breakdown || {});
+        const criteriaHtml = breakdownEntries.map(([key, item]) => `
+          <div class="crit-row">
+            <span class="crit-dot ${item.passed ? "pass" : "miss"}">${item.passed ? "✓" : "–"}</span>
+            <span class="crit-label">${escapeHtml(CRITERIA_LABELS[key] || key)}</span>
+            <span class="crit-detail">${escapeHtml(item.detail || "")}</span>
+          </div>
+        `).join("");
+
+        const v = pick.verification || {};
+        const vStatus = v.status === "CAUTION" ? "caution" : "pass";
+        const vLabel = v.status === "CAUTION" ? "공시·뉴스 주의" : "공시·뉴스 통과";
+        const catalystsHtml = (v.catalysts || []).map((c) => `<span class="catalyst-chip">#${escapeHtml(c)}</span>`).join("");
+        const headlinesHtml = (v.headlines || []).slice(0, 2).map((h) => `
+          <a class="headline-item" href="${escapeHtml(h.url || naverUrl)}" target="_blank" rel="noopener noreferrer">
+            <span class="hl-type">${escapeHtml(h.type || "뉴스")}</span>
+            <span>${escapeHtml(h.title || "")}</span>
+          </a>
+        `).join("");
+
+        const ev = pick.evaluation || { status: "PENDING" };
+        let evalMetricsHtml = "";
+        if (ev.status === "SUCCESS" || ev.status === "FAIL") {
+          evalMetricsHtml = `
+            <div class="eval-metrics tabular">
+              <span>시가 <em class="${pctClass(ev.open_return_pct)}" style="font-style:normal">${formatPct(ev.open_return_pct)}</em></span>
+              <span>고가 <em class="${pctClass(ev.high_return_pct)}" style="font-style:normal">${formatPct(ev.high_return_pct)}</em></span>
+              <span>종가 <em class="${pctClass(ev.close_return_pct)}" style="font-style:normal">${formatPct(ev.close_return_pct)}</em></span>
+            </div>
+          `;
+        }
+
+        return `
+          <article class="stock-card glass glass-interactive">
+            <div class="card-head">
+              <div class="stock-identity">
+                <div class="rank-row">
+                  <span class="rank-badge">#${escapeHtml(pick.rank)}</span>
+                  <span class="tag-pill">${escapeHtml(pick.market)}</span>
+                  <span class="tag-pill">${escapeHtml(pick.sector || "기타")}</span>
+                </div>
+                <a class="stock-name-link" href="${naverUrl}" target="_blank" rel="noopener noreferrer" title="네이버 증권에서 보기">
+                  ${escapeHtml(pick.name)}
+                  <span class="stock-code tabular">${escapeHtml(pick.code)}</span>
+                </a>
+                <div style="font-size: 0.76rem; color: var(--text-secondary);">${escapeHtml(pick.supply_summary || "")}</div>
+              </div>
+
+              <div class="score-ring-wrap">
+                <div class="score-ring" style="--ring-deg: ${ringDeg}deg; --ring-color: ${ringColor};">
+                  <div class="score-ring-inner tabular">${score}<span>/${maxScore}</span></div>
+                </div>
+                <div class="score-caption">지침 v4</div>
+              </div>
+            </div>
+
+            <div class="price-row tabular">
+              <div class="price-main">${formatKRW(pick.price)}</div>
+              <span class="change-badge ${pctClass(pick.change_pct)}">${formatPct(pick.change_pct)}</span>
+            </div>
+
+            <div class="metrics-grid tabular">
+              <div class="metric-cell">
+                <div class="metric-k">시가총액</div>
+                <div class="metric-v">${formatEok(pick.market_cap_eok)}</div>
+              </div>
+              <div class="metric-cell">
+                <div class="metric-k">거래대금</div>
+                <div class="metric-v">${formatEok(pick.trading_value_eok)}</div>
+              </div>
+              <div class="metric-cell">
+                <div class="metric-k">거래량 배수</div>
+                <div class="metric-v">${Number(pick.volume_ratio || 0).toFixed(2)}배</div>
+              </div>
+              <div class="metric-cell">
+                <div class="metric-k">종가강도</div>
+                <div class="metric-v">${Math.round(Number(pick.close_strength || 0) * 100)}%</div>
+              </div>
+              <div class="metric-cell">
+                <div class="metric-k">20일 이격도</div>
+                <div class="metric-v">${Number(pick.disparity_20 || 100).toFixed(1)}%</div>
+              </div>
+              <div class="metric-cell">
+                <div class="metric-k">외인/기관</div>
+                <div class="metric-v">${(pick.foreign_net > 0 && pick.inst_net > 0) ? "쌍끌이" : ((pick.foreign_net + pick.inst_net) > 0 ? "순매수" : "혼조")}</div>
+              </div>
+            </div>
+
+            <div class="criteria-section">
+              <div class="section-mini-title">
+                <span>6점 정량 채점 내역</span>
+                <span class="tabular">${score} / ${maxScore} 통과</span>
+              </div>
+              <div class="criteria-list">${criteriaHtml}</div>
+            </div>
+
+            <div class="verify-box glass-sub">
+              <div class="verify-top">
+                <span class="status-pill ${vStatus}">✓ ${vLabel}</span>
+                <div class="catalyst-row">${catalystsHtml}</div>
+              </div>
+              <div class="verify-summary">${escapeHtml(v.summary || "")}</div>
+              <div class="headline-list">${headlinesHtml}</div>
+            </div>
+
+            <div class="eval-bar">
+              <div class="eval-top">
+                ${renderEvalBadge(ev)}
+                ${ev.eval_date ? `<span style="font-size:0.73rem; color:var(--text-muted);" class="tabular">판정일 ${escapeHtml(ev.eval_date)}</span>` : ""}
+              </div>
+              ${evalMetricsHtml}
+              <div class="eval-note">${escapeHtml(ev.verdict_note || "익일 시세 반영 후 자동 판정")}</div>
+            </div>
+          </article>
+        `;
+      }
+
+      function renderBoardView() {
+        const day = (state.data.history || []).find((d) => d.date === state.selectedDate) || state.data.history[0];
+        const grid = $("cards-grid");
+        const riskPanel = $("risk-panel");
+
+        if (!day) {
+          grid.innerHTML = `<div class="empty-state glass" style="grid-column: 1 / -1;">표시할 종목 데이터가 없습니다.</div>`;
+          riskPanel.classList.add("hidden");
+          return;
+        }
+
+        const filtered = filterPicks(day.picks);
+        if (filtered.length === 0) {
+          grid.innerHTML = `<div class="empty-state glass" style="grid-column: 1 / -1;">선택한 필터 조건에 해당하는 종목이 없습니다.</div>`;
+        } else {
+          grid.innerHTML = filtered.map(renderStockCard).join("");
+        }
+
+        const excluded = day.excluded_by_risk || [];
+        if (excluded.length > 0) {
+          riskPanel.classList.remove("hidden");
+          riskPanel.innerHTML = `
+            <div style="font-size: 0.82rem; font-weight: 800; color: var(--warn);">공시·뉴스 악재 필터 차단 로그 (${escapeHtml(day.date)})</div>
+            ${excluded.map((ex) => `
+              <div class="risk-item">
+                <span class="status-pill caution">제외</span>
+                <strong>${escapeHtml(ex.name)}</strong>
+                <span class="tabular" style="color:var(--text-muted)">${escapeHtml(ex.code)}</span>
+                <span>${escapeHtml(ex.reason)}</span>
+              </div>
+            `).join("")}
+          `;
+        } else {
+          riskPanel.classList.add("hidden");
+        }
+      }
+
+      function renderHistoryView() {
+        const tbody = $("history-tbody");
+        const rows = [];
+        for (const day of state.data.history || []) {
+          for (const pick of filterPicks(day.picks)) {
+            const ev = pick.evaluation || { status: "PENDING" };
+            const naverUrl = `https://finance.naver.com/item/main.naver?code=${encodeURIComponent(pick.code)}`;
+            rows.push(`
+              <tr>
+                <td class="tabular"><strong>${escapeHtml(day.date)}</strong></td>
+                <td>
+                  <a href="${naverUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--text-primary); font-weight:700; text-decoration:none;">
+                    ${escapeHtml(pick.name)}
+                  </a>
+                  <span class="tabular" style="font-size:0.75rem; color:var(--text-muted); margin-left:4px;">${escapeHtml(pick.code)}</span>
+                </td>
+                <td><span class="tag-pill">${escapeHtml(pick.sector || "기타")}</span></td>
+                <td class="tabular"><strong>${escapeHtml(pick.score)}</strong> / ${escapeHtml(pick.max_score || 6)}</td>
+                <td class="tabular">${formatKRW(ev.entry_price || pick.price)}</td>
+                <td class="tabular ${pctClass(ev.open_return_pct)}">${formatPct(ev.open_return_pct)}</td>
+                <td class="tabular ${pctClass(ev.high_return_pct)}"><strong>${formatPct(ev.high_return_pct)}</strong></td>
+                <td class="tabular ${pctClass(ev.close_return_pct)}"><strong>${formatPct(ev.close_return_pct)}</strong></td>
+                <td>${renderEvalBadge(ev)}</td>
+              </tr>
+            `);
+          }
+        }
+        tbody.innerHTML = rows.length
+          ? rows.join("")
+          : `<tr><td colspan="9" style="text-align:center; padding:36px; color:var(--text-muted);">조건에 맞는 추천 이력이 없습니다.</td></tr>`;
+      }
+
+      function renderGuidelineModal() {
+        const g = state.data.guideline_v4 || {};
+        $("modal-primary-list").innerHTML = (g.primary_filters || [])
+          .map((item) => `<li>${escapeHtml(item)}</li>`)
+          .join("");
+        $("modal-scoring-list").innerHTML = (g.scoring_criteria || [])
+          .map((c, idx) => `<li><strong>${idx + 1}. ${escapeHtml(c.label)} (1점):</strong> ${escapeHtml(c.desc)}</li>`)
+          .join("");
+        $("modal-eval-rule").textContent = g.evaluation_rule || "";
+      }
+
+      function renderAll() {
+        if (!state.data) return;
+        renderHeaderAndKPIs();
+        renderDateStrip();
+        if (state.view === "board") {
+          $("board-view").classList.remove("hidden");
+          $("date-strip").classList.remove("hidden");
+          $("history-view").classList.add("hidden");
+          renderBoardView();
+        } else {
+          $("board-view").classList.add("hidden");
+          $("date-strip").classList.add("hidden");
+          $("history-view").classList.remove("hidden");
+          renderHistoryView();
+        }
+      }
+
+      function initTheme() {
+        const saved = localStorage.getItem("stock-board-theme");
+        const preferredDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        const theme = saved || (preferredDark ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+        $("theme-icon").textContent = theme === "dark" ? "☀" : "☾";
+
+        $("theme-toggle-btn").addEventListener("click", () => {
+          const cur = document.documentElement.getAttribute("data-theme");
+          const next = cur === "dark" ? "light" : "dark";
+          document.documentElement.setAttribute("data-theme", next);
+          localStorage.setItem("stock-board-theme", next);
+          $("theme-icon").textContent = next === "dark" ? "☀" : "☾";
+        });
+      }
+
+      function initInteractions() {
+        document.querySelectorAll(".seg-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            document.querySelectorAll(".seg-btn").forEach((b) => {
+              b.classList.remove("active");
+              b.setAttribute("aria-selected", "false");
+            });
+            btn.classList.add("active");
+            btn.setAttribute("aria-selected", "true");
+            state.view = btn.dataset.view;
+            renderAll();
+          });
+        });
+
+        document.querySelectorAll(".filter-pill[data-market]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            document.querySelectorAll(".filter-pill[data-market]").forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            state.market = btn.dataset.market;
+            renderAll();
+          });
+        });
+
+        $("perfect-score-btn").addEventListener("click", (e) => {
+          state.onlyPerfect = !state.onlyPerfect;
+          e.currentTarget.classList.toggle("active", state.onlyPerfect);
+          renderAll();
+        });
+
+        $("search-input").addEventListener("input", (e) => {
+          state.query = e.target.value;
+          renderAll();
+        });
+
+        const modal = $("guideline-modal");
+        $("open-guideline-btn").addEventListener("click", () => modal.classList.add("open"));
+        $("close-guideline-btn").addEventListener("click", () => modal.classList.remove("open"));
+        modal.addEventListener("click", (e) => {
+          if (e.target === modal) modal.classList.remove("open");
+        });
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") modal.classList.remove("open");
+        });
+      }
+
+      async function boot() {
+        initTheme();
+        initInteractions();
+
+        const embedded = loadEmbeddedData();
+        if (embedded) {
+          state.data = embedded;
+          state.selectedDate = (embedded.meta && embedded.meta.active_date) || (embedded.history[0] && embedded.history[0].date) || null;
+          renderGuidelineModal();
+          renderAll();
+        }
+
+        const live = await fetchLiveData();
+        if (live) {
+          state.data = live;
+          if (!state.selectedDate || !live.history.some((d) => d.date === state.selectedDate)) {
+            state.selectedDate = (live.meta && live.meta.active_date) || (live.history[0] && live.history[0].date) || null;
+          }
+          renderGuidelineModal();
+          renderAll();
+        }
+      }
+
+      boot();
+    })();
+  </script>
+</body>
+</html>
