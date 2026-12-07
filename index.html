@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="국내 주식 익일 상승 종목 보드 (기준 v4) — KRX 정규장 시세 기준 시총 5천억 이상 보통주 자동 스크리너 · 6점 채점 · 뉴스·공시 검증 · 결과 자동 판정" />
+  <meta name="description" content="국내 주식 익일 상승 종목 보드 (기준 v3) — 네이버 증권 시총 5천억 이상 보통주 자동 스크리너 · 6점 채점 · 뉴스·공시 검증 · 결과 자동 판정" />
   <title>익일 상승 종목 보드</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230071e3'/><polyline points='6,22 13,14 18,18 26,9' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/></svg>" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'" />
@@ -795,7 +795,7 @@
     <header class="top-pill glass">
       <div class="top-left">
         <h1 id="board-title">익일 상승 종목 보드</h1>
-        <span class="pill-tag" id="version-tag">기준 v4</span>
+        <span class="pill-tag" id="version-tag">기준 v3</span>
       </div>
       <div class="top-right">
         <span class="tabular" id="as-of-text">—</span>
@@ -897,15 +897,15 @@
 
     <footer class="board-footer">
       <div>후보 조건: 시가총액 5천억 원 이상 보통주(관리·거래정지·우선주·ETF·ETN·스팩·리츠 제외), 일봉 25거래일 이상, 거래대금 100억 원 이상, 당일 0% 초과 10% 미만, 5일 누적 25% 미만, 20일선 위. 점수는 정배열(5일선&gt;20일선), 고가 부근 마감(0.7↑), 거래량 증가(직전 20일 평균 1.2배↑), 외국인 순매수, 기관 순매수, 동반 순매수 각 1점(수급 미집계 시 3점 만점)입니다.</div>
-      <div>평일 KST 13:45 · 16:20 · 18:20 GitHub Actions 자동 갱신 · 모의투자용 스크리닝 결과이며 투자 권유가 아닙니다. 시세는 다음 금융(KRX 정규장 기준), 종목 목록·수급·지수·뉴스·공시는 네이버 증권입니다.</div>
+      <div>평일 KST 13:45 · 16:20 · 18:20 GitHub Actions 자동 갱신 · 모의투자용 스크리닝 결과이며 투자 권유가 아닙니다. 데이터 출처는 네이버 증권입니다.</div>
     </footer>
   </main>
 
-  <!-- Guideline v4 Modal -->
+  <!-- Guideline v3 Modal -->
   <div class="modal-backdrop" id="guideline-modal" role="dialog" aria-modal="true" aria-labelledby="guideline-title">
     <div class="modal-sheet glass">
       <div style="display:flex; justify-content:space-between; align-items:center;">
-        <h2 id="guideline-title" style="font-size:1.08rem; font-weight:800;">익일 상승 종목 선정 기준 v4</h2>
+        <h2 id="guideline-title" style="font-size:1.08rem; font-weight:800;">익일 상승 종목 선정 기준 v3</h2>
         <button class="link-btn" id="close-guideline-btn" type="button">닫기</button>
       </div>
       <div>
@@ -933,11 +933,11 @@
 {
   "meta": {
     "title": "익일 상승 종목 보드",
-    "version": "기준 v4",
-    "as_of_kst": "2026-12-07 23:40",
+    "version": "기준 v3",
+    "as_of_kst": "2026-12-07 23:13",
     "trade_date": "2026-12-07",
     "is_intraday": false,
-    "session_label": "자동/수동 갱신 (23:40 KST)",
+    "session_label": "자동/수동 갱신 (23:13 KST)",
     "schedule_kst": [
       "13:45",
       "16:20",
@@ -958,7 +958,7 @@
       }
     },
     "universe_count": 432,
-    "primary_passed_count": 69,
+    "primary_passed_count": 64,
     "risk_excluded_count": 1,
     "supply_collected": true,
     "market_filter_note": "시장 정상(KOSPI -0.34%, KOSDAQ -0.58%)",
@@ -971,20 +971,20 @@
     "flat_count": 0,
     "pending_count": 3,
     "win_rate": 50.0,
-    "avg_return_pct": 0.4,
+    "avg_return_pct": -0.51,
     "timeline": [
       {
         "name": "삼성생명",
         "code": "032830",
         "rec_date": "2026-12-01",
-        "return_pct": 2.0,
+        "return_pct": 0.18,
         "result": "상승"
       },
       {
         "name": "KB금융",
         "code": "105560",
         "rec_date": "2026-12-01",
-        "return_pct": -1.2,
+        "return_pct": -1.19,
         "result": "하락"
       },
       {
@@ -1017,30 +1017,30 @@
       "market": "KOSPI",
       "market_kr": "코스피",
       "rec_date": "2026-12-07",
-      "rec_close": 24500,
-      "change_pct": 4.93,
+      "rec_close": 24650,
+      "change_pct": 6.02,
       "score": 6,
       "max_score": 6,
-      "trading_value_eok": 532,
-      "volume_ratio": 1.93,
-      "close_pos": 91,
+      "trading_value_eok": 557,
+      "volume_ratio": 1.92,
+      "close_pos": 96,
       "foreign_net": 1278148,
       "inst_net": 206608,
       "score_breakdown": {
         "aligned": {
           "label": "정배열",
           "passed": true,
-          "detail": "5일선 23,450 > 20일선 22,185"
+          "detail": "5일선 23,420 > 20일선 22,125"
         },
         "high_close": {
           "label": "고가 부근 마감",
           "passed": true,
-          "detail": "종가 위치 0.91 (기준 0.70↑)"
+          "detail": "종가 위치 0.96 (기준 0.70↑)"
         },
         "volume_up": {
           "label": "거래량 증가",
           "passed": true,
-          "detail": "직전 20일 평균 대비 1.93배 (기준 1.2배↑)"
+          "detail": "직전 20일 평균 대비 1.92배 (기준 1.2배↑)"
         },
         "foreign_buy": {
           "label": "외국인 순매수",
@@ -1102,7 +1102,7 @@
         ]
       },
       "confidence": "중",
-      "reason": "6/6점 · 외국인(+127.8만주)·기관(+20.7만주) 동반 순매수 · 거래대금 532억 · 거래량 1.93배 · 종가위치 91% · 주의(부정 표현(하락)): 내년 컨테이너 운임 30% 하락 전망…HMM, 벌크 키운다 · 관련 키워드: 투자 확대, 터미널 · 관련: HMM, 美 터미널 투자 확대…하역 능력 50% 키운다",
+      "reason": "6/6점 · 외국인(+127.8만주)·기관(+20.7만주) 동반 순매수 · 거래대금 557억 · 거래량 1.92배 · 종가위치 96% · 주의(부정 표현(하락)): 내년 컨테이너 운임 30% 하락 전망…HMM, 벌크 키운다 · 관련 키워드: 투자 확대, 터미널 · 관련: HMM, 美 터미널 투자 확대…하역 능력 50% 키운다",
       "next_date": null,
       "next_close": null,
       "return_pct": null,
@@ -1115,30 +1115,30 @@
       "market": "KOSPI",
       "market_kr": "코스피",
       "rec_date": "2026-12-07",
-      "rec_close": 24200,
-      "change_pct": 6.14,
+      "rec_close": 24550,
+      "change_pct": 6.74,
       "score": 6,
       "max_score": 6,
-      "trading_value_eok": 152,
-      "volume_ratio": 2.42,
-      "close_pos": 71,
+      "trading_value_eok": 162,
+      "volume_ratio": 2.43,
+      "close_pos": 96,
       "foreign_net": 35860,
       "inst_net": 149584,
       "score_breakdown": {
         "aligned": {
           "label": "정배열",
           "passed": true,
-          "detail": "5일선 23,010 > 20일선 21,725"
+          "detail": "5일선 23,070 > 20일선 21,657"
         },
         "high_close": {
           "label": "고가 부근 마감",
           "passed": true,
-          "detail": "종가 위치 0.71 (기준 0.70↑)"
+          "detail": "종가 위치 0.96 (기준 0.70↑)"
         },
         "volume_up": {
           "label": "거래량 증가",
           "passed": true,
-          "detail": "직전 20일 평균 대비 2.42배 (기준 1.2배↑)"
+          "detail": "직전 20일 평균 대비 2.43배 (기준 1.2배↑)"
         },
         "foreign_buy": {
           "label": "외국인 순매수",
@@ -1185,7 +1185,7 @@
         ]
       },
       "confidence": "중",
-      "reason": "6/6점 · 외국인(+3.6만주)·기관(+15.0만주) 동반 순매수 · 거래대금 152억 · 거래량 2.42배 · 종가위치 71% · 주의(가격제한폭 확대요건): (주)포스코디엑스 주식선물ㆍ주식옵션 2단계 가격제한폭 확대요건 도달(상승)",
+      "reason": "6/6점 · 외국인(+3.6만주)·기관(+15.0만주) 동반 순매수 · 거래대금 162억 · 거래량 2.43배 · 종가위치 96% · 주의(가격제한폭 확대요건): (주)포스코디엑스 주식선물ㆍ주식옵션 2단계 가격제한폭 확대요건 도달(상승)",
       "next_date": null,
       "next_close": null,
       "return_pct": null,
@@ -1198,30 +1198,30 @@
       "market": "KOSPI",
       "market_kr": "코스피",
       "rec_date": "2026-12-07",
-      "rec_close": 252000,
-      "change_pct": 3.92,
+      "rec_close": 252500,
+      "change_pct": 3.7,
       "score": 5,
       "max_score": 6,
-      "trading_value_eok": 466,
-      "volume_ratio": 1.12,
-      "close_pos": 72,
+      "trading_value_eok": 469,
+      "volume_ratio": 1.1,
+      "close_pos": 76,
       "foreign_net": 24363,
       "inst_net": 13148,
       "score_breakdown": {
         "aligned": {
           "label": "정배열",
           "passed": true,
-          "detail": "5일선 245,900 > 20일선 234,800"
+          "detail": "5일선 246,900 > 20일선 234,625"
         },
         "high_close": {
           "label": "고가 부근 마감",
           "passed": true,
-          "detail": "종가 위치 0.72 (기준 0.70↑)"
+          "detail": "종가 위치 0.76 (기준 0.70↑)"
         },
         "volume_up": {
           "label": "거래량 증가",
           "passed": false,
-          "detail": "직전 20일 평균 대비 1.12배 (기준 1.2배↑)"
+          "detail": "직전 20일 평균 대비 1.10배 (기준 1.2배↑)"
         },
         "foreign_buy": {
           "label": "외국인 순매수",
@@ -1272,7 +1272,7 @@
         ]
       },
       "confidence": "중",
-      "reason": "5/6점 · 외국인(+2.4만주)·기관(+1.3만주) 동반 순매수 · 거래대금 466억 · 거래량 1.12배 · 종가위치 72% · 미달 항목: 거래량 증가(직전 20일 평균 대비 1.12배 (기준 1.2배↑)) · 관련 키워드: 수주, 공급계약 · 관련: HD현대, 릴레이 가스운반선 수주",
+      "reason": "5/6점 · 외국인(+2.4만주)·기관(+1.3만주) 동반 순매수 · 거래대금 469억 · 거래량 1.10배 · 종가위치 76% · 미달 항목: 거래량 증가(직전 20일 평균 대비 1.10배 (기준 1.2배↑)) · 관련 키워드: 수주, 공급계약 · 관련: HD현대, 릴레이 가스운반선 수주",
       "next_date": null,
       "next_close": null,
       "return_pct": null,
@@ -1292,8 +1292,8 @@
       "price": 15240,
       "change_pct": 8.01,
       "ret_5d": 5.5,
-      "trading_value_eok": 960,
-      "volume_ratio": 1.47,
+      "trading_value_eok": 965,
+      "volume_ratio": 1.37,
       "close_pos": 90,
       "foreign_net": 1168767,
       "inst_net": 43353,
@@ -1301,7 +1301,7 @@
         "aligned": {
           "label": "정배열",
           "passed": true,
-          "detail": "5일선 14,372 > 20일선 13,726"
+          "detail": "5일선 14,372 > 20일선 13,716"
         },
         "high_close": {
           "label": "고가 부근 마감",
@@ -1311,7 +1311,7 @@
         "volume_up": {
           "label": "거래량 증가",
           "passed": true,
-          "detail": "직전 20일 평균 대비 1.47배 (기준 1.2배↑)"
+          "detail": "직전 20일 평균 대비 1.37배 (기준 1.2배↑)"
         },
         "foreign_buy": {
           "label": "외국인 순매수",
@@ -1338,29 +1338,29 @@
       "market_cap_eok": 232508,
       "score": 6,
       "max_score": 6,
-      "price": 24500,
-      "change_pct": 4.93,
-      "ret_5d": 7.5,
-      "trading_value_eok": 532,
-      "volume_ratio": 1.93,
-      "close_pos": 91,
+      "price": 24650,
+      "change_pct": 6.02,
+      "ret_5d": 8.4,
+      "trading_value_eok": 557,
+      "volume_ratio": 1.92,
+      "close_pos": 96,
       "foreign_net": 1278148,
       "inst_net": 206608,
       "score_breakdown": {
         "aligned": {
           "label": "정배열",
           "passed": true,
-          "detail": "5일선 23,450 > 20일선 22,185"
+          "detail": "5일선 23,420 > 20일선 22,125"
         },
         "high_close": {
           "label": "고가 부근 마감",
           "passed": true,
-          "detail": "종가 위치 0.91 (기준 0.70↑)"
+          "detail": "종가 위치 0.96 (기준 0.70↑)"
         },
         "volume_up": {
           "label": "거래량 증가",
           "passed": true,
-          "detail": "직전 20일 평균 대비 1.93배 (기준 1.2배↑)"
+          "detail": "직전 20일 평균 대비 1.92배 (기준 1.2배↑)"
         },
         "foreign_buy": {
           "label": "외국인 순매수",
@@ -1387,29 +1387,29 @@
       "market_cap_eok": 37325,
       "score": 6,
       "max_score": 6,
-      "price": 24200,
-      "change_pct": 6.14,
-      "ret_5d": 8.0,
-      "trading_value_eok": 152,
-      "volume_ratio": 2.42,
-      "close_pos": 71,
+      "price": 24550,
+      "change_pct": 6.74,
+      "ret_5d": 9.8,
+      "trading_value_eok": 162,
+      "volume_ratio": 2.43,
+      "close_pos": 96,
       "foreign_net": 35860,
       "inst_net": 149584,
       "score_breakdown": {
         "aligned": {
           "label": "정배열",
           "passed": true,
-          "detail": "5일선 23,010 > 20일선 21,725"
+          "detail": "5일선 23,070 > 20일선 21,657"
         },
         "high_close": {
           "label": "고가 부근 마감",
           "passed": true,
-          "detail": "종가 위치 0.71 (기준 0.70↑)"
+          "detail": "종가 위치 0.96 (기준 0.70↑)"
         },
         "volume_up": {
           "label": "거래량 증가",
           "passed": true,
-          "detail": "직전 20일 평균 대비 2.42배 (기준 1.2배↑)"
+          "detail": "직전 20일 평균 대비 2.43배 (기준 1.2배↑)"
         },
         "foreign_buy": {
           "label": "외국인 순매수",
@@ -1436,29 +1436,29 @@
       "market_cap_eok": 178702,
       "score": 5,
       "max_score": 6,
-      "price": 252000,
-      "change_pct": 3.92,
-      "ret_5d": 5.7,
-      "trading_value_eok": 466,
-      "volume_ratio": 1.12,
-      "close_pos": 72,
+      "price": 252500,
+      "change_pct": 3.7,
+      "ret_5d": 5.9,
+      "trading_value_eok": 469,
+      "volume_ratio": 1.1,
+      "close_pos": 76,
       "foreign_net": 24363,
       "inst_net": 13148,
       "score_breakdown": {
         "aligned": {
           "label": "정배열",
           "passed": true,
-          "detail": "5일선 245,900 > 20일선 234,800"
+          "detail": "5일선 246,900 > 20일선 234,625"
         },
         "high_close": {
           "label": "고가 부근 마감",
           "passed": true,
-          "detail": "종가 위치 0.72 (기준 0.70↑)"
+          "detail": "종가 위치 0.76 (기준 0.70↑)"
         },
         "volume_up": {
           "label": "거래량 증가",
           "passed": false,
-          "detail": "직전 20일 평균 대비 1.12배 (기준 1.2배↑)"
+          "detail": "직전 20일 평균 대비 1.10배 (기준 1.2배↑)"
         },
         "foreign_buy": {
           "label": "외국인 순매수",
@@ -1485,29 +1485,29 @@
       "market_cap_eok": 66890,
       "score": 5,
       "max_score": 6,
-      "price": 15750,
-      "change_pct": 6.85,
-      "ret_5d": 9.5,
-      "trading_value_eok": 218,
-      "volume_ratio": 1.28,
-      "close_pos": 95,
+      "price": 15760,
+      "change_pct": 6.99,
+      "ret_5d": 8.8,
+      "trading_value_eok": 221,
+      "volume_ratio": 1.27,
+      "close_pos": 96,
       "foreign_net": 201551,
       "inst_net": 295533,
       "score_breakdown": {
         "aligned": {
           "label": "정배열",
           "passed": false,
-          "detail": "5일선 14,768 ≤ 20일선 15,074"
+          "detail": "5일선 14,774 ≤ 20일선 15,114"
         },
         "high_close": {
           "label": "고가 부근 마감",
           "passed": true,
-          "detail": "종가 위치 0.95 (기준 0.70↑)"
+          "detail": "종가 위치 0.96 (기준 0.70↑)"
         },
         "volume_up": {
           "label": "거래량 증가",
           "passed": true,
-          "detail": "직전 20일 평균 대비 1.28배 (기준 1.2배↑)"
+          "detail": "직전 20일 평균 대비 1.27배 (기준 1.2배↑)"
         },
         "foreign_buy": {
           "label": "외국인 순매수",
@@ -1527,6 +1527,55 @@
       }
     },
     {
+      "code": "047050",
+      "name": "포스코인터내셔널",
+      "market": "KOSPI",
+      "market_kr": "코스피",
+      "market_cap_eok": 94295,
+      "score": 5,
+      "max_score": 6,
+      "price": 53600,
+      "change_pct": 4.69,
+      "ret_5d": 11.4,
+      "trading_value_eok": 191,
+      "volume_ratio": 1.08,
+      "close_pos": 73,
+      "foreign_net": 152892,
+      "inst_net": 28514,
+      "score_breakdown": {
+        "aligned": {
+          "label": "정배열",
+          "passed": true,
+          "detail": "5일선 50,620 > 20일선 48,785"
+        },
+        "high_close": {
+          "label": "고가 부근 마감",
+          "passed": true,
+          "detail": "종가 위치 0.73 (기준 0.70↑)"
+        },
+        "volume_up": {
+          "label": "거래량 증가",
+          "passed": false,
+          "detail": "직전 20일 평균 대비 1.08배 (기준 1.2배↑)"
+        },
+        "foreign_buy": {
+          "label": "외국인 순매수",
+          "passed": true,
+          "detail": "+15.3만주"
+        },
+        "inst_buy": {
+          "label": "기관 순매수",
+          "passed": true,
+          "detail": "+2.9만주"
+        },
+        "twin_buy": {
+          "label": "동반 순매수",
+          "passed": true,
+          "detail": "동반 순매수"
+        }
+      }
+    },
+    {
       "code": "004020",
       "name": "현대제철",
       "market": "KOSPI",
@@ -1534,29 +1583,29 @@
       "market_cap_eok": 37765,
       "score": 5,
       "max_score": 6,
-      "price": 28150,
-      "change_pct": 4.84,
-      "ret_5d": 2.6,
-      "trading_value_eok": 122,
-      "volume_ratio": 1.44,
-      "close_pos": 78,
+      "price": 28300,
+      "change_pct": 5.2,
+      "ret_5d": 3.1,
+      "trading_value_eok": 124,
+      "volume_ratio": 1.42,
+      "close_pos": 89,
       "foreign_net": 66717,
       "inst_net": 83997,
       "score_breakdown": {
         "aligned": {
           "label": "정배열",
           "passed": false,
-          "detail": "5일선 27,350 ≤ 20일선 27,755"
+          "detail": "5일선 27,390 ≤ 20일선 27,740"
         },
         "high_close": {
           "label": "고가 부근 마감",
           "passed": true,
-          "detail": "종가 위치 0.78 (기준 0.70↑)"
+          "detail": "종가 위치 0.89 (기준 0.70↑)"
         },
         "volume_up": {
           "label": "거래량 증가",
           "passed": true,
-          "detail": "직전 20일 평균 대비 1.44배 (기준 1.2배↑)"
+          "detail": "직전 20일 평균 대비 1.42배 (기준 1.2배↑)"
         },
         "foreign_buy": {
           "label": "외국인 순매수",
@@ -1576,55 +1625,6 @@
       }
     },
     {
-      "code": "139480",
-      "name": "이마트",
-      "market": "KOSPI",
-      "market_kr": "코스피",
-      "market_cap_eok": 18535,
-      "score": 5,
-      "max_score": 6,
-      "price": 68400,
-      "change_pct": 4.75,
-      "ret_5d": 5.2,
-      "trading_value_eok": 111,
-      "volume_ratio": 1.07,
-      "close_pos": 78,
-      "foreign_net": 44574,
-      "inst_net": 35706,
-      "score_breakdown": {
-        "aligned": {
-          "label": "정배열",
-          "passed": true,
-          "detail": "5일선 65,700 > 20일선 64,640"
-        },
-        "high_close": {
-          "label": "고가 부근 마감",
-          "passed": true,
-          "detail": "종가 위치 0.78 (기준 0.70↑)"
-        },
-        "volume_up": {
-          "label": "거래량 증가",
-          "passed": false,
-          "detail": "직전 20일 평균 대비 1.07배 (기준 1.2배↑)"
-        },
-        "foreign_buy": {
-          "label": "외국인 순매수",
-          "passed": true,
-          "detail": "+4.5만주"
-        },
-        "inst_buy": {
-          "label": "기관 순매수",
-          "passed": true,
-          "detail": "+3.6만주"
-        },
-        "twin_buy": {
-          "label": "동반 순매수",
-          "passed": true,
-          "detail": "동반 순매수"
-        }
-      }
-    },
-    {
       "code": "028670",
       "name": "팬오션",
       "market": "KOSPI",
@@ -1632,29 +1632,29 @@
       "market_cap_eok": 29829,
       "score": 5,
       "max_score": 6,
-      "price": 5550,
-      "change_pct": 5.51,
-      "ret_5d": 9.7,
-      "trading_value_eok": 108,
-      "volume_ratio": 0.95,
-      "close_pos": 90,
+      "price": 5580,
+      "change_pct": 5.68,
+      "ret_5d": 10.1,
+      "trading_value_eok": 113,
+      "volume_ratio": 0.96,
+      "close_pos": 94,
       "foreign_net": 190933,
       "inst_net": 235313,
       "score_breakdown": {
         "aligned": {
           "label": "정배열",
           "passed": true,
-          "detail": "5일선 5,338 > 20일선 5,052"
+          "detail": "5일선 5,338 > 20일선 5,044"
         },
         "high_close": {
           "label": "고가 부근 마감",
           "passed": true,
-          "detail": "종가 위치 0.90 (기준 0.70↑)"
+          "detail": "종가 위치 0.94 (기준 0.70↑)"
         },
         "volume_up": {
           "label": "거래량 증가",
           "passed": false,
-          "detail": "직전 20일 평균 대비 0.95배 (기준 1.2배↑)"
+          "detail": "직전 20일 평균 대비 0.96배 (기준 1.2배↑)"
         },
         "foreign_buy": {
           "label": "외국인 순매수",
@@ -1674,41 +1674,41 @@
       }
     },
     {
-      "code": "000270",
-      "name": "기아",
+      "code": "139480",
+      "name": "이마트",
       "market": "KOSPI",
       "market_kr": "코스피",
-      "market_cap_eok": 391194,
-      "score": 4,
+      "market_cap_eok": 18535,
+      "score": 5,
       "max_score": 6,
-      "price": 100000,
-      "change_pct": 2.15,
-      "ret_5d": 1.0,
-      "trading_value_eok": 724,
-      "volume_ratio": 0.73,
-      "close_pos": 59,
-      "foreign_net": 62940,
-      "inst_net": 35798,
+      "price": 68600,
+      "change_pct": 5.05,
+      "ret_5d": 5.7,
+      "trading_value_eok": 113,
+      "volume_ratio": 1.04,
+      "close_pos": 83,
+      "foreign_net": 44574,
+      "inst_net": 35706,
       "score_breakdown": {
         "aligned": {
           "label": "정배열",
           "passed": true,
-          "detail": "5일선 98,760 > 20일선 94,855"
+          "detail": "5일선 65,700 > 20일선 64,700"
         },
         "high_close": {
           "label": "고가 부근 마감",
-          "passed": false,
-          "detail": "종가 위치 0.59 (기준 0.70↑)"
+          "passed": true,
+          "detail": "종가 위치 0.83 (기준 0.70↑)"
         },
         "volume_up": {
           "label": "거래량 증가",
           "passed": false,
-          "detail": "직전 20일 평균 대비 0.73배 (기준 1.2배↑)"
+          "detail": "직전 20일 평균 대비 1.04배 (기준 1.2배↑)"
         },
         "foreign_buy": {
           "label": "외국인 순매수",
           "passed": true,
-          "detail": "+6.3만주"
+          "detail": "+4.5만주"
         },
         "inst_buy": {
           "label": "기관 순매수",
@@ -1723,51 +1723,51 @@
       }
     },
     {
-      "code": "001040",
-      "name": "CJ",
+      "code": "003490",
+      "name": "대한항공",
       "market": "KOSPI",
       "market_kr": "코스피",
-      "market_cap_eok": 41344,
+      "market_cap_eok": 118567,
       "score": 4,
       "max_score": 6,
-      "price": 139900,
-      "change_pct": 9.38,
-      "ret_5d": 5.3,
-      "trading_value_eok": 367,
-      "volume_ratio": 2.8,
-      "close_pos": 78,
-      "foreign_net": -13884,
-      "inst_net": 52357,
+      "price": 32200,
+      "change_pct": 4.04,
+      "ret_5d": 3.5,
+      "trading_value_eok": 801,
+      "volume_ratio": 1.0,
+      "close_pos": 86,
+      "foreign_net": 636711,
+      "inst_net": 280692,
       "score_breakdown": {
         "aligned": {
           "label": "정배열",
-          "passed": true,
-          "detail": "5일선 132,360 > 20일선 120,350"
+          "passed": false,
+          "detail": "5일선 31,240 ≤ 20일선 31,292"
         },
         "high_close": {
           "label": "고가 부근 마감",
           "passed": true,
-          "detail": "종가 위치 0.78 (기준 0.70↑)"
+          "detail": "종가 위치 0.86 (기준 0.70↑)"
         },
         "volume_up": {
           "label": "거래량 증가",
-          "passed": true,
-          "detail": "직전 20일 평균 대비 2.80배 (기준 1.2배↑)"
+          "passed": false,
+          "detail": "직전 20일 평균 대비 1.00배 (기준 1.2배↑)"
         },
         "foreign_buy": {
           "label": "외국인 순매수",
-          "passed": false,
-          "detail": "-1.4만주"
+          "passed": true,
+          "detail": "+63.7만주"
         },
         "inst_buy": {
           "label": "기관 순매수",
           "passed": true,
-          "detail": "+5.2만주"
+          "detail": "+28.1만주"
         },
         "twin_buy": {
           "label": "동반 순매수",
-          "passed": false,
-          "detail": "단독/혼조"
+          "passed": true,
+          "detail": "동반 순매수"
         }
       }
     }
@@ -1792,30 +1792,30 @@
       "market": "KOSPI",
       "market_kr": "코스피",
       "rec_date": "2026-12-07",
-      "rec_close": 24500,
-      "change_pct": 4.93,
+      "rec_close": 24650,
+      "change_pct": 6.02,
       "score": 6,
       "max_score": 6,
-      "trading_value_eok": 532,
-      "volume_ratio": 1.93,
-      "close_pos": 91,
+      "trading_value_eok": 557,
+      "volume_ratio": 1.92,
+      "close_pos": 96,
       "foreign_net": 1278148,
       "inst_net": 206608,
       "score_breakdown": {
         "aligned": {
           "label": "정배열",
           "passed": true,
-          "detail": "5일선 23,450 > 20일선 22,185"
+          "detail": "5일선 23,420 > 20일선 22,125"
         },
         "high_close": {
           "label": "고가 부근 마감",
           "passed": true,
-          "detail": "종가 위치 0.91 (기준 0.70↑)"
+          "detail": "종가 위치 0.96 (기준 0.70↑)"
         },
         "volume_up": {
           "label": "거래량 증가",
           "passed": true,
-          "detail": "직전 20일 평균 대비 1.93배 (기준 1.2배↑)"
+          "detail": "직전 20일 평균 대비 1.92배 (기준 1.2배↑)"
         },
         "foreign_buy": {
           "label": "외국인 순매수",
@@ -1877,7 +1877,7 @@
         ]
       },
       "confidence": "중",
-      "reason": "6/6점 · 외국인(+127.8만주)·기관(+20.7만주) 동반 순매수 · 거래대금 532억 · 거래량 1.93배 · 종가위치 91% · 주의(부정 표현(하락)): 내년 컨테이너 운임 30% 하락 전망…HMM, 벌크 키운다 · 관련 키워드: 투자 확대, 터미널 · 관련: HMM, 美 터미널 투자 확대…하역 능력 50% 키운다",
+      "reason": "6/6점 · 외국인(+127.8만주)·기관(+20.7만주) 동반 순매수 · 거래대금 557억 · 거래량 1.92배 · 종가위치 96% · 주의(부정 표현(하락)): 내년 컨테이너 운임 30% 하락 전망…HMM, 벌크 키운다 · 관련 키워드: 투자 확대, 터미널 · 관련: HMM, 美 터미널 투자 확대…하역 능력 50% 키운다",
       "next_date": null,
       "next_close": null,
       "return_pct": null,
@@ -1890,30 +1890,30 @@
       "market": "KOSPI",
       "market_kr": "코스피",
       "rec_date": "2026-12-07",
-      "rec_close": 24200,
-      "change_pct": 6.14,
+      "rec_close": 24550,
+      "change_pct": 6.74,
       "score": 6,
       "max_score": 6,
-      "trading_value_eok": 152,
-      "volume_ratio": 2.42,
-      "close_pos": 71,
+      "trading_value_eok": 162,
+      "volume_ratio": 2.43,
+      "close_pos": 96,
       "foreign_net": 35860,
       "inst_net": 149584,
       "score_breakdown": {
         "aligned": {
           "label": "정배열",
           "passed": true,
-          "detail": "5일선 23,010 > 20일선 21,725"
+          "detail": "5일선 23,070 > 20일선 21,657"
         },
         "high_close": {
           "label": "고가 부근 마감",
           "passed": true,
-          "detail": "종가 위치 0.71 (기준 0.70↑)"
+          "detail": "종가 위치 0.96 (기준 0.70↑)"
         },
         "volume_up": {
           "label": "거래량 증가",
           "passed": true,
-          "detail": "직전 20일 평균 대비 2.42배 (기준 1.2배↑)"
+          "detail": "직전 20일 평균 대비 2.43배 (기준 1.2배↑)"
         },
         "foreign_buy": {
           "label": "외국인 순매수",
@@ -1960,7 +1960,7 @@
         ]
       },
       "confidence": "중",
-      "reason": "6/6점 · 외국인(+3.6만주)·기관(+15.0만주) 동반 순매수 · 거래대금 152억 · 거래량 2.42배 · 종가위치 71% · 주의(가격제한폭 확대요건): (주)포스코디엑스 주식선물ㆍ주식옵션 2단계 가격제한폭 확대요건 도달(상승)",
+      "reason": "6/6점 · 외국인(+3.6만주)·기관(+15.0만주) 동반 순매수 · 거래대금 162억 · 거래량 2.43배 · 종가위치 96% · 주의(가격제한폭 확대요건): (주)포스코디엑스 주식선물ㆍ주식옵션 2단계 가격제한폭 확대요건 도달(상승)",
       "next_date": null,
       "next_close": null,
       "return_pct": null,
@@ -1973,30 +1973,30 @@
       "market": "KOSPI",
       "market_kr": "코스피",
       "rec_date": "2026-12-07",
-      "rec_close": 252000,
-      "change_pct": 3.92,
+      "rec_close": 252500,
+      "change_pct": 3.7,
       "score": 5,
       "max_score": 6,
-      "trading_value_eok": 466,
-      "volume_ratio": 1.12,
-      "close_pos": 72,
+      "trading_value_eok": 469,
+      "volume_ratio": 1.1,
+      "close_pos": 76,
       "foreign_net": 24363,
       "inst_net": 13148,
       "score_breakdown": {
         "aligned": {
           "label": "정배열",
           "passed": true,
-          "detail": "5일선 245,900 > 20일선 234,800"
+          "detail": "5일선 246,900 > 20일선 234,625"
         },
         "high_close": {
           "label": "고가 부근 마감",
           "passed": true,
-          "detail": "종가 위치 0.72 (기준 0.70↑)"
+          "detail": "종가 위치 0.76 (기준 0.70↑)"
         },
         "volume_up": {
           "label": "거래량 증가",
           "passed": false,
-          "detail": "직전 20일 평균 대비 1.12배 (기준 1.2배↑)"
+          "detail": "직전 20일 평균 대비 1.10배 (기준 1.2배↑)"
         },
         "foreign_buy": {
           "label": "외국인 순매수",
@@ -2047,7 +2047,7 @@
         ]
       },
       "confidence": "중",
-      "reason": "5/6점 · 외국인(+2.4만주)·기관(+1.3만주) 동반 순매수 · 거래대금 466억 · 거래량 1.12배 · 종가위치 72% · 미달 항목: 거래량 증가(직전 20일 평균 대비 1.12배 (기준 1.2배↑)) · 관련 키워드: 수주, 공급계약 · 관련: HD현대, 릴레이 가스운반선 수주",
+      "reason": "5/6점 · 외국인(+2.4만주)·기관(+1.3만주) 동반 순매수 · 거래대금 469억 · 거래량 1.10배 · 종가위치 76% · 미달 항목: 거래량 증가(직전 20일 평균 대비 1.10배 (기준 1.2배↑)) · 관련 키워드: 수주, 공급계약 · 관련: HD현대, 릴레이 가스운반선 수주",
       "next_date": null,
       "next_close": null,
       "return_pct": null,
@@ -2061,21 +2061,21 @@
       "market_kr": "코스피",
       "sector": "생명보험",
       "rec_date": "2026-12-01",
-      "rec_close": 274500,
-      "change_pct": 4.97,
+      "rec_close": 276500,
+      "change_pct": 5.74,
       "score": 4,
       "max_score": 6,
-      "trading_value_eok": 905,
-      "volume_ratio": 1.26,
-      "close_pos": 76,
+      "trading_value_eok": 920,
+      "volume_ratio": 1.23,
+      "close_pos": 90,
       "foreign_net": -24140,
       "inst_net": 47479,
       "confidence": "하",
       "reason": "기관 순매수, 증안펀드 기대. 장중 잠정 추천(검색 기반)",
       "next_date": "2026-12-02",
-      "next_close": 280000,
-      "return_pct": 2.0,
-      "high_return_pct": 4.37,
+      "next_close": 277000,
+      "return_pct": 0.18,
+      "high_return_pct": 3.62,
       "result": "상승"
     },
     {
@@ -2085,25 +2085,25 @@
       "market_kr": "코스피",
       "sector": "은행·금융지주",
       "rec_date": "2026-12-01",
-      "rec_close": 150100,
-      "change_pct": 3.23,
+      "rec_close": 151000,
+      "change_pct": 3.85,
       "score": 4,
       "max_score": 6,
-      "trading_value_eok": 1387,
-      "volume_ratio": 1.0,
-      "close_pos": 40,
+      "trading_value_eok": 1409,
+      "volume_ratio": 0.96,
+      "close_pos": 58,
       "foreign_net": 180139,
       "inst_net": -117120,
       "confidence": "중",
       "reason": "금융주 재평가와 연말 배당 기대. 장중 잠정 추천(검색 기반)",
       "next_date": "2026-12-02",
-      "next_close": 148300,
-      "return_pct": -1.2,
-      "high_return_pct": 0.67,
+      "next_close": 149200,
+      "return_pct": -1.19,
+      "high_return_pct": 0.07,
       "result": "하락"
     }
   ],
-  "guideline_v4": {
+  "guideline_v3": {
     "primary_filters": [
       "1단계: 코스피·코스닥 시가총액 5,000억 원 이상 보통주 (우선주·ETF·ETN·스팩/○호·리츠·인프라·거래정지·관리종목 제외)",
       "2단계 거래대금: 당일 종가 × 당일 거래량 ≥ 100억 원 (일봉 25거래일 미만·거래량 0 제외)",
@@ -2209,10 +2209,10 @@
       }
 
       function render(data) {
-        const { meta, stats, today_recommendations = [], screener_candidates = [], excluded_by_risk = [], records = [], guideline_v4 = {} } = data;
+        const { meta, stats, today_recommendations = [], screener_candidates = [], excluded_by_risk = [], records = [], guideline_v3 = {} } = data;
 
         $("board-title").textContent = meta.title || "익일 상승 종목 보드";
-        $("version-tag").textContent = meta.version || "기준 v4";
+        $("version-tag").textContent = meta.version || "기준 v3";
         $("as-of-text").textContent = `${meta.as_of_kst || meta.trade_date} 기준`;
 
         const bm = meta.benchmarks || {};
@@ -2399,12 +2399,12 @@
           : `<tr><td colspan="8" style="text-align:center; padding:32px;" class="muted">추천 기록이 없습니다.</td></tr>`;
 
         // Modal Guideline
-        $("modal-primary-list").innerHTML = (guideline_v4.primary_filters || [])
+        $("modal-primary-list").innerHTML = (guideline_v3.primary_filters || [])
           .map((item) => `<li>${esc(item)}</li>`).join("");
-        $("modal-scoring-list").innerHTML = (guideline_v4.scoring_criteria || [])
+        $("modal-scoring-list").innerHTML = (guideline_v3.scoring_criteria || [])
           .map((c, idx) => `<li><strong>${idx + 1}. ${esc(c.label)} (1점):</strong> ${esc(c.desc)}</li>`).join("");
-        if (guideline_v4.evaluation_rule) {
-          $("modal-eval-rule").textContent = guideline_v4.evaluation_rule;
+        if (guideline_v3.evaluation_rule) {
+          $("modal-eval-rule").textContent = guideline_v3.evaluation_rule;
         }
       }
 
