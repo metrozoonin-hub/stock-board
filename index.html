@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="국내 주식 익일 상승 종목 보드 (기준 v2) — 네이버 증권 시총 5천억 이상 보통주 자동 스크리너 · 6점 채점 · 뉴스·공시 검증 · 결과 자동 판정" />
+  <meta name="description" content="국내 주식 익일 상승 종목 보드 (기준 v3) — 네이버 증권 시총 5천억 이상 보통주 자동 스크리너 · 6점 채점 · 뉴스·공시 검증 · 결과 자동 판정" />
   <title>익일 상승 종목 보드</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230071e3'/><polyline points='6,22 13,14 18,18 26,9' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/></svg>" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'" />
@@ -795,7 +795,7 @@
     <header class="top-pill glass">
       <div class="top-left">
         <h1 id="board-title">익일 상승 종목 보드</h1>
-        <span class="pill-tag" id="version-tag">기준 v2</span>
+        <span class="pill-tag" id="version-tag">기준 v3</span>
       </div>
       <div class="top-right">
         <span class="tabular" id="as-of-text">—</span>
@@ -901,11 +901,11 @@
     </footer>
   </main>
 
-  <!-- Guideline v2 Modal -->
+  <!-- Guideline v3 Modal -->
   <div class="modal-backdrop" id="guideline-modal" role="dialog" aria-modal="true" aria-labelledby="guideline-title">
     <div class="modal-sheet glass">
       <div style="display:flex; justify-content:space-between; align-items:center;">
-        <h2 id="guideline-title" style="font-size:1.08rem; font-weight:800;">익일 상승 종목 선정 기준 v2</h2>
+        <h2 id="guideline-title" style="font-size:1.08rem; font-weight:800;">익일 상승 종목 선정 기준 v3</h2>
         <button class="link-btn" id="close-guideline-btn" type="button">닫기</button>
       </div>
       <div>
@@ -933,11 +933,11 @@
 {
   "meta": {
     "title": "익일 상승 종목 보드",
-    "version": "기준 v2",
-    "as_of_kst": "2026-12-07 23:02",
+    "version": "기준 v3",
+    "as_of_kst": "2026-12-07 23:08",
     "trade_date": "2026-12-07",
     "is_intraday": false,
-    "session_label": "자동/수동 갱신 (23:02 KST)",
+    "session_label": "자동/수동 갱신 (23:08 KST)",
     "schedule_kst": [
       "13:45",
       "16:20",
@@ -1271,7 +1271,7 @@
         ]
       },
       "confidence": "중",
-      "reason": "5/6점 · 외국인(+2.4만주)·기관(+1.3만주) 동반 순매수 · 거래대금 469억 · 거래량 1.10배 · 종가위치 76% · 관련 키워드: 수주, 공급계약 · 관련: HD현대, 릴레이 가스운반선 수주",
+      "reason": "5/6점 · 외국인(+2.4만주)·기관(+1.3만주) 동반 순매수 · 거래대금 469억 · 거래량 1.10배 · 종가위치 76% · 미달 항목: 거래량 증가(직전 20일 평균 대비 1.10배 (기준 1.2배↑)) · 관련 키워드: 수주, 공급계약 · 관련: HD현대, 릴레이 가스운반선 수주",
       "next_date": null,
       "next_close": null,
       "return_pct": null,
@@ -2046,7 +2046,7 @@
         ]
       },
       "confidence": "중",
-      "reason": "5/6점 · 외국인(+2.4만주)·기관(+1.3만주) 동반 순매수 · 거래대금 469억 · 거래량 1.10배 · 종가위치 76% · 관련 키워드: 수주, 공급계약 · 관련: HD현대, 릴레이 가스운반선 수주",
+      "reason": "5/6점 · 외국인(+2.4만주)·기관(+1.3만주) 동반 순매수 · 거래대금 469억 · 거래량 1.10배 · 종가위치 76% · 미달 항목: 거래량 증가(직전 20일 평균 대비 1.10배 (기준 1.2배↑)) · 관련 키워드: 수주, 공급계약 · 관련: HD현대, 릴레이 가스운반선 수주",
       "next_date": null,
       "next_close": null,
       "return_pct": null,
@@ -2102,7 +2102,7 @@
       "result": "하락"
     }
   ],
-  "guideline_v2": {
+  "guideline_v3": {
     "primary_filters": [
       "1단계: 코스피·코스닥 시가총액 5,000억 원 이상 보통주 (우선주·ETF·ETN·스팩/○호·리츠·인프라·거래정지·관리종목 제외)",
       "2단계 거래대금: 당일 종가 × 당일 거래량 ≥ 100억 원 (일봉 25거래일 미만·거래량 0 제외)",
@@ -2208,10 +2208,10 @@
       }
 
       function render(data) {
-        const { meta, stats, today_recommendations = [], screener_candidates = [], excluded_by_risk = [], records = [], guideline_v2 = {} } = data;
+        const { meta, stats, today_recommendations = [], screener_candidates = [], excluded_by_risk = [], records = [], guideline_v3 = {} } = data;
 
         $("board-title").textContent = meta.title || "익일 상승 종목 보드";
-        $("version-tag").textContent = meta.version || "기준 v2";
+        $("version-tag").textContent = meta.version || "기준 v3";
         $("as-of-text").textContent = `${meta.as_of_kst || meta.trade_date} 기준`;
 
         const bm = meta.benchmarks || {};
@@ -2398,12 +2398,12 @@
           : `<tr><td colspan="8" style="text-align:center; padding:32px;" class="muted">추천 기록이 없습니다.</td></tr>`;
 
         // Modal Guideline
-        $("modal-primary-list").innerHTML = (guideline_v2.primary_filters || [])
+        $("modal-primary-list").innerHTML = (guideline_v3.primary_filters || [])
           .map((item) => `<li>${esc(item)}</li>`).join("");
-        $("modal-scoring-list").innerHTML = (guideline_v2.scoring_criteria || [])
+        $("modal-scoring-list").innerHTML = (guideline_v3.scoring_criteria || [])
           .map((c, idx) => `<li><strong>${idx + 1}. ${esc(c.label)} (1점):</strong> ${esc(c.desc)}</li>`).join("");
-        if (guideline_v2.evaluation_rule) {
-          $("modal-eval-rule").textContent = guideline_v2.evaluation_rule;
+        if (guideline_v3.evaluation_rule) {
+          $("modal-eval-rule").textContent = guideline_v3.evaluation_rule;
         }
       }
 

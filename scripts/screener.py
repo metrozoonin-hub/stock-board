@@ -1,11 +1,7 @@
 #!/usr/bin/env python3
 """
-국내 주식 "익일 상승 종목 보드 (선정 기준 v2)" 자동 스크리너
-- 1단계: 네이버 증권 코스피·코스닥 시가총액 5,000억 원 이상 보통주 (우선주·ETF·ETN·스팩·리츠·거래정지·관리종목 제외)
-- 2단계: 1차 필터 — 거래대금 100억↑, 당일 등락 0%초과~10%미만, 5일 누적 25%미만, 20일선 위, 일봉 25거래일↑
-- 3단계: 6점 채점 (차트·거래량 3점 + 수급 3점; 수급 미집계 시 3점 만점) → 점수·거래대금순 상위 10개 후보
-- 4단계: 시장 필터 + 뉴스·공시 리스크 제외 + 지속성 재료 우선 + 확신도(상/중/하) → 최대 3종목 또는 추천 없음
-- 결과 판정: 추천일 종가 vs 다음 거래일 종가 (상승 / 하락 / 보합; 장중 고가는 참고값)
+국내 주식 "익일 상승 종목 보드 (선정 기준 v3)" 자동 스크리너
+- 기준 원본: CRITERIA.md / 작업 규칙: AGENTS.md
 """
 
 from __future__ import annotations
@@ -154,7 +150,7 @@ logging.basicConfig(
     format="[%(asctime)s] %(levelname)s %(message)s",
     datefmt="%H:%M:%S",
 )
-logger = logging.getLogger("stock-board-v2")
+logger = logging.getLogger("stock-board-v3")
 
 
 def parse_number(value: Any, default: float = 0.0) -> float:
@@ -242,7 +238,7 @@ def parse_fchart_xml(xml_bytes: bytes) -> list[dict[str, Any]]:
     return [records[d] for d in sorted(records.keys())]
 
 
-def passes_primary_filter_v2(ohlcv: list[dict[str, Any]]) -> tuple[bool, dict[str, float]]:
+def passes_primary_filter_v3(ohlcv: list[dict[str, Any]]) -> tuple[bool, dict[str, float]]:
     """
     2단계 1차 필터 (4가지 모두 충족 + 데이터 부족 제외):
       - 일봉 25거래일 미만 제외, 당일 거래량 0 제외
@@ -282,7 +278,7 @@ def passes_primary_filter_v2(ohlcv: list[dict[str, Any]]) -> tuple[bool, dict[st
     }
 
 
-def score_candidate_v2(
+def score_candidate_v3(
     ohlcv: list[dict[str, Any]],
     foreign_net: int | None,
     inst_net: int | None,
@@ -440,7 +436,7 @@ def matches_stock_name(stock_name: str, title: str, body: str = "") -> bool:
     return compact_name in compact_hay
 
 
-def verify_news_and_disclosures_v2(
+def verify_news_and_disclosures_v3(
     items: list[dict[str, str]],
     ref_date_iso: str,
     lookback_days: int = 14,
@@ -569,7 +565,7 @@ def verify_news_and_disclosures_v2(
     }
 
 
-def evaluate_confidence_v2(
+def evaluate_confidence_v3(
     score: int,
     ret_5d: float,
     verification_status: str = "PASS",
@@ -631,7 +627,7 @@ def evaluate_record_against_ohlcv(
 
 
 class NaverFinanceClient:
-    """네이버 증권 데이터 클라이언트 (기준 v2 명시 엔드포인트 + 동시성 제한/재시도)."""
+    """네이버 증권 데이터 클라이언트 (기준 v3 명시 엔드포인트 + 동시성 제한/재시도)."""
 
     def __init__(self, timeout: int = 12, max_workers: int = 8) -> None:
         self.timeout = timeout
@@ -955,6 +951,15 @@ def build_reason_from_fields(cand: dict[str, Any], verif: dict[str, Any]) -> str
         f"거래량 {cand['volume_ratio']:.2f}배",
         f"종가위치 {cand['close_pos']}%",
     ]
+    # 만점 미달(예: 5/6점) 시 어느 항목이 미달인지 명시
+    breakdown = cand.get("score_breakdown") or {}
+    missed = [
+        f"{item.get('label', k)}({item.get('detail', '')})" if item.get("detail") else str(item.get("label", k))
+        for k, item in breakdown.items()
+        if item.get("passed") is False
+    ]
+    if missed:
+        parts.append(f"미달 항목: {', '.join(missed)}")
     primary_caution = verif.get("primary_caution")
     if primary_caution:
         parts.append(f"주의({primary_caution['keyword']}): {primary_caution['title']}")
@@ -976,10 +981,11 @@ def run_screening(
     board_data = json.loads(DATA_PATH.read_text(encoding="utf-8"))
     records: list[dict[str, Any]] = board_data.get("records", [])
 
-    # 기준 v2 메타데이터 동기화 (구 guideline_v4 키 제거)
+    # 기준 v3 메타데이터 동기화 (구 guideline 키 제거)
     board_data.pop("guideline_v4", None)
-    board_data["meta"]["version"] = "기준 v2"
-    board_data["guideline_v2"] = {
+    board_data.pop("guideline_v2", None)
+    board_data["meta"]["version"] = "기준 v3"
+    board_data["guideline_v3"] = {
         "primary_filters": [
             "1단계: 코스피·코스닥 시가총액 5,000억 원 이상 보통주 (우선주·ETF·ETN·스팩/○호·리츠·인프라·거래정지·관리종목 제외)",
             "2단계 거래대금: 당일 종가 × 당일 거래량 ≥ 100억 원 (일봉 25거래일 미만·거래량 0 제외)",
@@ -1011,7 +1017,7 @@ def run_screening(
     session_label = determine_session_label(now_kst)
     client = NaverFinanceClient(max_workers=8)
 
-    logger.info("=== 선정 기준 v2 스크리닝 시작 (%s / intraday=%s) ===", session_label, intraday)
+    logger.info("=== 선정 기준 v3 스크리닝 시작 (%s / intraday=%s) ===", session_label, intraday)
 
     # 0. 지수 시세 조회 (실패 시 예외 발생하여 중단) & 이전 추천 자동 판정
     benchmarks = client.fetch_benchmarks()
@@ -1024,7 +1030,7 @@ def run_screening(
     # 2단계: 전체 대상 종목 일봉 60거래일 조회(동시 8개 제한) → 1차 필터 적용
     def inspect_ohlcv(stock: dict[str, Any]) -> tuple[dict[str, Any], list[dict[str, Any]]] | None:
         ohlcv = client.fetch_daily_ohlcv_fchart(stock["code"], count=60)
-        passed, _ = passes_primary_filter_v2(ohlcv)
+        passed, _ = passes_primary_filter_v3(ohlcv)
         if not passed:
             return None
         return stock, ohlcv
@@ -1050,7 +1056,7 @@ def run_screening(
         stock, ohlcv = pair
         bar_date = ohlcv[-1]["date"]
         f_net, i_net = client.fetch_investor_supply_for_date(stock["code"], bar_date)
-        score, max_score, breakdown, metrics = score_candidate_v2(ohlcv, f_net, i_net)
+        score, max_score, breakdown, metrics = score_candidate_v3(ohlcv, f_net, i_net)
         return {
             "code": stock["code"],
             "name": stock["name"],
@@ -1105,7 +1111,7 @@ def run_screening(
                 if cand["score"] < min_rec_score:
                     continue
                 news_items = client.fetch_news_and_disclosures(cand["code"])
-                verif = verify_news_and_disclosures_v2(
+                verif = verify_news_and_disclosures_v3(
                     news_items, latest_trade_date, stock_name=cand["name"]
                 )
                 if verif["status"] == "REJECT":
@@ -1153,7 +1159,7 @@ def run_screening(
             for _, cand in verified_pool[:market_cap_limit]:
                 chosen_codes.add(cand["code"])
                 verif = cand["verification"]
-                conf = evaluate_confidence_v2(
+                conf = evaluate_confidence_v3(
                     cand["score"],
                     cand["ret_5d"],
                     verif["status"],
@@ -1253,7 +1259,7 @@ def run_screening(
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="익일 상승 종목 보드 (선정 기준 v2) 자동 스크리너")
+    parser = argparse.ArgumentParser(description="익일 상승 종목 보드 (선정 기준 v3) 자동 스크리너")
     parser.add_argument("--top-candidates", type=int, default=10, help="상위 후보 수 (기본 10)")
     parser.add_argument("--max-recs", type=int, default=3, help="최대 추천 수 (기본 3)")
     parser.add_argument("--min-score", type=int, default=4, help="추천 최소 점수 (기본 4)")
