@@ -309,10 +309,27 @@ class NaverFinanceClient:
                 result[code] = hist[max(hist.keys())]
         return result
 
+    def fetch_management_codes(self) -> set[str]:
+        """코스피·코스닥 관리종목 코드 목록 수집."""
+        excluded: set[str] = set()
+        for market_code in ("KOSPI", "KOSDAQ"):
+            payload = self.get_json(
+                f"https://m.stock.naver.com/api/stocks/management/{market_code}",
+                {"page": 1, "pageSize": 100},
+            )
+            if not isinstance(payload, dict):
+                continue
+            for item in payload.get("stocks") or []:
+                code = str(item.get("itemCode") or "").strip()
+                if code:
+                    excluded.add(code)
+        return excluded
+
     def fetch_universe(self, min_market_cap_eok: int = 5000) -> list[dict[str, Any]]:
-        """코스피·코스닥 시총 5,000억 원 이상 보통주 유니버스 수집."""
+        """코스피·코스닥 시가총액 5,000억 원 이상 보통주 유니버스 수집 (관리·거래정지 종목 제외)."""
         universe: list[dict[str, Any]] = []
         seen: set[str] = set()
+        management_codes = self.fetch_management_codes()
         min_cap_krw = min_market_cap_eok * 100_000_000
 
         for market_code, market_kr in (("KOSPI", "코스피"), ("KOSDAQ", "코스닥")):
@@ -346,7 +363,7 @@ class NaverFinanceClient:
                     stop_code = (item.get("tradeStopType") or {}).get("code")
                     if stop_code and str(stop_code) != "1":
                         continue
-                    if code in seen or not is_common_stock(code, name):
+                    if code in seen or code in management_codes or not is_common_stock(code, name):
                         continue
                     seen.add(code)
 
