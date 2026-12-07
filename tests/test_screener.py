@@ -116,6 +116,27 @@ class TestStockBoardScreenerV2(unittest.TestCase):
         self.assertEqual(ev_down["result"], "하락")
         self.assertAlmostEqual(ev_down["return_pct"], -1.19, places=2)
 
+    def test_reason_auto_generated_from_fields(self):
+        cand = {
+            "score": 6,
+            "max_score": 6,
+            "foreign_net": 1278148,
+            "inst_net": 206608,
+            "trading_value_eok": 557,
+            "volume_ratio": 1.92,
+            "close_pos": 96,
+        }
+        verif = {
+            "catalysts": ["인프라 투자"],
+            "headlines": [{"type": "뉴스", "title": "실제 수집 헤드라인"}],
+        }
+        reason = screener.build_reason_from_fields(cand, verif)
+        self.assertIn("6/6점", reason)
+        self.assertIn("거래량 1.92배", reason)
+        self.assertIn("종가위치 96%", reason)
+        self.assertIn("거래대금 557억", reason)
+        self.assertIn("실제 수집 헤드라인", reason)
+
     def test_sync_embedded_html(self):
         with tempfile.TemporaryDirectory() as tmp:
             f = Path(tmp) / "index.html"

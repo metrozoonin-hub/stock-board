@@ -770,19 +770,48 @@ def sync_embedded_html(data: dict[str, Any], html_path: Path = HTML_PATH) -> boo
     return True
 
 
+def build_reason_from_fields(cand: dict[str, Any], verif: dict[str, Any]) -> str:
+    """추천 근거 문장을 실제 필드 값에서만 자동 생성 (수동 작성 금지)."""
+    f_net = cand.get("foreign_net")
+    i_net = cand.get("inst_net")
+    if (f_net or 0) > 0 and (i_net or 0) > 0:
+        supply_txt = f"외국인({format_net_shares(f_net)})·기관({format_net_shares(i_net)}) 동반 순매수"
+    elif (f_net or 0) > 0:
+        supply_txt = f"외국인({format_net_shares(f_net)}) 순매수"
+    elif (i_net or 0) > 0:
+        supply_txt = f"기관({format_net_shares(i_net)}) 순매수"
+    else:
+        supply_txt = f"외국인 {format_net_shares(f_net)} · 기관 {format_net_shares(i_net)}"
+
+    parts = [
+        f"{cand['score']}/{cand['max_score']}점",
+        supply_txt,
+        f"거래대금 {cand['trading_value_eok']:,}억",
+        f"거래량 {cand['volume_ratio']:.2f}배",
+        f"종가위치 {cand['close_pos']}%",
+    ]
+    catalysts = verif.get("catalysts") or []
+    if catalysts:
+        parts.append(f"재료: {', '.join(catalysts[:2])}")
+    headlines = verif.get("headlines") or []
+    if headlines:
+        parts.append(f"관련: {headlines[0]['title']}")
+    return " · ".join(parts)
+
+
 def run_screening(
     top_candidates: int = 10,
     max_recommendations: int = 3,
     min_rec_score: int = 4,
     sync_only: bool = False,
-    preserve_today_recs: bool = False,
 ) -> dict[str, Any]:
     board_data = json.loads(DATA_PATH.read_text(encoding="utf-8"))
     records: list[dict[str, Any]] = board_data.get("records", [])
 
-    # 기준 v2 메타데이터 동기화
+    # 기준 v2 메타데이터 동기화 (구 guideline_v4 키 제거)
+    board_data.pop("guideline_v4", None)
     board_data["meta"]["version"] = "기준 v2"
-    board_data["guideline_v4"] = {
+    board_data["guideline_v2"] = {
         "primary_filters": [
             "1단계: 코스피·코스닥 시가총액 5,000억 원 이상 보통주 (우선주·ETF·ETN·스팩/○호·리츠·인프라·거래정지·관리종목 제외)",
             "2단계 거래대금: 당일 종가 × 당일 거래량 ≥ 100억 원 (일봉 25거래일 미만·거래량 0 제외)",
@@ -884,104 +913,106 @@ def run_screening(
     top10 = scored_candidates[:top_candidates]
     supply_collected = any(c["max_score"] == 6 for c in top10)
 
-    # 4단계: 뉴스·공시 확인 + 시장 필터 + 최종 선별 (최대 3종목 또는 추천 없음)
+    # 4단계: 매 실행마다 점수 순위(top10)에서 새로 선별 + 순위 높은 제외 종목 사유 기록
     today_recs: list[dict[str, Any]] = []
-    excluded_by_risk: list[dict[str, str]] = []
+    excluded_by_risk: list[dict[str, Any]] = []
 
-    if (not intraday) and supply_collected and (not preserve_today_recs) and market_cap_limit > 0:
-        verified_pool: list[dict[str, Any]] = []
-        for cand in top10:
-            if cand["score"] < min_rec_score:
-                continue
-            news_items = client.fetch_news_and_disclosures(cand["code"])
-            verif = verify_news_and_disclosures_v2(news_items, latest_trade_date)
-            if verif["status"] == "REJECT":
-                excluded_by_risk.append(
-                    {
-                        "code": cand["code"],
-                        "name": cand["name"],
-                        "reason": f"제외 키워드 감지: {', '.join(verif['risk_flags'][:3])}",
-                    }
-                )
-                continue
-            cand_copy = dict(cand)
-            cand_copy["verification"] = verif
-            verified_pool.append(cand_copy)
+    if (not intraday) and supply_collected:
+        if market_cap_limit == 0:
+            for idx, cand in enumerate(top10[:max_recommendations], start=1):
+                if cand["score"] >= min_rec_score:
+                    excluded_by_risk.append(
+                        {
+                            "rank": idx,
+                            "code": cand["code"],
+                            "name": cand["name"],
+                            "score": cand["score"],
+                            "max_score": cand["max_score"],
+                            "reason": market_note,
+                        }
+                    )
+        else:
+            verified_pool: list[tuple[int, dict[str, Any]]] = []
+            for idx, cand in enumerate(top10, start=1):
+                if cand["score"] < min_rec_score:
+                    continue
+                news_items = client.fetch_news_and_disclosures(cand["code"])
+                verif = verify_news_and_disclosures_v2(news_items, latest_trade_date)
+                if verif["status"] == "REJECT":
+                    excluded_by_risk.append(
+                        {
+                            "rank": idx,
+                            "code": cand["code"],
+                            "name": cand["name"],
+                            "score": cand["score"],
+                            "max_score": cand["max_score"],
+                            "reason": f"4단계 리스크 제외 키워드 감지 ({', '.join(verif['risk_flags'][:3])})",
+                        }
+                    )
+                    continue
+                cand_copy = dict(cand)
+                cand_copy["verification"] = verif
+                verified_pool.append((idx, cand_copy))
 
-        # 우선 조건: 지속성 재료 존재 → 점수 높은 순 → 거래대금 큰 순
-        verified_pool.sort(
-            key=lambda c: (1 if c["verification"]["catalysts"] else 0, c["score"], c["trading_value_eok"]),
-            reverse=True,
-        )
+            # 점수 최우선 -> 동점 시 지속성 재료 유무 -> 거래대금 큰 순
+            verified_pool.sort(
+                key=lambda item: (
+                    item[1]["score"],
+                    1 if item[1]["verification"]["catalysts"] else 0,
+                    item[1]["trading_value_eok"],
+                ),
+                reverse=True,
+            )
 
-        for cand in verified_pool[:market_cap_limit]:
-            verif = cand["verification"]
-            conf = evaluate_confidence_v2(cand["score"], verif["catalysts"], cand["ret_5d"])
-            # 실제 받은 헤드라인만 참고 표기 (문장 지어내지 않음)
-            top_hl = verif["headlines"][0]["title"] if verif["headlines"] else ""
-            cat_str = ", ".join(verif["catalysts"][:2])
-            parts = [
-                f"{cand['score']}/{cand['max_score']}점",
-                f"외국인 {format_net_shares(cand['foreign_net'])} · 기관 {format_net_shares(cand['inst_net'])}",
-                f"거래량 {cand['volume_ratio']:.2f}배 · 종가위치 {cand['close_pos']}%",
-            ]
-            if cat_str:
-                parts.append(f"재료: {cat_str}")
-            if top_hl:
-                parts.append(f"관련: {top_hl}")
-            rec_obj = {
-                "code": cand["code"],
-                "name": cand["name"],
-                "market": cand["market"],
-                "market_kr": cand["market_kr"],
-                "rec_date": latest_trade_date,
-                "rec_close": cand["price"],
-                "change_pct": cand["change_pct"],
-                "score": cand["score"],
-                "max_score": cand["max_score"],
-                "trading_value_eok": cand["trading_value_eok"],
-                "volume_ratio": cand["volume_ratio"],
-                "close_pos": cand["close_pos"],
-                "foreign_net": cand["foreign_net"],
-                "inst_net": cand["inst_net"],
-                "score_breakdown": cand["score_breakdown"],
-                "verification": verif,
-                "confidence": conf,
-                "reason": " / ".join(parts),
-                "next_date": None,
-                "next_close": None,
-                "return_pct": None,
-                "high_return_pct": None,
-                "result": "대기",
-            }
-            today_recs.append(rec_obj)
+            chosen_codes: set[str] = set()
+            for _, cand in verified_pool[:market_cap_limit]:
+                chosen_codes.add(cand["code"])
+                verif = cand["verification"]
+                conf = evaluate_confidence_v2(cand["score"], verif["catalysts"], cand["ret_5d"])
+                rec_obj = {
+                    "code": cand["code"],
+                    "name": cand["name"],
+                    "market": cand["market"],
+                    "market_kr": cand["market_kr"],
+                    "rec_date": latest_trade_date,
+                    "rec_close": cand["price"],
+                    "change_pct": cand["change_pct"],
+                    "score": cand["score"],
+                    "max_score": cand["max_score"],
+                    "trading_value_eok": cand["trading_value_eok"],
+                    "volume_ratio": cand["volume_ratio"],
+                    "close_pos": cand["close_pos"],
+                    "foreign_net": cand["foreign_net"],
+                    "inst_net": cand["inst_net"],
+                    "score_breakdown": cand["score_breakdown"],
+                    "verification": verif,
+                    "confidence": conf,
+                    "reason": build_reason_from_fields(cand, verif),
+                    "next_date": None,
+                    "next_close": None,
+                    "return_pct": None,
+                    "high_return_pct": None,
+                    "result": "대기",
+                }
+                today_recs.append(rec_obj)
 
-        if today_recs:
+            # 시장 필터 축소 등으로 상위 후보 중 빠진 종목이 있으면 제외 사유 기록
+            if market_cap_limit < max_recommendations:
+                for idx, cand in verified_pool[market_cap_limit:max_recommendations]:
+                    excluded_by_risk.append(
+                        {
+                            "rank": idx,
+                            "code": cand["code"],
+                            "name": cand["name"],
+                            "score": cand["score"],
+                            "max_score": cand["max_score"],
+                            "reason": market_note,
+                        }
+                    )
+
+            # 오늘 날짜 기록을 새로 선별된 추천으로 교체 (과거 날짜 기록은 보존)
             records = [r for r in records if r.get("rec_date") != latest_trade_date]
             records = today_recs + records
-    elif preserve_today_recs:
-        # 기존 지정 날짜 추천 기록을 유지하되 실제 수집된 뉴스·공시 헤드라인 및 v2 점수 보정
-        cand_map = {c["code"]: c for c in scored_candidates}
-        today_recs = []
-        for rec in records:
-            if rec.get("rec_date") != latest_trade_date:
-                continue
-            code = rec["code"]
-            if code in cand_map:
-                c = cand_map[code]
-                rec["rec_close"] = c["price"]
-                rec["change_pct"] = c["change_pct"]
-                rec["score"] = c["score"]
-                rec["max_score"] = c["max_score"]
-                rec["trading_value_eok"] = c["trading_value_eok"]
-                rec["volume_ratio"] = c["volume_ratio"]
-                rec["close_pos"] = c["close_pos"]
-                rec["foreign_net"] = c["foreign_net"]
-                rec["inst_net"] = c["inst_net"]
-                rec["score_breakdown"] = c["score_breakdown"]
-            news_items = client.fetch_news_and_disclosures(code)
-            rec["verification"] = verify_news_and_disclosures_v2(news_items, latest_trade_date)
-            today_recs.append(rec)
 
     records.sort(key=lambda r: (r.get("rec_date", ""), r.get("score", 0)), reverse=True)
 
@@ -1038,11 +1069,6 @@ def main() -> int:
     parser.add_argument("--max-recs", type=int, default=3, help="최대 추천 수 (기본 3)")
     parser.add_argument("--min-score", type=int, default=4, help="추천 최소 점수 (기본 4)")
     parser.add_argument("--sync-only", action="store_true", help="네트워크 없이 통계/HTML 동기화만 수행")
-    parser.add_argument(
-        "--preserve-today-recs",
-        action="store_true",
-        help="기존 오늘 추천 목록을 유지하면서 전체 v2 실데이터 스크리닝 및 후보 Top 10 갱신",
-    )
     args = parser.parse_args()
 
     try:
@@ -1051,7 +1077,6 @@ def main() -> int:
             max_recommendations=args.max_recs,
             min_rec_score=args.min_score,
             sync_only=args.sync_only,
-            preserve_today_recs=args.preserve_today_recs,
         )
         return 0
     except Exception as exc:

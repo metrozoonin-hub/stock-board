@@ -2,10 +2,10 @@
   "meta": {
     "title": "익일 상승 종목 보드",
     "version": "기준 v2",
-    "as_of_kst": "2026-12-07 22:25",
+    "as_of_kst": "2026-12-07 22:36",
     "trade_date": "2026-12-07",
     "is_intraday": false,
-    "session_label": "자동/수동 갱신 (22:25 KST)",
+    "session_label": "자동/수동 갱신 (22:36 KST)",
     "schedule_kst": [
       "13:45",
       "16:20",
@@ -27,51 +27,9 @@
     },
     "universe_count": 432,
     "primary_passed_count": 64,
-    "risk_excluded_count": 0,
+    "risk_excluded_count": 1,
     "supply_collected": true,
     "market_filter_note": "시장 정상(KOSPI -0.34%, KOSDAQ -0.58%)"
-  },
-  "guideline_v4": {
-    "primary_filters": [
-      "1단계: 코스피·코스닥 시가총액 5,000억 원 이상 보통주 (우선주·ETF·ETN·스팩/○호·리츠·인프라·거래정지·관리종목 제외)",
-      "2단계 거래대금: 당일 종가 × 당일 거래량 ≥ 100억 원 (일봉 25거래일 미만·거래량 0 제외)",
-      "2단계 당일 등락: 0% 초과, 10% 미만",
-      "2단계 단기 과열: 5거래일 누적 상승률 25% 미만",
-      "2단계 추세: 당일 종가 > 최근 20거래일 종가 평균"
-    ],
-    "scoring_criteria": [
-      {
-        "key": "aligned",
-        "label": "정배열",
-        "desc": "최근 5거래일 종가 평균 > 최근 20거래일 종가 평균"
-      },
-      {
-        "key": "high_close",
-        "label": "고가 부근 마감",
-        "desc": "(종가 − 저가) ÷ (고가 − 저가) ≥ 0.7 (고가=저가 시 0.5)"
-      },
-      {
-        "key": "volume_up",
-        "label": "거래량 증가",
-        "desc": "당일 거래량 ÷ 직전 20거래일 평균 거래량(당일 제외) ≥ 1.2배"
-      },
-      {
-        "key": "foreign_buy",
-        "label": "외국인 순매수",
-        "desc": "당일 외국인 순매수량 > 0 (일봉 기준일 일치 시만 인정)"
-      },
-      {
-        "key": "inst_buy",
-        "label": "기관 순매수",
-        "desc": "당일 기관 순매수량 > 0 (일봉 기준일 일치 시만 인정)"
-      },
-      {
-        "key": "twin_buy",
-        "label": "동반 순매수",
-        "desc": "외국인·기관 모두 순매수 (미집계 시 수급 항목 제외, 3점 만점)"
-      }
-    ],
-    "evaluation_rule": "추천일 종가와 다음 거래일 종가를 비교해 상승(>0%) / 하락(<0%) / 보합(=0%)을 판정합니다. 장중 고가는 참고 값으로만 기록하며, 적중률 = 상승 건수 ÷ 판정 완료 건수입니다."
   },
   "stats": {
     "evaluated_count": 2,
@@ -97,13 +55,6 @@
         "result": "하락"
       },
       {
-        "name": "현대제철",
-        "code": "004020",
-        "rec_date": "2026-12-07",
-        "return_pct": null,
-        "result": "대기"
-      },
-      {
         "name": "HD한국조선해양",
         "code": "009540",
         "rec_date": "2026-12-07",
@@ -116,6 +67,13 @@
         "rec_date": "2026-12-07",
         "return_pct": null,
         "result": "대기"
+      },
+      {
+        "name": "포스코DX",
+        "code": "022100",
+        "rec_date": "2026-12-07",
+        "return_pct": null,
+        "result": "대기"
       }
     ]
   },
@@ -125,7 +83,6 @@
       "name": "HMM",
       "market": "KOSPI",
       "market_kr": "코스피",
-      "sector": "해운·물류",
       "rec_date": "2026-12-07",
       "rec_close": 24650,
       "change_pct": 6.02,
@@ -199,7 +156,91 @@
         ]
       },
       "confidence": "상",
-      "reason": "외국인(+127.8만주)·기관(+20.7만주) 동반 순매수, 거래량 3.29배 급증 및 종가위치 97% 고가권 마감 (6/6 만점)",
+      "reason": "6/6점 · 외국인(+127.8만주)·기관(+20.7만주) 동반 순매수 · 거래대금 557억 · 거래량 1.92배 · 종가위치 96% · 재료: 투자 확대, 인프라 투자 · 관련: 에이치엠엠(주) 임시주주총회 결과",
+      "next_date": null,
+      "next_close": null,
+      "return_pct": null,
+      "high_return_pct": null,
+      "result": "대기"
+    },
+    {
+      "code": "022100",
+      "name": "포스코DX",
+      "market": "KOSPI",
+      "market_kr": "코스피",
+      "rec_date": "2026-12-07",
+      "rec_close": 24550,
+      "change_pct": 6.74,
+      "score": 6,
+      "max_score": 6,
+      "trading_value_eok": 162,
+      "volume_ratio": 2.43,
+      "close_pos": 96,
+      "foreign_net": 35860,
+      "inst_net": 149584,
+      "score_breakdown": {
+        "aligned": {
+          "label": "정배열",
+          "passed": true,
+          "detail": "5일선 23,070 > 20일선 21,657"
+        },
+        "high_close": {
+          "label": "고가 부근 마감",
+          "passed": true,
+          "detail": "종가 위치 0.96 (기준 0.70↑)"
+        },
+        "volume_up": {
+          "label": "거래량 증가",
+          "passed": true,
+          "detail": "직전 20일 평균 대비 2.43배 (기준 1.2배↑)"
+        },
+        "foreign_buy": {
+          "label": "외국인 순매수",
+          "passed": true,
+          "detail": "+3.6만주"
+        },
+        "inst_buy": {
+          "label": "기관 순매수",
+          "passed": true,
+          "detail": "+15.0만주"
+        },
+        "twin_buy": {
+          "label": "동반 순매수",
+          "passed": true,
+          "detail": "동반 순매수"
+        }
+      },
+      "verification": {
+        "status": "PASS",
+        "risk_flags": [],
+        "catalysts": [
+          "정책 수혜",
+          "실적 개선",
+          "주주환원"
+        ],
+        "headlines": [
+          {
+            "type": "공시",
+            "title": "(주)포스코디엑스 주식선물ㆍ주식옵션 2단계 가격제한폭 확대요건 도달(상승)",
+            "date": "2026-11-24",
+            "url": "https://m.stock.naver.com/domestic/stock/022100/notice"
+          },
+          {
+            "type": "뉴스",
+            "title": "엔비디아 악재 속 코스피 하락...반도체 대신 보안주·지주사 순환매",
+            "date": "2026-12-07",
+            "url": "https://n.news.naver.com/mnews/article/648/0000053336"
+          },
+          {
+            "type": "뉴스",
+            "title": "코스피 0.34% 하락 마감…외국인 8522억원 순매도",
+            "date": "2026-12-07",
+            "url": "https://n.news.naver.com/mnews/article/030/0003494158"
+          }
+        ]
+      },
+      "confidence": "상",
+      "reason": "6/6점 · 외국인(+3.6만주)·기관(+15.0만주) 동반 순매수 · 거래대금 162억 · 거래량 2.43배 · 종가위치 96% · 재료: 정책 수혜, 실적 개선 · 관련: (주)포스코디엑스 주식선물ㆍ주식옵션 2단계 가격제한폭 확대요건 도달(상승)",
       "next_date": null,
       "next_close": null,
       "return_pct": null,
@@ -211,7 +252,6 @@
       "name": "HD한국조선해양",
       "market": "KOSPI",
       "market_kr": "코스피",
-      "sector": "조선·해양플랜트",
       "rec_date": "2026-12-07",
       "rec_close": 252500,
       "change_pct": 3.7,
@@ -285,92 +325,7 @@
         ]
       },
       "confidence": "상",
-      "reason": "외국인(+2.4만주)·기관(+1.3만주) 동반 순매수, 정배열·종가위치 77% 및 공급계약 수주 공시 확인 (6/6 만점)",
-      "next_date": null,
-      "next_close": null,
-      "return_pct": null,
-      "high_return_pct": null,
-      "result": "대기"
-    },
-    {
-      "code": "004020",
-      "name": "현대제철",
-      "market": "KOSPI",
-      "market_kr": "코스피",
-      "sector": "철강·금속",
-      "rec_date": "2026-12-07",
-      "rec_close": 28300,
-      "change_pct": 5.2,
-      "score": 5,
-      "max_score": 6,
-      "trading_value_eok": 124,
-      "volume_ratio": 1.42,
-      "close_pos": 89,
-      "foreign_net": 66717,
-      "inst_net": 83997,
-      "score_breakdown": {
-        "aligned": {
-          "label": "정배열",
-          "passed": false,
-          "detail": "5일선 27,390 ≤ 20일선 27,740"
-        },
-        "high_close": {
-          "label": "고가 부근 마감",
-          "passed": true,
-          "detail": "종가 위치 0.89 (기준 0.70↑)"
-        },
-        "volume_up": {
-          "label": "거래량 증가",
-          "passed": true,
-          "detail": "직전 20일 평균 대비 1.42배 (기준 1.2배↑)"
-        },
-        "foreign_buy": {
-          "label": "외국인 순매수",
-          "passed": true,
-          "detail": "+6.7만주"
-        },
-        "inst_buy": {
-          "label": "기관 순매수",
-          "passed": true,
-          "detail": "+8.4만주"
-        },
-        "twin_buy": {
-          "label": "동반 순매수",
-          "passed": true,
-          "detail": "동반 순매수"
-        }
-      },
-      "verification": {
-        "status": "PASS",
-        "risk_flags": [],
-        "catalysts": [
-          "수주",
-          "정책 수혜",
-          "수출 확대"
-        ],
-        "headlines": [
-          {
-            "type": "뉴스",
-            "title": "[마켓인]고금리 장기화하는데…내년 회사채 만기 75조 도래",
-            "date": "2026-12-07",
-            "url": "https://n.news.naver.com/mnews/article/018/0006421631"
-          },
-          {
-            "type": "뉴스",
-            "title": "한때 ‘세계 2위’ DB메탈, 6개월째 전기로 멈춰… 韓 합금철 산업 위...",
-            "date": "2026-12-07",
-            "url": "https://n.news.naver.com/mnews/article/366/0001209914"
-          },
-          {
-            "type": "뉴스",
-            "title": "해외수주 '1500억달러' 넘겼다…현대건설, 원전·AI 인프라로 승부수",
-            "date": "2026-12-07",
-            "url": "https://n.news.naver.com/mnews/article/123/0002395612"
-          }
-        ]
-      },
-      "confidence": "중",
-      "reason": "외국인(+6.7만주)·기관(+8.4만주) 동반 순매수, 거래량 2.04배 증가 및 종가위치 90% 강세 마감 (5/6점)",
+      "reason": "5/6점 · 외국인(+2.4만주)·기관(+1.3만주) 동반 순매수 · 거래대금 469억 · 거래량 1.10배 · 종가위치 76% · 재료: 공급계약, 실적 개선 · 관련: 에이치디한국조선해양(주) 단일판매ㆍ공급계약체결(자회사의 주요경영사항)",
       "next_date": null,
       "next_close": null,
       "return_pct": null,
@@ -870,14 +825,22 @@
       }
     }
   ],
-  "excluded_by_risk": [],
+  "excluded_by_risk": [
+    {
+      "rank": 1,
+      "code": "010170",
+      "name": "대한광통신",
+      "score": 6,
+      "max_score": 6,
+      "reason": "4단계 리스크 제외 키워드 감지 (거래정지, 매매거래정지, 투자경고)"
+    }
+  ],
   "records": [
     {
       "code": "011200",
       "name": "HMM",
       "market": "KOSPI",
       "market_kr": "코스피",
-      "sector": "해운·물류",
       "rec_date": "2026-12-07",
       "rec_close": 24650,
       "change_pct": 6.02,
@@ -951,7 +914,91 @@
         ]
       },
       "confidence": "상",
-      "reason": "외국인(+127.8만주)·기관(+20.7만주) 동반 순매수, 거래량 3.29배 급증 및 종가위치 97% 고가권 마감 (6/6 만점)",
+      "reason": "6/6점 · 외국인(+127.8만주)·기관(+20.7만주) 동반 순매수 · 거래대금 557억 · 거래량 1.92배 · 종가위치 96% · 재료: 투자 확대, 인프라 투자 · 관련: 에이치엠엠(주) 임시주주총회 결과",
+      "next_date": null,
+      "next_close": null,
+      "return_pct": null,
+      "high_return_pct": null,
+      "result": "대기"
+    },
+    {
+      "code": "022100",
+      "name": "포스코DX",
+      "market": "KOSPI",
+      "market_kr": "코스피",
+      "rec_date": "2026-12-07",
+      "rec_close": 24550,
+      "change_pct": 6.74,
+      "score": 6,
+      "max_score": 6,
+      "trading_value_eok": 162,
+      "volume_ratio": 2.43,
+      "close_pos": 96,
+      "foreign_net": 35860,
+      "inst_net": 149584,
+      "score_breakdown": {
+        "aligned": {
+          "label": "정배열",
+          "passed": true,
+          "detail": "5일선 23,070 > 20일선 21,657"
+        },
+        "high_close": {
+          "label": "고가 부근 마감",
+          "passed": true,
+          "detail": "종가 위치 0.96 (기준 0.70↑)"
+        },
+        "volume_up": {
+          "label": "거래량 증가",
+          "passed": true,
+          "detail": "직전 20일 평균 대비 2.43배 (기준 1.2배↑)"
+        },
+        "foreign_buy": {
+          "label": "외국인 순매수",
+          "passed": true,
+          "detail": "+3.6만주"
+        },
+        "inst_buy": {
+          "label": "기관 순매수",
+          "passed": true,
+          "detail": "+15.0만주"
+        },
+        "twin_buy": {
+          "label": "동반 순매수",
+          "passed": true,
+          "detail": "동반 순매수"
+        }
+      },
+      "verification": {
+        "status": "PASS",
+        "risk_flags": [],
+        "catalysts": [
+          "정책 수혜",
+          "실적 개선",
+          "주주환원"
+        ],
+        "headlines": [
+          {
+            "type": "공시",
+            "title": "(주)포스코디엑스 주식선물ㆍ주식옵션 2단계 가격제한폭 확대요건 도달(상승)",
+            "date": "2026-11-24",
+            "url": "https://m.stock.naver.com/domestic/stock/022100/notice"
+          },
+          {
+            "type": "뉴스",
+            "title": "엔비디아 악재 속 코스피 하락...반도체 대신 보안주·지주사 순환매",
+            "date": "2026-12-07",
+            "url": "https://n.news.naver.com/mnews/article/648/0000053336"
+          },
+          {
+            "type": "뉴스",
+            "title": "코스피 0.34% 하락 마감…외국인 8522억원 순매도",
+            "date": "2026-12-07",
+            "url": "https://n.news.naver.com/mnews/article/030/0003494158"
+          }
+        ]
+      },
+      "confidence": "상",
+      "reason": "6/6점 · 외국인(+3.6만주)·기관(+15.0만주) 동반 순매수 · 거래대금 162억 · 거래량 2.43배 · 종가위치 96% · 재료: 정책 수혜, 실적 개선 · 관련: (주)포스코디엑스 주식선물ㆍ주식옵션 2단계 가격제한폭 확대요건 도달(상승)",
       "next_date": null,
       "next_close": null,
       "return_pct": null,
@@ -963,7 +1010,6 @@
       "name": "HD한국조선해양",
       "market": "KOSPI",
       "market_kr": "코스피",
-      "sector": "조선·해양플랜트",
       "rec_date": "2026-12-07",
       "rec_close": 252500,
       "change_pct": 3.7,
@@ -1037,92 +1083,7 @@
         ]
       },
       "confidence": "상",
-      "reason": "외국인(+2.4만주)·기관(+1.3만주) 동반 순매수, 정배열·종가위치 77% 및 공급계약 수주 공시 확인 (6/6 만점)",
-      "next_date": null,
-      "next_close": null,
-      "return_pct": null,
-      "high_return_pct": null,
-      "result": "대기"
-    },
-    {
-      "code": "004020",
-      "name": "현대제철",
-      "market": "KOSPI",
-      "market_kr": "코스피",
-      "sector": "철강·금속",
-      "rec_date": "2026-12-07",
-      "rec_close": 28300,
-      "change_pct": 5.2,
-      "score": 5,
-      "max_score": 6,
-      "trading_value_eok": 124,
-      "volume_ratio": 1.42,
-      "close_pos": 89,
-      "foreign_net": 66717,
-      "inst_net": 83997,
-      "score_breakdown": {
-        "aligned": {
-          "label": "정배열",
-          "passed": false,
-          "detail": "5일선 27,390 ≤ 20일선 27,740"
-        },
-        "high_close": {
-          "label": "고가 부근 마감",
-          "passed": true,
-          "detail": "종가 위치 0.89 (기준 0.70↑)"
-        },
-        "volume_up": {
-          "label": "거래량 증가",
-          "passed": true,
-          "detail": "직전 20일 평균 대비 1.42배 (기준 1.2배↑)"
-        },
-        "foreign_buy": {
-          "label": "외국인 순매수",
-          "passed": true,
-          "detail": "+6.7만주"
-        },
-        "inst_buy": {
-          "label": "기관 순매수",
-          "passed": true,
-          "detail": "+8.4만주"
-        },
-        "twin_buy": {
-          "label": "동반 순매수",
-          "passed": true,
-          "detail": "동반 순매수"
-        }
-      },
-      "verification": {
-        "status": "PASS",
-        "risk_flags": [],
-        "catalysts": [
-          "수주",
-          "정책 수혜",
-          "수출 확대"
-        ],
-        "headlines": [
-          {
-            "type": "뉴스",
-            "title": "[마켓인]고금리 장기화하는데…내년 회사채 만기 75조 도래",
-            "date": "2026-12-07",
-            "url": "https://n.news.naver.com/mnews/article/018/0006421631"
-          },
-          {
-            "type": "뉴스",
-            "title": "한때 ‘세계 2위’ DB메탈, 6개월째 전기로 멈춰… 韓 합금철 산업 위...",
-            "date": "2026-12-07",
-            "url": "https://n.news.naver.com/mnews/article/366/0001209914"
-          },
-          {
-            "type": "뉴스",
-            "title": "해외수주 '1500억달러' 넘겼다…현대건설, 원전·AI 인프라로 승부수",
-            "date": "2026-12-07",
-            "url": "https://n.news.naver.com/mnews/article/123/0002395612"
-          }
-        ]
-      },
-      "confidence": "중",
-      "reason": "외국인(+6.7만주)·기관(+8.4만주) 동반 순매수, 거래량 2.04배 증가 및 종가위치 90% 강세 마감 (5/6점)",
+      "reason": "5/6점 · 외국인(+2.4만주)·기관(+1.3만주) 동반 순매수 · 거래대금 469억 · 거래량 1.10배 · 종가위치 76% · 재료: 공급계약, 실적 개선 · 관련: 에이치디한국조선해양(주) 단일판매ㆍ공급계약체결(자회사의 주요경영사항)",
       "next_date": null,
       "next_close": null,
       "return_pct": null,
@@ -1146,7 +1107,7 @@
       "foreign_net": -24140,
       "inst_net": 47479,
       "confidence": "하",
-      "reason": "외국인·기관 동시 순매수, 증안펀드 기대. 장중 잠정 추천(검색 기반)",
+      "reason": "기관 순매수, 증안펀드 기대. 장중 잠정 추천(검색 기반)",
       "next_date": "2026-12-02",
       "next_close": 277000,
       "return_pct": 0.18,
@@ -1177,5 +1138,47 @@
       "high_return_pct": 0.07,
       "result": "하락"
     }
-  ]
+  ],
+  "guideline_v2": {
+    "primary_filters": [
+      "1단계: 코스피·코스닥 시가총액 5,000억 원 이상 보통주 (우선주·ETF·ETN·스팩/○호·리츠·인프라·거래정지·관리종목 제외)",
+      "2단계 거래대금: 당일 종가 × 당일 거래량 ≥ 100억 원 (일봉 25거래일 미만·거래량 0 제외)",
+      "2단계 당일 등락: 0% 초과, 10% 미만",
+      "2단계 단기 과열: 5거래일 누적 상승률 25% 미만",
+      "2단계 추세: 당일 종가 > 최근 20거래일 종가 평균"
+    ],
+    "scoring_criteria": [
+      {
+        "key": "aligned",
+        "label": "정배열",
+        "desc": "최근 5거래일 종가 평균 > 최근 20거래일 종가 평균"
+      },
+      {
+        "key": "high_close",
+        "label": "고가 부근 마감",
+        "desc": "(종가 − 저가) ÷ (고가 − 저가) ≥ 0.7 (고가=저가 시 0.5)"
+      },
+      {
+        "key": "volume_up",
+        "label": "거래량 증가",
+        "desc": "당일 거래량 ÷ 직전 20거래일 평균 거래량(당일 제외) ≥ 1.2배"
+      },
+      {
+        "key": "foreign_buy",
+        "label": "외국인 순매수",
+        "desc": "당일 외국인 순매수량 > 0 (일봉 기준일 일치 시만 인정)"
+      },
+      {
+        "key": "inst_buy",
+        "label": "기관 순매수",
+        "desc": "당일 기관 순매수량 > 0 (일봉 기준일 일치 시만 인정)"
+      },
+      {
+        "key": "twin_buy",
+        "label": "동반 순매수",
+        "desc": "외국인·기관 모두 순매수 (미집계 시 수급 항목 제외, 3점 만점)"
+      }
+    ],
+    "evaluation_rule": "추천일 종가와 다음 거래일 종가를 비교해 상승(>0%) / 하락(<0%) / 보합(=0%)을 판정합니다. 장중 고가는 참고 값으로만 기록하며, 적중률 = 상승 건수 ÷ 판정 완료 건수입니다."
+  }
 }
