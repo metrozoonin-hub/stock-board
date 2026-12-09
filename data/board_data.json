@@ -2,10 +2,10 @@
   "meta": {
     "title": "익일 상승 종목 보드",
     "version": "기준 v3",
-    "as_of_kst": "2026-12-09 18:25",
+    "as_of_kst": "2026-12-09 19:59",
     "trade_date": "2026-12-09",
     "is_intraday": true,
-    "session_label": "종가·수급 최종 확정 (18:25 KST)",
+    "session_label": "자동/수동 갱신 (19:59 KST)",
     "schedule_kst": [
       "13:45",
       "16:20",
@@ -26,11 +26,11 @@
       }
     },
     "universe_count": 437,
-    "primary_passed_count": 66,
+    "primary_passed_count": 62,
     "risk_excluded_count": 0,
     "supply_collected": false,
     "market_filter_note": "시장 정상(KOSPI -1.27%, KOSDAQ -0.67%)",
-    "preview_only": true
+    "preview_only": false
   },
   "stats": {
     "evaluated_count": 5,
@@ -85,32 +85,32 @@
       "name": "현대모비스",
       "market": "KOSPI",
       "market_kr": "코스피",
-      "market_cap_eok": 339522,
+      "market_cap_eok": 340420,
       "score": 3,
       "max_score": 3,
-      "price": 378000,
-      "change_pct": 9.57,
-      "ret_5d": 13.2,
-      "trading_value_eok": 2714,
-      "volume_ratio": 2.94,
-      "close_pos": 84,
+      "price": 379000,
+      "change_pct": 9.86,
+      "ret_5d": 13.5,
+      "trading_value_eok": 2742,
+      "volume_ratio": 2.97,
+      "close_pos": 86,
       "foreign_net": null,
       "inst_net": null,
       "score_breakdown": {
         "aligned": {
           "label": "정배열",
           "passed": true,
-          "detail": "5일선 353,600 > 20일선 345,650"
+          "detail": "5일선 353,800 > 20일선 345,700"
         },
         "high_close": {
           "label": "고가 부근 마감",
           "passed": true,
-          "detail": "종가 위치 0.84 (기준 0.70↑)"
+          "detail": "종가 위치 0.86 (기준 0.70↑)"
         },
         "volume_up": {
           "label": "거래량 증가",
           "passed": true,
-          "detail": "직전 20일 평균 대비 2.94배 (기준 1.2배↑)"
+          "detail": "직전 20일 평균 대비 2.97배 (기준 1.2배↑)"
         },
         "foreign_buy": {
           "label": "외국인 순매수",
@@ -134,27 +134,27 @@
       "name": "신한지주",
       "market": "KOSPI",
       "market_kr": "코스피",
-      "market_cap_eok": 430971,
+      "market_cap_eok": 429119,
       "score": 3,
       "max_score": 3,
-      "price": 93100,
-      "change_pct": 1.86,
-      "ret_5d": 5.9,
-      "trading_value_eok": 1050,
+      "price": 92700,
+      "change_pct": 1.42,
+      "ret_5d": 5.5,
+      "trading_value_eok": 1047,
       "volume_ratio": 1.27,
-      "close_pos": 87,
+      "close_pos": 73,
       "foreign_net": null,
       "inst_net": null,
       "score_breakdown": {
         "aligned": {
           "label": "정배열",
           "passed": true,
-          "detail": "5일선 89,740 > 20일선 87,250"
+          "detail": "5일선 89,660 > 20일선 87,230"
         },
         "high_close": {
           "label": "고가 부근 마감",
           "passed": true,
-          "detail": "종가 위치 0.87 (기준 0.70↑)"
+          "detail": "종가 위치 0.73 (기준 0.70↑)"
         },
         "volume_up": {
           "label": "거래량 증가",
@@ -183,32 +183,32 @@
       "name": "HD현대",
       "market": "KOSPI",
       "market_kr": "코스피",
-      "market_cap_eok": 126468,
+      "market_cap_eok": 126310,
       "score": 3,
       "max_score": 3,
-      "price": 160100,
-      "change_pct": 1.07,
-      "ret_5d": 23.3,
-      "trading_value_eok": 660,
-      "volume_ratio": 1.84,
-      "close_pos": 86,
+      "price": 159900,
+      "change_pct": 0.95,
+      "ret_5d": 23.2,
+      "trading_value_eok": 662,
+      "volume_ratio": 1.85,
+      "close_pos": 84,
       "foreign_net": null,
       "inst_net": null,
       "score_breakdown": {
         "aligned": {
           "label": "정배열",
           "passed": true,
-          "detail": "5일선 146,080 > 20일선 126,020"
+          "detail": "5일선 146,040 > 20일선 126,010"
         },
         "high_close": {
           "label": "고가 부근 마감",
           "passed": true,
-          "detail": "종가 위치 0.86 (기준 0.70↑)"
+          "detail": "종가 위치 0.84 (기준 0.70↑)"
         },
         "volume_up": {
           "label": "거래량 증가",
           "passed": true,
-          "detail": "직전 20일 평균 대비 1.84배 (기준 1.2배↑)"
+          "detail": "직전 20일 평균 대비 1.85배 (기준 1.2배↑)"
         },
         "foreign_buy": {
           "label": "외국인 순매수",
@@ -232,32 +232,32 @@
       "name": "HMM",
       "market": "KOSPI",
       "market_kr": "코스피",
-      "market_cap_eok": 233923,
+      "market_cap_eok": 233451,
       "score": 3,
       "max_score": 3,
-      "price": 24800,
-      "change_pct": 3.55,
-      "ret_5d": 7.1,
-      "trading_value_eok": 492,
-      "volume_ratio": 1.69,
-      "close_pos": 83,
+      "price": 24750,
+      "change_pct": 3.34,
+      "ret_5d": 6.9,
+      "trading_value_eok": 495,
+      "volume_ratio": 1.7,
+      "close_pos": 78,
       "foreign_net": null,
       "inst_net": null,
       "score_breakdown": {
         "aligned": {
           "label": "정배열",
           "passed": true,
-          "detail": "5일선 23,950 > 20일선 22,542"
+          "detail": "5일선 23,940 > 20일선 22,540"
         },
         "high_close": {
           "label": "고가 부근 마감",
           "passed": true,
-          "detail": "종가 위치 0.83 (기준 0.70↑)"
+          "detail": "종가 위치 0.78 (기준 0.70↑)"
         },
         "volume_up": {
           "label": "거래량 증가",
           "passed": true,
-          "detail": "직전 20일 평균 대비 1.69배 (기준 1.2배↑)"
+          "detail": "직전 20일 평균 대비 1.70배 (기준 1.2배↑)"
         },
         "foreign_buy": {
           "label": "외국인 순매수",
@@ -281,32 +281,32 @@
       "name": "삼화콘덴서",
       "market": "KOSPI",
       "market_kr": "코스피",
-      "market_cap_eok": 10166,
+      "market_cap_eok": 10177,
       "score": 3,
       "max_score": 3,
-      "price": 97800,
-      "change_pct": 6.07,
-      "ret_5d": 14.8,
-      "trading_value_eok": 403,
-      "volume_ratio": 1.68,
-      "close_pos": 87,
+      "price": 97900,
+      "change_pct": 6.18,
+      "ret_5d": 14.9,
+      "trading_value_eok": 413,
+      "volume_ratio": 1.72,
+      "close_pos": 88,
       "foreign_net": null,
       "inst_net": null,
       "score_breakdown": {
         "aligned": {
           "label": "정배열",
           "passed": true,
-          "detail": "5일선 91,540 > 20일선 80,910"
+          "detail": "5일선 91,560 > 20일선 80,915"
         },
         "high_close": {
           "label": "고가 부근 마감",
           "passed": true,
-          "detail": "종가 위치 0.87 (기준 0.70↑)"
+          "detail": "종가 위치 0.88 (기준 0.70↑)"
         },
         "volume_up": {
           "label": "거래량 증가",
           "passed": true,
-          "detail": "직전 20일 평균 대비 1.68배 (기준 1.2배↑)"
+          "detail": "직전 20일 평균 대비 1.72배 (기준 1.2배↑)"
         },
         "foreign_buy": {
           "label": "외국인 순매수",
@@ -330,32 +330,32 @@
       "name": "올릭스",
       "market": "KOSDAQ",
       "market_kr": "코스닥",
-      "market_cap_eok": 24911,
+      "market_cap_eok": 24728,
       "score": 3,
       "max_score": 3,
-      "price": 108900,
-      "change_pct": 6.56,
-      "ret_5d": -0.4,
+      "price": 108100,
+      "change_pct": 5.77,
+      "ret_5d": -1.1,
       "trading_value_eok": 323,
-      "volume_ratio": 1.21,
-      "close_pos": 75,
+      "volume_ratio": 1.22,
+      "close_pos": 71,
       "foreign_net": null,
       "inst_net": null,
       "score_breakdown": {
         "aligned": {
           "label": "정배열",
           "passed": true,
-          "detail": "5일선 107,680 > 20일선 92,925"
+          "detail": "5일선 107,520 > 20일선 92,885"
         },
         "high_close": {
           "label": "고가 부근 마감",
           "passed": true,
-          "detail": "종가 위치 0.75 (기준 0.70↑)"
+          "detail": "종가 위치 0.71 (기준 0.70↑)"
         },
         "volume_up": {
           "label": "거래량 증가",
           "passed": true,
-          "detail": "직전 20일 평균 대비 1.21배 (기준 1.2배↑)"
+          "detail": "직전 20일 평균 대비 1.22배 (기준 1.2배↑)"
         },
         "foreign_buy": {
           "label": "외국인 순매수",
@@ -379,27 +379,27 @@
       "name": "코웨이",
       "market": "KOSPI",
       "market_kr": "코스피",
-      "market_cap_eok": 74828,
+      "market_cap_eok": 75038,
       "score": 3,
       "max_score": 3,
-      "price": 106700,
-      "change_pct": 5.02,
-      "ret_5d": 8.7,
-      "trading_value_eok": 265,
+      "price": 107000,
+      "change_pct": 5.31,
+      "ret_5d": 9.0,
+      "trading_value_eok": 266,
       "volume_ratio": 1.63,
-      "close_pos": 76,
+      "close_pos": 80,
       "foreign_net": null,
       "inst_net": null,
       "score_breakdown": {
         "aligned": {
           "label": "정배열",
           "passed": true,
-          "detail": "5일선 101,820 > 20일선 101,810"
+          "detail": "5일선 101,880 > 20일선 101,825"
         },
         "high_close": {
           "label": "고가 부근 마감",
           "passed": true,
-          "detail": "종가 위치 0.76 (기준 0.70↑)"
+          "detail": "종가 위치 0.80 (기준 0.70↑)"
         },
         "volume_up": {
           "label": "거래량 증가",
@@ -428,32 +428,32 @@
       "name": "한온시스템",
       "market": "KOSPI",
       "market_kr": "코스피",
-      "market_cap_eok": 37561,
+      "market_cap_eok": 37663,
       "score": 3,
       "max_score": 3,
-      "price": 3660,
-      "change_pct": 2.66,
-      "ret_5d": -0.1,
-      "trading_value_eok": 196,
-      "volume_ratio": 1.21,
-      "close_pos": 73,
+      "price": 3670,
+      "change_pct": 2.95,
+      "ret_5d": 0.1,
+      "trading_value_eok": 202,
+      "volume_ratio": 1.25,
+      "close_pos": 76,
       "foreign_net": null,
       "inst_net": null,
       "score_breakdown": {
         "aligned": {
           "label": "정배열",
           "passed": true,
-          "detail": "5일선 3,598 > 20일선 3,238"
+          "detail": "5일선 3,600 > 20일선 3,238"
         },
         "high_close": {
           "label": "고가 부근 마감",
           "passed": true,
-          "detail": "종가 위치 0.73 (기준 0.70↑)"
+          "detail": "종가 위치 0.76 (기준 0.70↑)"
         },
         "volume_up": {
           "label": "거래량 증가",
           "passed": true,
-          "detail": "직전 20일 평균 대비 1.21배 (기준 1.2배↑)"
+          "detail": "직전 20일 평균 대비 1.25배 (기준 1.2배↑)"
         },
         "foreign_buy": {
           "label": "외국인 순매수",
@@ -477,32 +477,32 @@
       "name": "팬오션",
       "market": "KOSPI",
       "market_kr": "코스피",
-      "market_cap_eok": 31219,
+      "market_cap_eok": 31326,
       "score": 3,
       "max_score": 3,
-      "price": 5840,
-      "change_pct": 5.04,
-      "ret_5d": 10.4,
-      "trading_value_eok": 160,
-      "volume_ratio": 1.38,
-      "close_pos": 78,
+      "price": 5860,
+      "change_pct": 5.4,
+      "ret_5d": 10.8,
+      "trading_value_eok": 163,
+      "volume_ratio": 1.4,
+      "close_pos": 84,
       "foreign_net": null,
       "inst_net": null,
       "score_breakdown": {
         "aligned": {
           "label": "정배열",
           "passed": true,
-          "detail": "5일선 5,520 > 20일선 5,108"
+          "detail": "5일선 5,524 > 20일선 5,110"
         },
         "high_close": {
           "label": "고가 부근 마감",
           "passed": true,
-          "detail": "종가 위치 0.78 (기준 0.70↑)"
+          "detail": "종가 위치 0.84 (기준 0.70↑)"
         },
         "volume_up": {
           "label": "거래량 증가",
           "passed": true,
-          "detail": "직전 20일 평균 대비 1.38배 (기준 1.2배↑)"
+          "detail": "직전 20일 평균 대비 1.40배 (기준 1.2배↑)"
         },
         "foreign_buy": {
           "label": "외국인 순매수",
@@ -526,27 +526,27 @@
       "name": "오리온",
       "market": "KOSPI",
       "market_kr": "코스피",
-      "market_cap_eok": 47593,
+      "market_cap_eok": 47790,
       "score": 3,
       "max_score": 3,
-      "price": 120400,
-      "change_pct": 3.17,
-      "ret_5d": 6.7,
-      "trading_value_eok": 144,
+      "price": 120900,
+      "change_pct": 3.6,
+      "ret_5d": 7.2,
+      "trading_value_eok": 145,
       "volume_ratio": 1.39,
-      "close_pos": 79,
+      "close_pos": 88,
       "foreign_net": null,
       "inst_net": null,
       "score_breakdown": {
         "aligned": {
           "label": "정배열",
           "passed": true,
-          "detail": "5일선 116,080 > 20일선 115,370"
+          "detail": "5일선 116,180 > 20일선 115,395"
         },
         "high_close": {
           "label": "고가 부근 마감",
           "passed": true,
-          "detail": "종가 위치 0.79 (기준 0.70↑)"
+          "detail": "종가 위치 0.88 (기준 0.70↑)"
         },
         "volume_up": {
           "label": "거래량 증가",
