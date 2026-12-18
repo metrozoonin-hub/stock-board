@@ -2,10 +2,10 @@
   "meta": {
     "title": "익일 상승 종목 보드",
     "version": "기준 v3",
-    "as_of_kst": "2026-12-17 18:58",
-    "trade_date": "2026-12-17",
+    "as_of_kst": "2026-12-18 14:25",
+    "trade_date": "2026-12-18",
     "is_intraday": true,
-    "session_label": "종가·수급 최종 확정 (18:58 KST)",
+    "session_label": "장중 1차 미리보기 (14:25 KST)",
     "schedule_kst": [
       "13:45",
       "16:20",
@@ -13,24 +13,24 @@
     ],
     "benchmarks": {
       "KOSPI": {
-        "close": 5153.66,
-        "change_pct": 2.26,
-        "market_status": "CLOSE",
-        "traded_at": "2026-12-17T16:15:00+09:00"
+        "close": 5151.64,
+        "change_pct": -0.04,
+        "market_status": "OPEN",
+        "traded_at": "2026-12-18T14:24:00+09:00"
       },
       "KOSDAQ": {
-        "close": 743.46,
-        "change_pct": 1.49,
-        "market_status": "CLOSE",
-        "traded_at": "2026-12-17T16:15:00+09:00"
+        "close": 750.4,
+        "change_pct": 0.93,
+        "market_status": "OPEN",
+        "traded_at": "2026-12-18T14:24:00+09:00"
       }
     },
-    "universe_count": 438,
-    "primary_passed_count": 97,
+    "universe_count": 441,
+    "primary_passed_count": 52,
     "risk_excluded_count": 0,
     "supply_collected": false,
-    "market_filter_note": "시장 정상(KOSPI +2.26%, KOSDAQ +1.49%)",
-    "preview_only": false
+    "market_filter_note": "시장 정상(KOSPI -0.04%, KOSDAQ +0.93%)",
+    "preview_only": true
   },
   "stats": {
     "evaluated_count": 5,
@@ -81,428 +81,36 @@
   "today_recommendations": [],
   "screener_candidates": [
     {
-      "code": "064400",
-      "name": "LG씨엔에스",
+      "code": "012330",
+      "name": "현대모비스",
       "market": "KOSPI",
       "market_kr": "코스피",
-      "market_cap_eok": 95530,
+      "market_cap_eok": 373205,
       "score": 3,
       "max_score": 3,
-      "price": 98600,
-      "change_pct": 6.71,
-      "ret_5d": 2.5,
-      "trading_value_eok": 3153,
-      "volume_ratio": 1.63,
-      "close_pos": 95,
+      "price": 415500,
+      "change_pct": 5.73,
+      "ret_5d": 9.1,
+      "trading_value_eok": 2545,
+      "volume_ratio": 1.83,
+      "close_pos": 82,
       "foreign_net": null,
       "inst_net": null,
       "score_breakdown": {
         "aligned": {
           "label": "정배열",
           "passed": true,
-          "detail": "5일선 93,740 > 20일선 81,830"
+          "detail": "5일선 394,300 > 20일선 361,000"
         },
         "high_close": {
           "label": "고가 부근 마감",
           "passed": true,
-          "detail": "종가 위치 0.95 (기준 0.70↑)"
+          "detail": "종가 위치 0.82 (기준 0.70↑)"
         },
         "volume_up": {
           "label": "거래량 증가",
           "passed": true,
-          "detail": "직전 20일 평균 대비 1.63배 (기준 1.2배↑)"
-        },
-        "foreign_buy": {
-          "label": "외국인 순매수",
-          "passed": null,
-          "detail": "미집계"
-        },
-        "inst_buy": {
-          "label": "기관 순매수",
-          "passed": null,
-          "detail": "미집계"
-        },
-        "twin_buy": {
-          "label": "동반 순매수",
-          "passed": null,
-          "detail": "미집계"
-        }
-      }
-    },
-    {
-      "code": "018260",
-      "name": "삼성에스디에스",
-      "market": "KOSPI",
-      "market_kr": "코스피",
-      "market_cap_eok": 226330,
-      "score": 3,
-      "max_score": 3,
-      "price": 292500,
-      "change_pct": 7.73,
-      "ret_5d": -1.5,
-      "trading_value_eok": 2165,
-      "volume_ratio": 1.33,
-      "close_pos": 92,
-      "foreign_net": null,
-      "inst_net": null,
-      "score_breakdown": {
-        "aligned": {
-          "label": "정배열",
-          "passed": true,
-          "detail": "5일선 280,800 > 20일선 238,875"
-        },
-        "high_close": {
-          "label": "고가 부근 마감",
-          "passed": true,
-          "detail": "종가 위치 0.92 (기준 0.70↑)"
-        },
-        "volume_up": {
-          "label": "거래량 증가",
-          "passed": true,
-          "detail": "직전 20일 평균 대비 1.33배 (기준 1.2배↑)"
-        },
-        "foreign_buy": {
-          "label": "외국인 순매수",
-          "passed": null,
-          "detail": "미집계"
-        },
-        "inst_buy": {
-          "label": "기관 순매수",
-          "passed": null,
-          "detail": "미집계"
-        },
-        "twin_buy": {
-          "label": "동반 순매수",
-          "passed": null,
-          "detail": "미집계"
-        }
-      }
-    },
-    {
-      "code": "066570",
-      "name": "LG전자",
-      "market": "KOSPI",
-      "market_kr": "코스피",
-      "market_cap_eok": 263710,
-      "score": 3,
-      "max_score": 3,
-      "price": 161900,
-      "change_pct": 7.15,
-      "ret_5d": 5.7,
-      "trading_value_eok": 1726,
-      "volume_ratio": 1.43,
-      "close_pos": 97,
-      "foreign_net": null,
-      "inst_net": null,
-      "score_breakdown": {
-        "aligned": {
-          "label": "정배열",
-          "passed": true,
-          "detail": "5일선 152,740 > 20일선 147,565"
-        },
-        "high_close": {
-          "label": "고가 부근 마감",
-          "passed": true,
-          "detail": "종가 위치 0.97 (기준 0.70↑)"
-        },
-        "volume_up": {
-          "label": "거래량 증가",
-          "passed": true,
-          "detail": "직전 20일 평균 대비 1.43배 (기준 1.2배↑)"
-        },
-        "foreign_buy": {
-          "label": "외국인 순매수",
-          "passed": null,
-          "detail": "미집계"
-        },
-        "inst_buy": {
-          "label": "기관 순매수",
-          "passed": null,
-          "detail": "미집계"
-        },
-        "twin_buy": {
-          "label": "동반 순매수",
-          "passed": null,
-          "detail": "미집계"
-        }
-      }
-    },
-    {
-      "code": "240810",
-      "name": "원익IPS",
-      "market": "KOSDAQ",
-      "market_kr": "코스닥",
-      "market_cap_eok": 38678,
-      "score": 3,
-      "max_score": 3,
-      "price": 78900,
-      "change_pct": 9.74,
-      "ret_5d": 11.9,
-      "trading_value_eok": 927,
-      "volume_ratio": 1.73,
-      "close_pos": 100,
-      "foreign_net": null,
-      "inst_net": null,
-      "score_breakdown": {
-        "aligned": {
-          "label": "정배열",
-          "passed": true,
-          "detail": "5일선 71,080 > 20일선 70,440"
-        },
-        "high_close": {
-          "label": "고가 부근 마감",
-          "passed": true,
-          "detail": "종가 위치 1.00 (기준 0.70↑)"
-        },
-        "volume_up": {
-          "label": "거래량 증가",
-          "passed": true,
-          "detail": "직전 20일 평균 대비 1.73배 (기준 1.2배↑)"
-        },
-        "foreign_buy": {
-          "label": "외국인 순매수",
-          "passed": null,
-          "detail": "미집계"
-        },
-        "inst_buy": {
-          "label": "기관 순매수",
-          "passed": null,
-          "detail": "미집계"
-        },
-        "twin_buy": {
-          "label": "동반 순매수",
-          "passed": null,
-          "detail": "미집계"
-        }
-      }
-    },
-    {
-      "code": "036540",
-      "name": "SFA반도체",
-      "market": "KOSDAQ",
-      "market_kr": "코스닥",
-      "market_cap_eok": 16347,
-      "score": 3,
-      "max_score": 3,
-      "price": 9940,
-      "change_pct": 0.91,
-      "ret_5d": 19.6,
-      "trading_value_eok": 621,
-      "volume_ratio": 1.57,
-      "close_pos": 87,
-      "foreign_net": null,
-      "inst_net": null,
-      "score_breakdown": {
-        "aligned": {
-          "label": "정배열",
-          "passed": true,
-          "detail": "5일선 8,958 > 20일선 8,652"
-        },
-        "high_close": {
-          "label": "고가 부근 마감",
-          "passed": true,
-          "detail": "종가 위치 0.87 (기준 0.70↑)"
-        },
-        "volume_up": {
-          "label": "거래량 증가",
-          "passed": true,
-          "detail": "직전 20일 평균 대비 1.57배 (기준 1.2배↑)"
-        },
-        "foreign_buy": {
-          "label": "외국인 순매수",
-          "passed": null,
-          "detail": "미집계"
-        },
-        "inst_buy": {
-          "label": "기관 순매수",
-          "passed": null,
-          "detail": "미집계"
-        },
-        "twin_buy": {
-          "label": "동반 순매수",
-          "passed": null,
-          "detail": "미집계"
-        }
-      }
-    },
-    {
-      "code": "253590",
-      "name": "네오셈",
-      "market": "KOSDAQ",
-      "market_kr": "코스닥",
-      "market_cap_eok": 6098,
-      "score": 3,
-      "max_score": 3,
-      "price": 13900,
-      "change_pct": 9.97,
-      "ret_5d": 14.3,
-      "trading_value_eok": 263,
-      "volume_ratio": 1.48,
-      "close_pos": 96,
-      "foreign_net": null,
-      "inst_net": null,
-      "score_breakdown": {
-        "aligned": {
-          "label": "정배열",
-          "passed": true,
-          "detail": "5일선 12,456 > 20일선 12,011"
-        },
-        "high_close": {
-          "label": "고가 부근 마감",
-          "passed": true,
-          "detail": "종가 위치 0.96 (기준 0.70↑)"
-        },
-        "volume_up": {
-          "label": "거래량 증가",
-          "passed": true,
-          "detail": "직전 20일 평균 대비 1.48배 (기준 1.2배↑)"
-        },
-        "foreign_buy": {
-          "label": "외국인 순매수",
-          "passed": null,
-          "detail": "미집계"
-        },
-        "inst_buy": {
-          "label": "기관 순매수",
-          "passed": null,
-          "detail": "미집계"
-        },
-        "twin_buy": {
-          "label": "동반 순매수",
-          "passed": null,
-          "detail": "미집계"
-        }
-      }
-    },
-    {
-      "code": "327260",
-      "name": "RF머트리얼즈",
-      "market": "KOSDAQ",
-      "market_kr": "코스닥",
-      "market_cap_eok": 6233,
-      "score": 3,
-      "max_score": 3,
-      "price": 34650,
-      "change_pct": 5.64,
-      "ret_5d": 20.5,
-      "trading_value_eok": 228,
-      "volume_ratio": 1.24,
-      "close_pos": 90,
-      "foreign_net": null,
-      "inst_net": null,
-      "score_breakdown": {
-        "aligned": {
-          "label": "정배열",
-          "passed": true,
-          "detail": "5일선 31,590 > 20일선 29,202"
-        },
-        "high_close": {
-          "label": "고가 부근 마감",
-          "passed": true,
-          "detail": "종가 위치 0.90 (기준 0.70↑)"
-        },
-        "volume_up": {
-          "label": "거래량 증가",
-          "passed": true,
-          "detail": "직전 20일 평균 대비 1.24배 (기준 1.2배↑)"
-        },
-        "foreign_buy": {
-          "label": "외국인 순매수",
-          "passed": null,
-          "detail": "미집계"
-        },
-        "inst_buy": {
-          "label": "기관 순매수",
-          "passed": null,
-          "detail": "미집계"
-        },
-        "twin_buy": {
-          "label": "동반 순매수",
-          "passed": null,
-          "detail": "미집계"
-        }
-      }
-    },
-    {
-      "code": "140410",
-      "name": "메지온",
-      "market": "KOSDAQ",
-      "market_kr": "코스닥",
-      "market_cap_eok": 20409,
-      "score": 3,
-      "max_score": 3,
-      "price": 66100,
-      "change_pct": 9.62,
-      "ret_5d": 4.1,
-      "trading_value_eok": 193,
-      "volume_ratio": 1.95,
-      "close_pos": 84,
-      "foreign_net": null,
-      "inst_net": null,
-      "score_breakdown": {
-        "aligned": {
-          "label": "정배열",
-          "passed": true,
-          "detail": "5일선 63,800 > 20일선 63,300"
-        },
-        "high_close": {
-          "label": "고가 부근 마감",
-          "passed": true,
-          "detail": "종가 위치 0.84 (기준 0.70↑)"
-        },
-        "volume_up": {
-          "label": "거래량 증가",
-          "passed": true,
-          "detail": "직전 20일 평균 대비 1.95배 (기준 1.2배↑)"
-        },
-        "foreign_buy": {
-          "label": "외국인 순매수",
-          "passed": null,
-          "detail": "미집계"
-        },
-        "inst_buy": {
-          "label": "기관 순매수",
-          "passed": null,
-          "detail": "미집계"
-        },
-        "twin_buy": {
-          "label": "동반 순매수",
-          "passed": null,
-          "detail": "미집계"
-        }
-      }
-    },
-    {
-      "code": "009150",
-      "name": "삼성전기",
-      "market": "KOSPI",
-      "market_kr": "코스피",
-      "market_cap_eok": 738721,
-      "score": 2,
-      "max_score": 3,
-      "price": 989000,
-      "change_pct": 3.67,
-      "ret_5d": 2.5,
-      "trading_value_eok": 4649,
-      "volume_ratio": 0.55,
-      "close_pos": 74,
-      "foreign_net": null,
-      "inst_net": null,
-      "score_breakdown": {
-        "aligned": {
-          "label": "정배열",
-          "passed": true,
-          "detail": "5일선 934,400 > 20일선 906,750"
-        },
-        "high_close": {
-          "label": "고가 부근 마감",
-          "passed": true,
-          "detail": "종가 위치 0.74 (기준 0.70↑)"
-        },
-        "volume_up": {
-          "label": "거래량 증가",
-          "passed": false,
-          "detail": "직전 20일 평균 대비 0.55배 (기준 1.2배↑)"
+          "detail": "직전 20일 평균 대비 1.83배 (기준 1.2배↑)"
         },
         "foreign_buy": {
           "label": "외국인 순매수",
@@ -526,32 +134,424 @@
       "name": "삼성E&A",
       "market": "KOSPI",
       "market_kr": "코스피",
-      "market_cap_eok": 135044,
-      "score": 2,
+      "market_cap_eok": 141708,
+      "score": 3,
       "max_score": 3,
-      "price": 68900,
-      "change_pct": 5.84,
-      "ret_5d": 3.0,
-      "trading_value_eok": 1375,
-      "volume_ratio": 1.05,
-      "close_pos": 90,
+      "price": 72300,
+      "change_pct": 4.93,
+      "ret_5d": 10.2,
+      "trading_value_eok": 1781,
+      "volume_ratio": 1.29,
+      "close_pos": 84,
       "foreign_net": null,
       "inst_net": null,
       "score_breakdown": {
         "aligned": {
           "label": "정배열",
           "passed": true,
-          "detail": "5일선 65,920 > 20일선 63,115"
+          "detail": "5일선 67,260 > 20일선 63,790"
         },
         "high_close": {
           "label": "고가 부근 마감",
           "passed": true,
-          "detail": "종가 위치 0.90 (기준 0.70↑)"
+          "detail": "종가 위치 0.84 (기준 0.70↑)"
+        },
+        "volume_up": {
+          "label": "거래량 증가",
+          "passed": true,
+          "detail": "직전 20일 평균 대비 1.29배 (기준 1.2배↑)"
+        },
+        "foreign_buy": {
+          "label": "외국인 순매수",
+          "passed": null,
+          "detail": "미집계"
+        },
+        "inst_buy": {
+          "label": "기관 순매수",
+          "passed": null,
+          "detail": "미집계"
+        },
+        "twin_buy": {
+          "label": "동반 순매수",
+          "passed": null,
+          "detail": "미집계"
+        }
+      }
+    },
+    {
+      "code": "329180",
+      "name": "HD현대중공업",
+      "market": "KOSPI",
+      "market_kr": "코스피",
+      "market_cap_eok": 290743,
+      "score": 3,
+      "max_score": 3,
+      "price": 277000,
+      "change_pct": 5.93,
+      "ret_5d": 5.9,
+      "trading_value_eok": 938,
+      "volume_ratio": 1.71,
+      "close_pos": 77,
+      "foreign_net": null,
+      "inst_net": null,
+      "score_breakdown": {
+        "aligned": {
+          "label": "정배열",
+          "passed": true,
+          "detail": "5일선 267,600 > 20일선 257,825"
+        },
+        "high_close": {
+          "label": "고가 부근 마감",
+          "passed": true,
+          "detail": "종가 위치 0.77 (기준 0.70↑)"
+        },
+        "volume_up": {
+          "label": "거래량 증가",
+          "passed": true,
+          "detail": "직전 20일 평균 대비 1.71배 (기준 1.2배↑)"
+        },
+        "foreign_buy": {
+          "label": "외국인 순매수",
+          "passed": null,
+          "detail": "미집계"
+        },
+        "inst_buy": {
+          "label": "기관 순매수",
+          "passed": null,
+          "detail": "미집계"
+        },
+        "twin_buy": {
+          "label": "동반 순매수",
+          "passed": null,
+          "detail": "미집계"
+        }
+      }
+    },
+    {
+      "code": "086280",
+      "name": "현대글로비스",
+      "market": "KOSPI",
+      "market_kr": "코스피",
+      "market_cap_eok": 167250,
+      "score": 3,
+      "max_score": 3,
+      "price": 223000,
+      "change_pct": 2.76,
+      "ret_5d": 3.2,
+      "trading_value_eok": 382,
+      "volume_ratio": 1.29,
+      "close_pos": 89,
+      "foreign_net": null,
+      "inst_net": null,
+      "score_breakdown": {
+        "aligned": {
+          "label": "정배열",
+          "passed": true,
+          "detail": "5일선 216,400 > 20일선 209,190"
+        },
+        "high_close": {
+          "label": "고가 부근 마감",
+          "passed": true,
+          "detail": "종가 위치 0.89 (기준 0.70↑)"
+        },
+        "volume_up": {
+          "label": "거래량 증가",
+          "passed": true,
+          "detail": "직전 20일 평균 대비 1.29배 (기준 1.2배↑)"
+        },
+        "foreign_buy": {
+          "label": "외국인 순매수",
+          "passed": null,
+          "detail": "미집계"
+        },
+        "inst_buy": {
+          "label": "기관 순매수",
+          "passed": null,
+          "detail": "미집계"
+        },
+        "twin_buy": {
+          "label": "동반 순매수",
+          "passed": null,
+          "detail": "미집계"
+        }
+      }
+    },
+    {
+      "code": "204270",
+      "name": "제이앤티씨",
+      "market": "KOSDAQ",
+      "market_kr": "코스닥",
+      "market_cap_eok": 12553,
+      "score": 3,
+      "max_score": 3,
+      "price": 21700,
+      "change_pct": 2.84,
+      "ret_5d": 22.7,
+      "trading_value_eok": 139,
+      "volume_ratio": 1.36,
+      "close_pos": 73,
+      "foreign_net": null,
+      "inst_net": null,
+      "score_breakdown": {
+        "aligned": {
+          "label": "정배열",
+          "passed": true,
+          "detail": "5일선 20,810 > 20일선 17,480"
+        },
+        "high_close": {
+          "label": "고가 부근 마감",
+          "passed": true,
+          "detail": "종가 위치 0.73 (기준 0.70↑)"
+        },
+        "volume_up": {
+          "label": "거래량 증가",
+          "passed": true,
+          "detail": "직전 20일 평균 대비 1.36배 (기준 1.2배↑)"
+        },
+        "foreign_buy": {
+          "label": "외국인 순매수",
+          "passed": null,
+          "detail": "미집계"
+        },
+        "inst_buy": {
+          "label": "기관 순매수",
+          "passed": null,
+          "detail": "미집계"
+        },
+        "twin_buy": {
+          "label": "동반 순매수",
+          "passed": null,
+          "detail": "미집계"
+        }
+      }
+    },
+    {
+      "code": "010120",
+      "name": "LS ELECTRIC",
+      "market": "KOSPI",
+      "market_kr": "코스피",
+      "market_cap_eok": 233250,
+      "score": 2,
+      "max_score": 3,
+      "price": 155500,
+      "change_pct": 1.63,
+      "ret_5d": 6.6,
+      "trading_value_eok": 706,
+      "volume_ratio": 0.61,
+      "close_pos": 75,
+      "foreign_net": null,
+      "inst_net": null,
+      "score_breakdown": {
+        "aligned": {
+          "label": "정배열",
+          "passed": true,
+          "detail": "5일선 148,960 > 20일선 141,920"
+        },
+        "high_close": {
+          "label": "고가 부근 마감",
+          "passed": true,
+          "detail": "종가 위치 0.75 (기준 0.70↑)"
         },
         "volume_up": {
           "label": "거래량 증가",
           "passed": false,
-          "detail": "직전 20일 평균 대비 1.05배 (기준 1.2배↑)"
+          "detail": "직전 20일 평균 대비 0.61배 (기준 1.2배↑)"
+        },
+        "foreign_buy": {
+          "label": "외국인 순매수",
+          "passed": null,
+          "detail": "미집계"
+        },
+        "inst_buy": {
+          "label": "기관 순매수",
+          "passed": null,
+          "detail": "미집계"
+        },
+        "twin_buy": {
+          "label": "동반 순매수",
+          "passed": null,
+          "detail": "미집계"
+        }
+      }
+    },
+    {
+      "code": "196170",
+      "name": "알테오젠",
+      "market": "KOSDAQ",
+      "market_kr": "코스닥",
+      "market_cap_eok": 128611,
+      "score": 2,
+      "max_score": 3,
+      "price": 184600,
+      "change_pct": 3.82,
+      "ret_5d": 8.4,
+      "trading_value_eok": 570,
+      "volume_ratio": 0.65,
+      "close_pos": 71,
+      "foreign_net": null,
+      "inst_net": null,
+      "score_breakdown": {
+        "aligned": {
+          "label": "정배열",
+          "passed": true,
+          "detail": "5일선 180,320 > 20일선 179,845"
+        },
+        "high_close": {
+          "label": "고가 부근 마감",
+          "passed": true,
+          "detail": "종가 위치 0.71 (기준 0.70↑)"
+        },
+        "volume_up": {
+          "label": "거래량 증가",
+          "passed": false,
+          "detail": "직전 20일 평균 대비 0.65배 (기준 1.2배↑)"
+        },
+        "foreign_buy": {
+          "label": "외국인 순매수",
+          "passed": null,
+          "detail": "미집계"
+        },
+        "inst_buy": {
+          "label": "기관 순매수",
+          "passed": null,
+          "detail": "미집계"
+        },
+        "twin_buy": {
+          "label": "동반 순매수",
+          "passed": null,
+          "detail": "미집계"
+        }
+      }
+    },
+    {
+      "code": "310210",
+      "name": "보로노이",
+      "market": "KOSDAQ",
+      "market_kr": "코스닥",
+      "market_cap_eok": 39653,
+      "score": 2,
+      "max_score": 3,
+      "price": 213000,
+      "change_pct": 4.93,
+      "ret_5d": 19.1,
+      "trading_value_eok": 404,
+      "volume_ratio": 1.3,
+      "close_pos": 66,
+      "foreign_net": null,
+      "inst_net": null,
+      "score_breakdown": {
+        "aligned": {
+          "label": "정배열",
+          "passed": true,
+          "detail": "5일선 196,540 > 20일선 160,400"
+        },
+        "high_close": {
+          "label": "고가 부근 마감",
+          "passed": false,
+          "detail": "종가 위치 0.66 (기준 0.70↑)"
+        },
+        "volume_up": {
+          "label": "거래량 증가",
+          "passed": true,
+          "detail": "직전 20일 평균 대비 1.30배 (기준 1.2배↑)"
+        },
+        "foreign_buy": {
+          "label": "외국인 순매수",
+          "passed": null,
+          "detail": "미집계"
+        },
+        "inst_buy": {
+          "label": "기관 순매수",
+          "passed": null,
+          "detail": "미집계"
+        },
+        "twin_buy": {
+          "label": "동반 순매수",
+          "passed": null,
+          "detail": "미집계"
+        }
+      }
+    },
+    {
+      "code": "456010",
+      "name": "아이씨티케이",
+      "market": "KOSDAQ",
+      "market_kr": "코스닥",
+      "market_cap_eok": 5270,
+      "score": 2,
+      "max_score": 3,
+      "price": 35950,
+      "change_pct": 1.7,
+      "ret_5d": 18.6,
+      "trading_value_eok": 366,
+      "volume_ratio": 0.46,
+      "close_pos": 89,
+      "foreign_net": null,
+      "inst_net": null,
+      "score_breakdown": {
+        "aligned": {
+          "label": "정배열",
+          "passed": true,
+          "detail": "5일선 33,610 > 20일선 28,630"
+        },
+        "high_close": {
+          "label": "고가 부근 마감",
+          "passed": true,
+          "detail": "종가 위치 0.89 (기준 0.70↑)"
+        },
+        "volume_up": {
+          "label": "거래량 증가",
+          "passed": false,
+          "detail": "직전 20일 평균 대비 0.46배 (기준 1.2배↑)"
+        },
+        "foreign_buy": {
+          "label": "외국인 순매수",
+          "passed": null,
+          "detail": "미집계"
+        },
+        "inst_buy": {
+          "label": "기관 순매수",
+          "passed": null,
+          "detail": "미집계"
+        },
+        "twin_buy": {
+          "label": "동반 순매수",
+          "passed": null,
+          "detail": "미집계"
+        }
+      }
+    },
+    {
+      "code": "226950",
+      "name": "올릭스",
+      "market": "KOSDAQ",
+      "market_kr": "코스닥",
+      "market_cap_eok": 26607,
+      "score": 2,
+      "max_score": 3,
+      "price": 116300,
+      "change_pct": 3.93,
+      "ret_5d": 11.6,
+      "trading_value_eok": 328,
+      "volume_ratio": 0.92,
+      "close_pos": 74,
+      "foreign_net": null,
+      "inst_net": null,
+      "score_breakdown": {
+        "aligned": {
+          "label": "정배열",
+          "passed": true,
+          "detail": "5일선 114,160 > 20일선 104,485"
+        },
+        "high_close": {
+          "label": "고가 부근 마감",
+          "passed": true,
+          "detail": "종가 위치 0.74 (기준 0.70↑)"
+        },
+        "volume_up": {
+          "label": "거래량 증가",
+          "passed": false,
+          "detail": "직전 20일 평균 대비 0.92배 (기준 1.2배↑)"
         },
         "foreign_buy": {
           "label": "외국인 순매수",
